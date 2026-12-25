@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patitas al Día — Veterinaria y Baño Grooming (Ejemplo de Portafolio)</title>
+  <meta name="description" content="Clínica veterinaria de barrio con consultas, vacunación, baños medicados y grooming para perros y gatos. Cotizador por tamaño y cita rápida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-veterinaria-480.avif 480w, assets/img/hero-veterinaria-1280.avif 1280w, assets/img/hero-veterinaria-2400.avif 2400w" imagesizes="(min-width: 860px) 52vw, 94vw" fetchpriority="high">
+  <script src="displacement.js" defer></script>
+  <style>
+    :root {
+      --oat: #faf6f0;
+      --oat-2: #f1e9dc;
+      --euca: #2d6a4f;
+      --euca-dark: #1f4d39;
+      --coral: #d95b3c;
+      --ink: #1d2b24;
+      --muted: #55665d;
+      --white: #ffffff;
+      --font-disp: "Fredoka", system-ui, sans-serif;
+      --font-sans: "Work Sans", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--oat); color: var(--ink); line-height: 1.6; overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2.5px solid var(--coral); outline-offset: 3px; }
+    .container { width: min(100% - 2rem, 1120px); margin-inline: auto; }
+
+    .sos-strip { background: var(--coral); color: #fff; text-align: center; padding: 0.45rem 1rem; font-size: 0.82rem; font-weight: 600; }
+    header { background: var(--oat); border-bottom: 1px solid #e2d8c7; padding: 1rem 0; position: sticky; top: 0; z-index: 60; }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .logo { font-family: var(--font-disp); font-size: clamp(1.2rem, 4.2vw, 1.55rem); font-weight: 700; color: var(--euca); white-space: nowrap; }
+    .nav-btn { padding: 0.45rem 0.85rem; border-radius: 14px; background: var(--euca); color: #fff; font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+    .nav-btn:hover { background: var(--euca-dark); }
+
+    /* Bento Hero */
+    .bento-hero { padding: clamp(2rem, 5vw, 3.75rem) 0; }
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+    .bento-copy {
+      background: var(--white); border-radius: 28px; padding: clamp(1.5rem, 4vw, 2.75rem);
+      border: 1px solid #e7dfd1; display: flex; flex-direction: column; justify-content: center;
+    }
+    .pill-tag { display: inline-block; width: fit-content; padding: 0.25rem 0.75rem; border-radius: 999px; background: #e3f1ea; color: var(--euca); font-size: 0.78rem; font-weight: 700; margin-bottom: 0.85rem; }
+    h1 { margin: 0 0 0.85rem; font-family: var(--font-disp); font-size: clamp(2.1rem, 5.5vw, 3.6rem); line-height: 1.06; color: var(--ink); }
+    .bento-copy p { margin: 0 0 1.5rem; color: var(--muted); font-size: 1.02rem; }
+    .btn-coral { display: inline-flex; width: fit-content; padding: 0.8rem 1.5rem; border-radius: 16px; background: var(--coral); color: #fff; font-weight: 700; font-size: 0.94rem; }
+    .btn-coral:hover { background: #bf4b2f; }
+
+    .bento-media { position: relative; aspect-ratio: 16 / 10; border-radius: 28px; overflow: hidden; border: 1px solid #e7dfd1; }
+    .bento-media picture, .bento-media img { width: 100%; height: 100%; object-fit: cover; }
+    .displacement-stage .displacement-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transform: translateZ(0); }
+    .displacement-stage.is-displacement-ready img { opacity: 0; }
+
+    /* Cotizador interactivo por tamaño de mascota */
+    .calc-sec { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+    .calc-wrap {
+      background: var(--white); border-radius: 28px; border: 1px solid #e7dfd1;
+      padding: clamp(1.35rem, 3.5vw, 2.5rem);
+      display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: start;
+    }
+    h2 { margin: 0 0 0.5rem; font-family: var(--font-disp); font-size: clamp(1.75rem, 4vw, 2.5rem); color: var(--euca); }
+    .sub { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.94rem; }
+    .grp-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ink); margin: 0.9rem 0 0.45rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip { padding: 0.48rem 0.9rem; border-radius: 12px; background: var(--oat-2); font-size: 0.86rem; font-weight: 600; color: var(--ink); }
+    .chip.active { background: var(--euca); color: #fff; }
+
+    .price-card { background: var(--euca); color: #fff; border-radius: 22px; padding: 1.5rem; }
+    .price-card small { display: block; opacity: 0.85; font-size: 0.82rem; }
+    .price-big { font-family: var(--font-disp); font-size: 2.5rem; font-weight: 700; display: block; margin: 0.25rem 0 1rem; }
+    .f-in { width: 100%; min-height: 42px; padding: 0.55rem 0.8rem; border-radius: 10px; border: 0; margin-bottom: 0.65rem; font: inherit; color: var(--ink); }
+    .btn-white { width: 100%; min-height: 44px; border-radius: 12px; background: #fff; color: var(--euca); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+
+    .care-sec { padding: 0 0 clamp(3rem, 6vw, 4.5rem); }
+    .care-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; align-items: center; }
+    .care-img { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+    .care-img picture, .care-img img { width: 100%; height: 100%; object-fit: cover; }
+    .care-list { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    .care-card { background: var(--white); border-radius: 18px; padding: 1.15rem 1.25rem; border: 1px solid #e7dfd1; }
+    .care-card strong { display: block; font-family: var(--font-disp); font-size: 1.12rem; color: var(--euca); }
+    .care-card p { margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    footer { background: var(--euca-dark); color: #dcebe3; padding: 2rem 0; font-size: 0.85rem; text-align: center; }
+
+    @media (max-width: 420px) {
+      .nav-btn, .chip, .btn-coral { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .bento-copy, .calc-wrap { border-radius: 20px; }
+    }
+    @media (min-width: 820px) {
+      .bento-grid { grid-template-columns: 1fr 1.05fr; }
+      .calc-wrap { grid-template-columns: 1.15fr 0.85fr; }
+      .care-grid { grid-template-columns: 0.95fr 1.05fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sos-strip">Urgencias veterinarias de barrio · Lun–Dom 08:00–21:00 · Teléfono de ejemplo: +51 900 000 000</div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">Patitas al Día</a>
+      <a href="#cotizador" class="nav-btn">Cotizar baño / cita</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="bento-hero">
+      <div class="container bento-grid">
+        <div class="bento-copy">
+          <span class="pill-tag">Veterinaria &amp; Grooming · Ejemplo</span>
+          <h1>Cuidado cariñoso y sin estrés para tu perro o gato.</h1>
+          <p>Consultas médicas, vacunas al día y baño grooming con precios claros según el tamaño de tu mascota.</p>
+          <a href="#cotizador" class="btn-coral">Calcular precio y agendar →</a>
+        </div>
+        <div class="bento-media displacement-stage" data-displacement-depth="assets/displacement/hero-veterinaria-depth.png" data-displacement-max="24">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-veterinaria-480.avif 480w, assets/img/hero-veterinaria-1280.avif 1280w, assets/img/hero-veterinaria-2400.avif 2400w" sizes="(min-width: 860px) 52vw, 94vw">
+            <img src="assets/img/hero-veterinaria-1280.jpg" srcset="assets/img/hero-veterinaria-480.jpg 480w, assets/img/hero-veterinaria-1280.jpg 1280w, assets/img/hero-veterinaria-2400.jpg 2400w" sizes="(min-width: 860px) 52vw, 94vw" alt="Ilustración cálida de clínica veterinaria Patitas al Día" width="1280" height="720" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-sec" id="cotizador">
+      <div class="container calc-wrap">
+        <div>
+          <h2>Cotizador rápido por mascota</h2>
+          <p class="sub">Selecciona el tamaño y el servicio para ver el precio referencial de ejemplo al instante.</p>
+
+          <span class="grp-label">1. ¿Cómo es tu mascota?</span>
+          <div class="chips" id="pet-chips">
+            <button type="button" class="chip active" data-pet="pequeno">Perro pequeño</button>
+            <button type="button" class="chip" data-pet="mediano">Perro mediano</button>
+            <button type="button" class="chip" data-pet="grande">Perro grande</button>
+            <button type="button" class="chip" data-pet="gato">Gato</button>
+          </div>
+
+          <span class="grp-label">2. ¿Qué servicio necesitas?</span>
+          <div class="chips" id="svc-chips">
+            <button type="button" class="chip active" data-svc="bano">Baño &amp; corte</button>
+            <button type="button" class="chip" data-svc="consulta">Consulta médica</button>
+            <button type="button" class="chip" data-svc="vacuna">Vacunación</button>
+            <button type="button" class="chip" data-svc="medicado">Baño medicado</button>
+          </div>
+        </div>
+
+        <div class="price-card">
+          <small>Tarifa referencial (ejemplo)</small>
+          <strong class="price-big" id="vet-price" role="status" aria-live="polite">S/ 45.00</strong>
+          <input class="f-in" id="pet-name" type="text" aria-label="Nombre de tu mascota" placeholder="Nombre de tu mascota (ej. Luna)">
+          <a class="btn-white" id="vet-wa" href="#" target="_blank" rel="noopener noreferrer">Reservar turno por WhatsApp →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="care-sec">
+      <div class="container care-grid">
+        <div class="care-img displacement-stage" data-displacement-depth="assets/displacement/cuidado-mascota-depth.png" data-displacement-max="24">
+          <picture>
+            <source type="image/avif" srcset="assets/img/cuidado-mascota-480.avif 480w, assets/img/cuidado-mascota-1280.avif 1280w" sizes="(min-width: 820px) 44vw, 94vw">
+            <img src="assets/img/cuidado-mascota-1280.jpg" alt="Cuidado médico veterinario" width="1280" height="960" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="care-list">
+          <div class="care-card"><strong>Sala separada para gatos</strong><p>Ambiente tranquilo sin ladridos para reducir el estrés en consultas felinas (ejemplo).</p></div>
+          <div class="care-card"><strong>Carnet digital de vacunas</strong><p>Te avisamos antes de cada refuerzo anual o desparasitación (ejemplo).</p></div>
+          <div class="care-card"><strong>Secado suave en grooming</strong><p>Productos hipoalergénicos y citas puntuales sin jaulas prolongadas (ejemplo).</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Patitas al Día (Ejemplo de Portafolio · Portafolio) · Av. Los Sauces 190 · Precios y horarios de ejemplo.</div>
+  </footer>
+
+  <script>
+    (() => {
+      const PRICES = {
+        pequeno: { bano: 45, consulta: 50, vacuna: 65, medicado: 55 },
+        mediano: { bano: 60, consulta: 50, vacuna: 65, medicado: 70 },
+        grande: { bano: 80, consulta: 50, vacuna: 65, medicado: 95 },
+        gato: { bano: 55, consulta: 50, vacuna: 70, medicado: 65 },
+      };
+      const LABELS = {
+        pequeno: "Perro pequeño", mediano: "Perro mediano", grande: "Perro grande", gato: "Gato",
+        bano: "Baño & corte", consulta: "Consulta médica", vacuna: "Vacunación", medicado: "Baño medicado",
+      };
+      let pet = "pequeno", svc = "bano";
+      const priceEl = document.getElementById("vet-price");
+      const waEl = document.getElementById("vet-wa");
+      const petName = document.getElementById("pet-name");
+
+      function update() {
+        const p = PRICES[pet][svc];
+        priceEl.textContent = `S/ ${p.toFixed(2)}`;
+        const name = (petName.value || "").trim() || "mi mascota";
+        const msg = `Hola Patitas al Día (ejemplo), quiero reservar ${LABELS[svc]} para ${name} (${LABELS[pet]}). Tarifa ref: S/ ${p}.00.`;
+        waEl.href = `https://wa.me/51900000000?text=${encodeURIComponent(msg)}`;
+      }
+
+      document.getElementById("pet-chips").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-pet]");
+        if (!b) return;
+        pet = b.dataset.pet;
+        document.querySelectorAll("#pet-chips .chip").forEach((c) => c.classList.toggle("active", c === b));
+        update();
+      });
+      document.getElementById("svc-chips").addEventListener("click", (e) => {
+        const b = e.target.closest("button[data-svc]");
+        if (!b) return;
+        svc = b.dataset.svc;
+        document.querySelectorAll("#svc-chips .chip").forEach((c) => c.classList.toggle("active", c === b));
+        update();
+      });
+      petName.addEventListener("input", update);
+      update();
+    })();
+  </script>
+</body>
+</html>

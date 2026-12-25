@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio Web — Portafolio (9 Proyectos)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: #f5f5f2; color: #141414; padding: clamp(1.5rem, 4vw, 3rem) 1.25rem; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #666; margin: 0 0 0.4rem; }
+    h1 { margin: 0 0 0.5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.025em; }
+    .lead { margin: 0 0 2rem; color: #525252; max-width: 64ch; }
+    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; color: #525252; margin: 2rem 0 1rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem; }
+    .card {
+      background: #fff; border: 1px solid #e3e3de; border-radius: 14px; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.55rem; text-decoration: none; color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(0,0,0,0.22); }
+    .dot { width: 100%; height: 6px; border-radius: 999px; margin-bottom: 0.35rem; }
+    .card strong { font-size: 1.12rem; }
+    .card span { font-size: 0.85rem; color: #5c5c5c; flex: 1; }
+    .card small { font-size: 0.76rem; font-weight: 600; color: #141414; margin-top: 0.35rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Portafolio · Portafolio Frontend</p>
+    <h1>9 Sitios Web por Rubro</h1>
+    <p class="lead">Cada proyecto tiene identidad visual, tipografía, arquitectura y herramienta interactiva propia, con imágenes AVIF/JPG responsivas y WebGL displacement.</p>
+
+    <h2>5 Nuevos Negocios</h2>
+    <div class="grid">
+      <a class="card" href="barberia/index.html"><div class="dot" style="background:linear-gradient(90deg,#0e0e0e,#c59b5f)"></div><strong>Navaja &amp; Cedro · Barbería</strong><span>Barra lateral fija oscura, latón, Syne + Space Mono y reserva por barbero.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="clinica-dental/index.html"><div class="dot" style="background:linear-gradient(90deg,#0e4d58,#2a9d8f)"></div><strong>Sonrisa Clara · Clínica Dental</strong><span>Diseño nórdico limpio, Instrument Serif + DM Sans y explorador de tratamientos.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="veterinaria/index.html"><div class="dot" style="background:linear-gradient(90deg,#2d6a4f,#d95b3c)"></div><strong>Patitas al Día · Veterinaria</strong><span>Bento cálido, Fredoka + Work Sans y cotizador de baño/cita por tamaño.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="gimnasio/index.html"><div class="dot" style="background:linear-gradient(90deg,#09090b,#c8ff00)"></div><strong>Pulso 24 · Gimnasio Funcional</strong><span>Brutalismo deportivo, Anton + Chakra Petch, horario filtrable y pase gratis.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="restaurante/index.html"><div class="dot" style="background:linear-gradient(90deg,#0b253a,#c84b31)"></div><strong>Brasa Marina · Cevichería</strong><span>Editorial costero peruano, Bodoni Moda + Sora, carta por tiempos y reserva.</span><small>Abrir sitio →</small></a>
+    </div>
+
+    <h2>4 Proyectos Previos</h2>
+    <div class="grid">
+      <a class="card" href="cafeteria/index.html"><div class="dot" style="background:linear-gradient(90deg,#2b1a12,#b34b2f)"></div><strong>Bruma &amp; Grano · Cafetería</strong><span>Marrones café y terracota + plano SVG interactivo para agendar mesas.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="microfinanciera/index.html"><div class="dot" style="background:linear-gradient(90deg,#0c0d0f,#f5b800)"></div><strong>SolFirme · Microfinanciera</strong><span>Amarillo y negro, préstamos semanales (máx. 20%) y equipo de 8 asesores.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="bodega/index.html"><div class="dot" style="background:linear-gradient(90deg,#194d33,#c2561f)"></div><strong>La Esquina Fresca · Bodega</strong><span>Verde mercado y crema + canasta interactiva de pedido rápido en soles.</span><small>Abrir sitio →</small></a>
+      <a class="card" href="panaderia/index.html"><div class="dot" style="background:linear-gradient(90deg,#1f1c19,#8b5a2b)"></div><strong>Horno de Trigo · Panadería</strong><span>Boulangerie luminosa (Italiana + Lato) + pedido por soles al mostrador.</span><small>Abrir sitio →</small></a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolFirme Microfinanzas — Préstamos Semanales de S/ 500 a S/ 1,500 (Ejemplo)</title>
+  <meta name="description" content="Microfinanciera de préstamos semanales de S/ 500 a S/ 1,500, tasa máxima referencial de 20% en 4 a 5 semanas y opción de 6 semanas conversada con asesores. Proyecto de ejemplo.">
+
+  <!-- Preconnect y tipografía moderna fintech (Space Grotesk + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload imagen crítica del Hero en AVIF responsivo (LCP) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-microfinanciera-480.avif 480w, assets/img/hero-microfinanciera-1280.avif 1280w, assets/img/hero-microfinanciera-2400.avif 2400w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="displacement.js" defer></script>
+  <script src="simulador.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Aviso discreto de proyecto conceptual -->
+  <div class="demo-ribbon" role="note">
+    <p>Diseño conceptual de portafolio · Tasas (máx. 20%), cuotas semanales, asesores y contacto son <strong>de ejemplo</strong></p>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="SolFirme Microfinanzas — Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#F5B800"/>
+            <path d="M9 17.5L13 13.5L15.8 16.3L20 10.5M20 10.5H15.8M20 10.5V14.7" stroke="#0C0D0F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">SolFirme</span>
+          <span class="brand-tag">Ejemplo</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="nav-principal" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#beneficios">Préstamos</a></li>
+          <li><a href="#asesores">Asesores</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><button type="button" class="nav-cta" data-open-simulator="500">Simular crédito</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ================================================================
+         1. HERO (sin loading="lazy", con fetchpriority="high")
+         ================================================================ -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-media">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="assets/img/hero-microfinanciera-480.avif 480w, assets/img/hero-microfinanciera-1280.avif 1280w, assets/img/hero-microfinanciera-2400.avif 2400w"
+            sizes="100vw"
+          >
+          <img
+            src="assets/img/hero-microfinanciera-1280.jpg"
+            srcset="assets/img/hero-microfinanciera-480.jpg 480w, assets/img/hero-microfinanciera-1280.jpg 1280w, assets/img/hero-microfinanciera-2400.jpg 2400w"
+            sizes="100vw"
+            alt="Emprendedor sonriente atendiendo su negocio local moderno con iluminación cálida y detalles en negro mate"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">Préstamos semanales de S/ 500 a S/ 1,500 · Tasa máx. 20% (ejemplo)</p>
+        <h1 id="hero-titulo" class="hero-title">
+          Créditos semanales en <em>4 a 5 semanas</em> sin enredos.
+        </h1>
+        <p class="hero-lead">
+          Simula tu cuota semanal al instante con tasa máxima referencial del 20%. Para montos desde S/ 700 o plazos de 6 semanas, lo conversas directo con uno de nuestros 8 asesores.
+          <span class="example-inline">(Texto de ejemplo)</span>
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-open-simulator="500">
+            <span>Simular cuota semanal</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <a href="#asesores" class="btn btn-ghost">Conocer a los 8 asesores</a>
+        </div>
+      </div>
+
+      <a href="#resenas" class="scroll-cue" aria-label="Desplazar hacia la prueba social">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Descubrir</span>
+      </a>
+    </section>
+
+    <!-- ================================================================
+         2. SOCIAL PROOF
+         ================================================================ -->
+    <section class="section section-proof" id="resenas" aria-labelledby="proof-titulo">
+      <div class="container">
+        <div class="proof-header" data-reveal>
+          <p class="eyebrow">Confianza comprobada</p>
+          <h2 id="proof-titulo" class="section-title">Emprendedores que pagan por semana con total claridad</h2>
+          <p class="section-subtitle">
+            Indicadores y testimonios ilustrativos para mostrar credibilidad y cercanía en microfinanzas semanales.
+            <span class="example-badge">Cifras y reseñas de ejemplo</span>
+          </p>
+        </div>
+
+        <dl class="proof-stats" data-reveal style="--reveal-delay: 80ms;">
+          <div class="stat-card">
+            <dt>Plazo semanal estándar <em>(ejemplo)</em></dt>
+            <dd>4 a 5 sem.</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Tasa máxima referencial <em>(ejemplo)</em></dt>
+            <dd>Hasta 20%</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Montos grandes / 6 sem. <em>(ejemplo)</em></dt>
+            <dd>Con asesor</dd>
+          </div>
+        </dl>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 120ms;">
+            <p class="testimonial-quote">
+              “Empecé con S/ 500 a 4 semanas y supe exactamente cuánto pagar cada lunes. Sin mensajes perdidos en Instagram ni cálculos confusos.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Rosa Q.</strong>
+              <span>Dueña de bodega · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 180ms;">
+            <p class="testimonial-quote">
+              “Para mi taller necesitaba S/ 1,000. Conversé directo con mi asesor asignado, evaluó mi negocio y acordamos 6 semanas con cuotas claras.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Carlos H.</strong>
+              <span>Técnico independiente · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 240ms;">
+            <p class="testimonial-quote">
+              “Con S/ 800 para campaña escolar en 5 semanas moví mi mercadería a tiempo. Saber que la tasa no pasa del 20% da mucha tranquilidad.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Valeria P.</strong>
+              <span>Emprendedora textil · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. PROBLEM
+         ================================================================ -->
+    <section class="section section-problem" id="problema" aria-labelledby="problema-titulo">
+      <div class="container problem-grid">
+        <div class="problem-content" data-reveal>
+          <p class="eyebrow">El problema real</p>
+          <h2 id="problema-titulo" class="section-title">
+            Pedir un préstamo semanal no debería depender de chats perdidos ni tasas ocultas.
+          </h2>
+          <p class="problem-lead">
+            Quienes necesitan entre S/ 500 y S/ 1,500 suelen quedar atrapados entre trámites lentos o conversaciones desordenadas en redes sociales sin saber qué asesor los atiende.
+            <span class="example-inline">(Narrativa de ejemplo)</span>
+          </p>
+
+          <ul class="problem-list">
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Dependencia de Instagram o TikTok:</strong> los mensajes se pierden y no existe un registro ordenado de clientes ni cuotas semanales <em>(ejemplo)</em>.
+              </div>
+            </li>
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Falta de claridad en tasas y semanas:</strong> muchos no saben cuánto pagarán cada semana ni cuándo aplica un plazo de 6 semanas <em>(ejemplo)</em>.
+              </div>
+            </li>
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Sin asesor identificado para montos mayores:</strong> para montos de S/ 700, S/ 800 o S/ 1,000+ hace falta trato directo con un asesor confiable <em>(ejemplo)</em>.
+              </div>
+            </li>
+          </ul>
+
+          <p class="problem-bridge">
+            Con <strong>SolFirme</strong>, simulas tus cuotas semanales (máx. 20%), eliges a tu asesor y recibes un folio claro para un control real.
+          </p>
+        </div>
+
+        <div class="problem-media" data-reveal style="--reveal-delay: 120ms;">
+          <figure class="about-figure">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="assets/img/problema-negocio-480.avif 480w, assets/img/problema-negocio-1280.avif 1280w, assets/img/problema-negocio-2400.avif 2400w"
+                sizes="(min-width: 860px) 44vw, (min-width: 680px) 470px, 92vw"
+              >
+              <img
+                src="assets/img/problema-negocio-1280.jpg"
+                srcset="assets/img/problema-negocio-480.jpg 480w, assets/img/problema-negocio-1280.jpg 1280w, assets/img/problema-negocio-2400.jpg 2400w"
+                sizes="(min-width: 860px) 44vw, (min-width: 680px) 470px, 92vw"
+                alt="Interior de negocio local moderno iluminado con lámparas cálidas doradas y barra en negro mate"
+                width="1280"
+                height="1707"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+            <figcaption class="about-caption">Negocios locales con liquidez semanal ordenada · Imagen ilustrativa de ejemplo</figcaption>
+          </figure>
+          <div class="about-accent-card" aria-hidden="true">
+            <span class="accent-number">Máx. 20%</span>
+            <span class="accent-text">4–5 semanas<br><small>(6 sem. con asesor)</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. BENEFITS + 4 PLANES SEMANALES (Con Displacement 2.5D)
+         ================================================================ -->
+    <section class="section section-benefits" id="beneficios" aria-labelledby="beneficios-titulo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <p class="eyebrow">Condiciones claras por semana</p>
+            <h2 id="beneficios-titulo" class="section-title">Beneficios y planes semanales</h2>
+            <p class="section-subtitle">
+              Plazo habitual de 4 a 5 semanas con tasa máxima referencial del 20%. Los montos grandes (S/ 700, S/ 800, S/ 1,000 a S/ 1,500) y el plazo especial de 6 semanas se conversan con un asesor.
+              <span class="example-badge">Condiciones de ejemplo</span>
+            </p>
+          </div>
+        </div>
+
+        <dl class="benefits-pillars" data-reveal style="--reveal-delay: 60ms;">
+          <div class="pillar-card">
+            <dt>Pagos 100% semanales</dt>
+            <dd>Calendario simple de 4 a 5 semanas pensado para el flujo de caja diario de negocios locales <em>(ejemplo)</em>.</dd>
+          </div>
+          <div class="pillar-card">
+            <dt>Tope máximo de 20%</dt>
+            <dd>Sin sorpresas ni intereses escondidos: conoces el monto semanal exacto antes de confirmar <em>(ejemplo)</em>.</dd>
+          </div>
+          <div class="pillar-card">
+            <dt>Montos grandes con asesor</dt>
+            <dd>Desde S/ 700 hasta S/ 1,500 (y opción de 6 semanas) recibes trato directo con uno de nuestros 8 asesores <em>(ejemplo)</em>.</dd>
+          </div>
+        </dl>
+
+        <div class="menu-bar" data-reveal>
+          <div class="menu-bar-left">
+            <h3 class="menu-subheading">Planes destacados (S/ 500 – S/ 1,500)</h3>
+            <button type="button" class="gyro-btn" id="gyro-permission-btn" aria-pressed="false" hidden>
+              Activar giroscopio en iPhone
+            </button>
+          </div>
+          <div class="menu-filters" role="group" aria-label="Filtrar planes de préstamo">
+            <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="estandar" aria-pressed="false">4–5 sem.</button>
+            <button type="button" class="filter-btn" data-filter="asesor" aria-pressed="false">Con asesor</button>
+            <button type="button" class="filter-btn" data-filter="seis-sem" aria-pressed="false">Hasta 6 sem.</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="menu-status" aria-live="polite">Mostrando 4 planes de préstamo de ejemplo.</p>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Plan 1: S/ 500 -->
+          <article class="menu-card" data-category="estandar" data-reveal>
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/credito-impulso-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/credito-impulso-480.avif 480w, assets/img/credito-impulso-1280.avif 1280w, assets/img/credito-impulso-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/credito-impulso-1280.jpg"
+                  srcset="assets/img/credito-impulso-480.jpg 480w, assets/img/credito-impulso-1280.jpg 1280w, assets/img/credito-impulso-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Mostrador de tienda de barrio moderna con terminal de pago negro mate y productos ordenados bajo luz cálida"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">4 a 5 semanas</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Impulso Semanal</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 500</span>
+                  <span class="price-label">Tasa máx. 20%</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Aprobación directa en 4 o 5 semanas para capital rápido, urgencias de caja o iniciar tu historial con nosotros.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">4 o 5 pagos semanales</span>
+                <button type="button" class="card-sim-btn" data-open-simulator="500">Simular S/ 500</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plan 2: S/ 700 - S/ 800 -->
+          <article class="menu-card" data-category="asesor seis-sem" data-reveal style="--reveal-delay: 80ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/credito-mercaderia-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/credito-mercaderia-480.avif 480w, assets/img/credito-mercaderia-1280.avif 1280w, assets/img/credito-mercaderia-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/credito-mercaderia-1280.jpg"
+                  srcset="assets/img/credito-mercaderia-480.jpg 480w, assets/img/credito-mercaderia-1280.jpg 1280w, assets/img/credito-mercaderia-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Textiles doblados y cajas kraft de inventario ordenadas en un taller emprendedor iluminado con luz dorada"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip menu-chip-dark">Conversado con asesor</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Capital de Mercadería</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 700 – 800</span>
+                  <span class="price-label">Evaluado con asesor</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Para reponer stock o campañas semanales. Monto y opción de hasta 6 semanas coordinados directamente con tu asesor.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">4, 5 o 6 semanas (con asesor)</span>
+                <button type="button" class="card-sim-btn" data-open-simulator="800">Simular S/ 800</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plan 3: S/ 1,000 -->
+          <article class="menu-card" data-category="asesor seis-sem" data-reveal style="--reveal-delay: 140ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/credito-herramientas-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/credito-herramientas-480.avif 480w, assets/img/credito-herramientas-1280.avif 1280w, assets/img/credito-herramientas-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/credito-herramientas-1280.jpg"
+                  srcset="assets/img/credito-herramientas-480.jpg 480w, assets/img/credito-herramientas-1280.jpg 1280w, assets/img/credito-herramientas-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Herramientas de precisión y laptop oscura sobre mesa de trabajo iluminada con lámpara cálida"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip menu-chip-dark">Conversado con asesor</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Equipamiento y Taller</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 1,000</span>
+                  <span class="price-label">Evaluado con asesor</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Inversión para herramientas o maquinaria ligera. Un asesor revisa tu flujo semanal para acordar 4, 5 o 6 semanas.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">4, 5 o 6 semanas (con asesor)</span>
+                <button type="button" class="card-sim-btn" data-open-simulator="1000">Simular S/ 1,000</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Plan 4: S/ 1,500 -->
+          <article class="menu-card" data-category="asesor seis-sem" data-reveal style="--reveal-delay: 200ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/credito-crecimiento-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/credito-crecimiento-480.avif 480w, assets/img/credito-crecimiento-1280.avif 1280w, assets/img/credito-crecimiento-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/credito-crecimiento-1280.jpg"
+                  srcset="assets/img/credito-crecimiento-480.jpg 480w, assets/img/credito-crecimiento-1280.jpg 1280w, assets/img/credito-crecimiento-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Negocio local próspero con lámparas colgantes doradas y mostrador negro mate atendiendo clientes"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip menu-chip-dark">Monto grande · 6 sem.</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Crecimiento de Negocio</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 1,500</span>
+                  <span class="price-label">Conversado con asesor</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Monto máximo para clientes con historial o negocios consolidados, con opción especial de 6 semanas previa evaluación de asesor.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">5 o 6 semanas · Tasa máx. 20%</span>
+                <button type="button" class="card-sim-btn" data-open-simulator="1500">Simular S/ 1,500</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         EQUIPO DE 8 ASESORES (Con filtro y preselección al simulador)
+         ================================================================ -->
+    <section class="section section-advisors" id="asesores" aria-labelledby="asesores-titulo">
+      <div class="container">
+        <div class="advisors-header" data-reveal>
+          <div>
+            <p class="eyebrow">Atención humana directa</p>
+            <h2 id="asesores-titulo" class="section-title">Nuestro equipo de 8 asesores</h2>
+            <p class="section-subtitle">
+              Para montos desde S/ 700, plazos de 6 semanas o dudas sobre tu negocio, elige directamente con quién conversar.
+              <span class="example-badge">Perfiles e ilustraciones de ejemplo</span>
+            </p>
+          </div>
+          <div class="advisor-filters" role="group" aria-label="Filtrar asesores por especialidad">
+            <button type="button" class="filter-btn is-active" data-advisor-filter="todos" aria-pressed="true">Todos (8)</button>
+            <button type="button" class="filter-btn" data-advisor-filter="grandes" aria-pressed="false">S/ 700+</button>
+            <button type="button" class="filter-btn" data-advisor-filter="comercio" aria-pressed="false">Comercio</button>
+            <button type="button" class="filter-btn" data-advisor-filter="rapido" aria-pressed="false">Rápido</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="advisor-status" aria-live="polite">Mostrando 8 asesores de ejemplo.</p>
+
+        <div class="advisors-grid">
+          <!-- Asesor 1 -->
+          <article class="advisor-card" data-advisor-cat="grandes comercio" data-reveal>
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-1.svg" alt="Ilustración de perfil de Andrea Salazar, asesora senior de créditos" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Montos S/ 700–1,500</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Andrea Salazar</h3>
+              <p class="advisor-role">Asesora Senior · Plazos de 6 semanas</p>
+              <p class="advisor-trait">Especialista en evaluar montos grandes y estructurar pagos semanales cómodos para bodegas y tiendas <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="1000" data-advisor-name="Andrea Salazar">Simular con Andrea</button>
+            </div>
+          </article>
+
+          <!-- Asesor 2 -->
+          <article class="advisor-card" data-advisor-cat="rapido" data-reveal style="--reveal-delay: 50ms;">
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-2.svg" alt="Ilustración de perfil de Diego Quispe, asesor de evaluación rápida" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Evaluación rápida</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Diego Quispe</h3>
+              <p class="advisor-role">Asesor Express · S/ 500 a S/ 700</p>
+              <p class="advisor-trait">Enfocado en primeros créditos de 4 semanas y atención ágil para urgencias de capital diario <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="500" data-advisor-name="Diego Quispe">Simular con Diego</button>
+            </div>
+          </article>
+
+          <!-- Asesor 3 -->
+          <article class="advisor-card" data-advisor-cat="comercio grandes" data-reveal style="--reveal-delay: 100ms;">
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-3.svg" alt="Ilustración de perfil de Sofía Mendoza, asesora de emprendedoras" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Campañas y textil</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Sofía Mendoza</h3>
+              <p class="advisor-role">Asesora Comercial · Emprendedoras</p>
+              <p class="advisor-trait">Acompaña negocios de ropa, repostería y ventas por catálogo con planes de 5 y 6 semanas <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="800" data-advisor-name="Sofía Mendoza">Simular con Sofía</button>
+            </div>
+          </article>
+
+          <!-- Asesor 4 -->
+          <article class="advisor-card" data-advisor-cat="grandes" data-reveal style="--reveal-delay: 150ms;">
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-4.svg" alt="Ilustración de perfil de Marco Vargas, asesor de talleres y servicios" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Talleres · S/ 1,000+</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Marco Vargas</h3>
+              <p class="advisor-role">Asesor de Equipamiento y Servicios</p>
+              <p class="advisor-trait">Evalúa créditos de S/ 1,000 a S/ 1,500 para técnicos, mecánicos, barberías y herramientas de trabajo <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="1200" data-advisor-name="Marco Vargas">Simular con Marco</button>
+            </div>
+          </article>
+
+          <!-- Asesor 5 -->
+          <article class="advisor-card" data-advisor-cat="comercio rapido" data-reveal>
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-5.svg" alt="Ilustración de perfil de Luciana Flores, asesora de mercados" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Mercados y ferias</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Luciana Flores</h3>
+              <p class="advisor-role">Asesora de Campo · Zona Norte</p>
+              <p class="advisor-trait">Atención cercana para puestos de mercado y comerciantes con cobros semanales flexibles <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="700" data-advisor-name="Luciana Flores">Simular con Luciana</button>
+            </div>
+          </article>
+
+          <!-- Asesor 6 -->
+          <article class="advisor-card" data-advisor-cat="grandes" data-reveal style="--reveal-delay: 50ms;">
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-6.svg" alt="Ilustración de perfil de Javier Paredes, asesor de renovaciones" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Renovaciones</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Javier Paredes</h3>
+              <p class="advisor-role">Asesor de Fidelización · S/ 1,500</p>
+              <p class="advisor-trait">Gestiona ampliaciones de línea y beneficios para clientes puntuales que suben a montos grandes <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="1500" data-advisor-name="Javier Paredes">Simular con Javier</button>
+            </div>
+          </article>
+
+          <!-- Asesor 7 -->
+          <article class="advisor-card" data-advisor-cat="rapido comercio" data-reveal style="--reveal-delay: 100ms;">
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-7.svg" alt="Ilustración de perfil de Camila Torres, asesora digital" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Negocios online</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Camila Torres</h3>
+              <p class="advisor-role">Asesora Digital · Validación web</p>
+              <p class="advisor-trait">Ayuda a tiendas de Instagram/TikTok a formalizar su historial y acceder a créditos en 4 a 5 semanas <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="800" data-advisor-name="Camila Torres">Simular con Camila</button>
+            </div>
+          </article>
+
+          <!-- Asesor 8 -->
+          <article class="advisor-card" data-advisor-cat="comercio" data-reveal style="--reveal-delay: 150ms;">
+            <div class="advisor-avatar">
+              <img src="assets/asesores/asesor-8.svg" alt="Ilustración de perfil de Rodrigo Huamán, asesor de zona sur" width="240" height="240" loading="lazy" decoding="async">
+              <span class="advisor-tag">Zona Sur y Este</span>
+            </div>
+            <div class="advisor-body">
+              <h3 class="advisor-name">Rodrigo Huamán</h3>
+              <p class="advisor-role">Asesor de Campo · Gastronomía</p>
+              <p class="advisor-trait">Especializado en restaurantes, carritos de comida y negocios familiares con ventas semanales <em>(ejemplo)</em>.</p>
+              <button type="button" class="advisor-btn" data-open-simulator="700" data-advisor-name="Rodrigo Huamán">Simular con Rodrigo</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. HOW IT WORKS
+         ================================================================ -->
+    <section class="section section-how" id="como-funciona" aria-labelledby="how-titulo">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">Proceso simple y ordenado</p>
+          <h2 id="how-titulo" class="section-title">Tres pasos para recibir tu microcrédito semanal</h2>
+          <p class="section-subtitle">
+            Sin filas interminables ni mensajes perdidos. Todo queda registrado con folio y asesor asignado.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card" data-reveal>
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3 class="step-title">Simula tu pago semanal</h3>
+            <p class="step-desc">
+              Elige entre S/ 500 y S/ 1,500 en 4 o 5 semanas (tasa máx. 20%), o marca 6 semanas si evalúas un monto desde S/ 700 <em>(ejemplo)</em>.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal style="--reveal-delay: 90ms;">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3 class="step-title">Coordina con tu asesor</h3>
+            <p class="step-desc">
+              Registra tus datos, elige a uno de nuestros 8 asesores y obtén tu folio único para validar tu solicitud sin caos <em>(ejemplo)</em>.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal style="--reveal-delay: 180ms;">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3 class="step-title">Desembolso y seguimiento</h3>
+            <p class="step-desc">
+              Recibes el abono directo a tu cuenta o billetera digital y llevas el control exacto de tus fechas semanales <em>(ejemplo)</em>.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. FAQ
+         ================================================================ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-titulo" class="section-title">Dudas clave antes de solicitar</h2>
+          <p class="section-subtitle">
+            Respuestas claras sobre pagos semanales, tasa máxima del 20% y montos conversados con asesores.
+            <span class="example-badge">Información de ejemplo</span>
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal style="--reveal-delay: 80ms;">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>¿Cuál es la tasa máxima y en cuántas semanas se paga?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Los préstamos se pagan semanalmente en un plazo habitual de <strong>4 a 5 semanas</strong> con una <strong>tasa máxima referencial del 20%</strong>. En montos grandes (desde S/ 700), puede habilitarse un plazo de hasta <strong>6 semanas</strong> previa conversación con un asesor <em>(condiciones de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Por qué montos como S/ 700, S/ 800 o S/ 1,000 se conversan con un asesor?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Porque evaluamos el ritmo real de ventas de tu negocio para ajustar la cuota semanal y confirmar si conviene 4, 5 o 6 semanas sin ahogar tu flujo de caja <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Cómo y dónde puedo pagar mis cuotas semanales?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Puedes abonar cada semana mediante transferencia bancaria, Yape, Plin o agente autorizado, indicando siempre tu código de folio para mantener tu historial al día <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Por qué usar esta web en lugar de escribir solo por Instagram o TikTok?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Aquí calculas tu cuota semanal al instante, ves el calendario estimado, eliges a tu asesor y recibes un código de folio ordenado sin que tu mensaje se pierda entre chats <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. CTA FINAL
+         ================================================================ -->
+    <section class="section section-cta" id="cta-final" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <p class="eyebrow cta-eyebrow">Simulador semanal · Tasa máx. 20% (ejemplo)</p>
+          <h2 id="cta-titulo" class="cta-title">
+            Calcula tu cuota semanal de S/ 500 a S/ 1,500 en segundos.
+          </h2>
+          <p class="cta-lead">
+            Prueba 4 o 5 semanas (o 6 semanas para montos desde S/ 700 con asesor) y registra una solicitud demostrativa con folio al instante.
+            <span class="example-inline">(Llamado a la acción de ejemplo)</span>
+          </p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary" data-open-simulator="700">
+              <span>Abrir simulador semanal</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#asesores" class="btn btn-cta-outline">Elegir un asesor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid" data-reveal>
+        <div class="footer-brand">
+          <a href="#inicio" class="brand brand-light">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="24" height="24" rx="7" fill="#F5B800"/>
+                <path d="M9 17.5L13 13.5L15.8 16.3L20 10.5M20 10.5H15.8M20 10.5V14.7" stroke="#0C0D0F" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">SolFirme</span>
+              <span class="brand-tag">Ejemplo</span>
+            </span>
+          </a>
+          <p class="footer-summary">
+            Préstamos semanales de S/ 500 a S/ 1,500 en 4 a 5 semanas (y 6 semanas conversadas con asesor para montos grandes).
+          </p>
+          <p class="footer-disclaimer">
+            Nota: Página demostrativa de portafolio. El nombre comercial, las tasas (máx. 20% referencial), las cuotas semanales, el equipo de asesores y los datos de contacto son únicamente <strong>de ejemplo</strong>.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Atención <span class="footer-example-tag">(ejemplo)</span></h2>
+          <dl class="hours-list">
+            <div class="hours-row">
+              <dt>Lunes a Viernes</dt>
+              <dd>08:30 – 19:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Sábados</dt>
+              <dd>09:00 – 14:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Web 24/7</dt>
+              <dd>Simulador semanal</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Oficina <span class="footer-example-tag">(ejemplo)</span></h2>
+          <address class="footer-address">
+            <p>
+              <strong>Av. Emprendedores 450, Of. 204</strong><br>
+              Lima, Perú<br>
+              <span class="muted-note">(Dirección ficticia de muestra)</span>
+            </p>
+            <p class="footer-contact">
+              <a href="mailto:hola@solfirme-ejemplo.test">hola@solfirme-ejemplo.test</a><br>
+              <span>+51 900 000 000 (Teléfono de ejemplo)</span>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 SolFirme Microfinanzas (Proyecto de ejemplo) · Portafolio</p>
+        <a href="#inicio" class="back-to-top">
+          <span>Volver arriba</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal interactivo <dialog>: Simulador Semanal (máx. 20%) + Asesor + Folio -->
+  <dialog class="sim-modal" id="simulador-modal" aria-labelledby="sim-modal-titulo">
+    <div class="sim-modal-shell">
+      <div class="sim-modal-header">
+        <div>
+          <p class="eyebrow sim-modal-eyebrow">Simulador semanal · Tasa máx. 20% (ejemplo)</p>
+          <h2 id="sim-modal-titulo" class="sim-modal-title">Simula tu préstamo semanal</h2>
+        </div>
+        <button type="button" class="sim-modal-close" id="sim-modal-close" aria-label="Cerrar simulador de préstamo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Columna izquierda: Simulador semanal -->
+        <div class="sim-calc-card">
+          <div class="sim-amount-head">
+            <label for="sim-monto-range" class="control-label">1. Monto solicitado</label>
+            <output id="sim-monto-output" class="sim-amount-value" for="sim-monto-range">S/ 500</output>
+          </div>
+
+          <input
+            type="range"
+            id="sim-monto-range"
+            class="sim-range"
+            min="500"
+            max="1500"
+            step="50"
+            value="500"
+          >
+          <div class="sim-range-labels" aria-hidden="true">
+            <span>S/ 500</span>
+            <span>S/ 1,000</span>
+            <span>S/ 1,500</span>
+          </div>
+
+          <div class="pill-row sim-presets" role="group" aria-label="Montos rápidos">
+            <button type="button" class="slot-btn is-active" data-sim-preset="500">S/ 500</button>
+            <button type="button" class="slot-btn" data-sim-preset="700">S/ 700</button>
+            <button type="button" class="slot-btn" data-sim-preset="800">S/ 800</button>
+            <button type="button" class="slot-btn" data-sim-preset="1000">S/ 1,000</button>
+            <button type="button" class="slot-btn" data-sim-preset="1500">S/ 1,500</button>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">2. Plazo en semanas <small>(pagos semanales)</small></span>
+            <div class="pill-row" role="group" aria-label="Cantidad de semanas">
+              <button type="button" class="slot-btn is-active" data-sim-semanas="4" aria-pressed="true">4 semanas</button>
+              <button type="button" class="slot-btn" data-sim-semanas="5" aria-pressed="false">5 semanas</button>
+              <button type="button" class="slot-btn" data-sim-semanas="6" aria-pressed="false" id="btn-seis-semanas">6 semanas (S/ 700+)</button>
+            </div>
+          </div>
+
+          <!-- Aviso dinámico para montos grandes / 6 semanas conversados con asesor -->
+          <div class="sim-advisor-alert" id="sim-advisor-alert" hidden>
+            <strong>Conversado con asesor:</strong> Los montos desde S/ 700 (como S/ 700, S/ 800, S/ 1,000 a S/ 1,500) y el plazo especial de 6 semanas se coordinan directamente con tu asesor asignado.
+          </div>
+
+          <!-- Resumen en vivo + calendario semanal -->
+          <div class="sim-summary-box" aria-live="polite">
+            <div class="sim-summary-main">
+              <span>Cuota semanal <small>(ejemplo)</small></span>
+              <strong id="sim-cuota-valor">S/ 145.00</strong>
+            </div>
+            <div class="sim-summary-grid">
+              <div>
+                <span>Plazo y tasa</span>
+                <strong id="sim-resumen-tasa">4 semanas · 16% ref.</strong>
+              </div>
+              <div>
+                <span>Total referencial</span>
+                <strong id="sim-total-valor">S/ 580.00</strong>
+              </div>
+            </div>
+            <div class="sim-schedule">
+              <span class="sim-schedule-label">Calendario semanal estimado (ejemplo):</span>
+              <ul class="sim-schedule-list" id="sim-schedule-list"></ul>
+            </div>
+            <p class="sim-disclaimer">
+              Tasa máxima referencial del 20% (ejemplo ilustrativo). No constituye contrato ni oferta financiera vinculante.
+            </p>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Solicitud estructurada con selección de asesor -->
+        <div class="sim-form-card">
+          <h3 class="sim-form-title">Registra tu solicitud</h3>
+          <p class="sim-form-sub">Elige a tu asesor y recibe un folio único de seguimiento.</p>
+
+          <form class="sim-form" id="sim-form">
+            <div class="control-group">
+              <label class="control-label" for="sim-asesor">Asesor asignado <small>(ejemplo)</small></label>
+              <select id="sim-asesor" class="control-input">
+                <option value="Andrea Salazar">Andrea Salazar — Montos S/ 700–1,500 y 6 sem.</option>
+                <option value="Diego Quispe">Diego Quispe — Evaluación rápida (S/ 500–700)</option>
+                <option value="Sofía Mendoza">Sofía Mendoza — Campañas y emprendedoras</option>
+                <option value="Marco Vargas">Marco Vargas — Talleres y S/ 1,000+</option>
+                <option value="Luciana Flores">Luciana Flores — Mercados y Zona Norte</option>
+                <option value="Javier Paredes">Javier Paredes — Renovaciones hasta S/ 1,500</option>
+                <option value="Camila Torres">Camila Torres — Negocios digitales</option>
+                <option value="Rodrigo Huamán">Rodrigo Huamán — Gastronomía y Zona Sur</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="sim-nombre">Nombre completo <small>(ejemplo)</small></label>
+              <input type="text" id="sim-nombre" class="control-input" placeholder="Ej. Luis Paredes" autocomplete="name" required>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="sim-celular">WhatsApp / Celular <small>(ejemplo)</small></label>
+              <input type="tel" id="sim-celular" class="control-input" placeholder="Ej. 900 000 000" required>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="sim-rubro">Actividad o rubro</label>
+              <select id="sim-rubro" class="control-input">
+                <option value="Bodega / Comercio">Bodega / Comercio</option>
+                <option value="Servicios / Taller">Servicios / Taller</option>
+                <option value="Emprendimiento digital">Emprendimiento digital</option>
+                <option value="Gastronomía / Mercado">Gastronomía / Mercado</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary sim-submit">
+              Registrar solicitud (ejemplo)
+            </button>
+            <p class="booking-demo-note">Simulación local de portafolio: los datos no salen de tu navegador.</p>
+          </form>
+
+          <!-- Comprobante + historial local -->
+          <div class="sim-confirmation" id="sim-confirmacion" tabindex="-1" hidden>
+            <p class="confirm-badge">Solicitud registrada · Ejemplo</p>
+            <h4 class="confirm-title">Folio generado con éxito</h4>
+            <div class="confirm-details" id="sim-confirmacion-detalles"></div>
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-primary" id="sim-nueva">Simular otro monto</button>
+              <button type="button" class="btn btn-cancel" id="sim-limpiar">Eliminar solicitud de prueba</button>
+            </div>
+          </div>
+
+          <div class="sim-tracker" id="sim-tracker" hidden>
+            <p class="sim-tracker-title">Últimas solicitudes guardadas (demo local)</p>
+            <ul class="sim-tracker-list" id="sim-tracker-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PULSO 24 — Gimnasio y Entrenamiento Funcional (Ejemplo de Portafolio)</title>
+  <meta name="description" content="Gimnasio de entrenamiento funcional, boxeo, spinning y fuerza con horario interactivo de clases y pase de prueba gratis. Proyecto de ejemplo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-gimnasio-480.avif 480w, assets/img/hero-gimnasio-1280.avif 1280w, assets/img/hero-gimnasio-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <script src="displacement.js" defer></script>
+  <style>
+    :root {
+      --jet: #09090b;
+      --zinc: #18181b;
+      --lime: #c8ff00;
+      --white: #fafafa;
+      --muted: #a1a1aa;
+      --line: #27272a;
+      --font-disp: "Anton", Impact, sans-serif;
+      --font-tech: "Chakra Petch", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-tech); background: var(--jet); color: var(--white); line-height: 1.55; overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .container { width: min(100% - 2rem, 1140px); margin-inline: auto; }
+
+    header { border-bottom: 1px solid var(--line); padding: 1rem 0; position: sticky; top: 0; z-index: 60; background: rgba(9,9,11,0.94); backdrop-filter: blur(8px); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .logo { font-family: var(--font-disp); font-size: 1.75rem; letter-spacing: 0.04em; color: var(--lime); }
+    .btn-lime {
+      padding: 0.6rem 1.2rem; background: var(--lime); color: var(--jet);
+      font-weight: 700; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .btn-lime:hover { background: #dcff5c; }
+
+    .hero { padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .kicker { color: var(--lime); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.65rem; }
+    h1 { margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(3rem, 9vw, 5.5rem); line-height: 0.94; letter-spacing: 0.01em; text-transform: uppercase; }
+    .hero p { margin: 0 0 1.75rem; color: var(--muted); max-width: 48ch; }
+    .hero-media { position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--line); overflow: hidden; }
+    .hero-media picture, .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+    .displacement-stage .displacement-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transform: translateZ(0); }
+    .displacement-stage.is-displacement-ready img { opacity: 0; }
+
+    .ticker { background: var(--lime); color: var(--jet); padding: 0.6rem 0; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; text-align: center; }
+
+    .sec { padding: clamp(3rem, 6vw, 5rem) 0; border-bottom: 1px solid var(--line); }
+    h2 { margin: 0 0 1.25rem; font-family: var(--font-disp); font-size: clamp(2.1rem, 5vw, 3.3rem); text-transform: uppercase; letter-spacing: 0.02em; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+    .f-btn { padding: 0.45rem 0.9rem; border: 1px solid var(--line); font-size: 0.84rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .f-btn.active { background: var(--lime); color: var(--jet); border-color: var(--lime); }
+
+    .sched-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+    .cls-row {
+      background: var(--zinc); border: 1px solid var(--line); padding: 1rem 1.2rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+    }
+    .cls-row.hidden { display: none; }
+    .cls-time { color: var(--lime); font-weight: 700; font-size: 0.9rem; display: block; }
+    .cls-name { font-weight: 700; font-size: 1.08rem; }
+    .cls-coach { font-size: 0.84rem; color: var(--muted); display: block; }
+
+    .plans { display: grid; grid-template-columns: 1fr; gap: 1.15rem; }
+    .plan { background: var(--zinc); border: 1px solid var(--line); padding: 1.65rem; display: flex; flex-direction: column; gap: 0.65rem; }
+    .plan.featured { border: 2px solid var(--lime); }
+    .plan-price { font-family: var(--font-disp); font-size: 2.5rem; color: var(--lime); line-height: 1; }
+    .plan p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+    footer { padding: 2rem 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+
+    dialog { background: var(--zinc); color: var(--white); border: 2px solid var(--lime); padding: 1.6rem; width: min(92vw, 460px); }
+    dialog::backdrop { background: rgba(0,0,0,0.82); }
+    dialog h3 { margin: 0 0 0.85rem; font-family: var(--font-disp); font-size: 2rem; color: var(--lime); text-transform: uppercase; }
+    .d-in { width: 100%; min-height: 44px; padding: 0.6rem 0.8rem; background: var(--jet); border: 1px solid var(--line); color: var(--white); font: inherit; margin-bottom: 0.8rem; }
+    .pass-ok { margin-top: 0.85rem; padding: 0.9rem; background: var(--jet); border: 1px dashed var(--lime); font-size: 0.9rem; }
+    .pass-ok[hidden] { display: none; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    @media (max-width: 420px) {
+      .btn-lime, .f-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .cls-row { padding: 0.9rem 1rem; }
+    }
+    @media (min-width: 760px) {
+      .hero-grid { grid-template-columns: 1.05fr 0.95fr; }
+      .plans { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">PULSO 24</a>
+      <button type="button" class="btn-lime" data-open-pass="Clase de prueba gratis">Pase gratis</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="kicker">Funcional · Box · Spinning · Ejemplo</p>
+          <h1>Entrena fuerte. Sin excusas.</h1>
+          <p>Clases grupales dirigidas por coach, zona libre de pesas y horarios desde las 6:00 a.m. Reserva tu primera clase de prueba sin costo.</p>
+          <button type="button" class="btn-lime" data-open-pass="Clase de prueba gratis">Reservar clase de prueba →</button>
+        </div>
+        <div class="hero-media displacement-stage" data-displacement-depth="assets/displacement/hero-gimnasio-depth.png" data-displacement-max="24">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-gimnasio-480.avif 480w, assets/img/hero-gimnasio-1280.avif 1280w, assets/img/hero-gimnasio-2400.avif 2400w" sizes="(min-width: 760px) 46vw, 94vw">
+            <img src="assets/img/hero-gimnasio-1280.jpg" srcset="assets/img/hero-gimnasio-480.jpg 480w, assets/img/hero-gimnasio-1280.jpg 1280w, assets/img/hero-gimnasio-2400.jpg 2400w" sizes="(min-width: 760px) 46vw, 94vw" alt="Arte cinético de gimnasio funcional Pulso 24" width="1280" height="720" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker">FUNCIONAL · BOXEO FIT · SPINNING · MOVILIDAD · SIN MATRÍCULA OCULTA (EJEMPLO)</div>
+
+    <section class="sec" id="horarios">
+      <div class="container">
+        <h2>Horario de clases (ejemplo)</h2>
+        <div class="filters" role="group" aria-label="Filtrar clases">
+          <button type="button" class="f-btn active" data-f="all">Todas</button>
+          <button type="button" class="f-btn" data-f="funcional">Funcional</button>
+          <button type="button" class="f-btn" data-f="box">Box</button>
+          <button type="button" class="f-btn" data-f="spinning">Spinning</button>
+        </div>
+        <div class="sched-grid">
+          <div class="cls-row" data-c="funcional"><div><span class="cls-time">06:30 · LUN / MIÉ / VIE</span><span class="cls-name">Full Body Metcon</span><span class="cls-coach">Coach Bruno · 50 min</span></div><button type="button" class="btn-lime" data-open-pass="Full Body Metcon (06:30)">Probar</button></div>
+          <div class="cls-row" data-c="box"><div><span class="cls-time">18:30 · MAR / JUE</span><span class="cls-name">Boxeo &amp; Saco Heavy</span><span class="cls-coach">Coach Valeria · 55 min</span></div><button type="button" class="btn-lime" data-open-pass="Boxeo Heavy (18:30)">Probar</button></div>
+          <div class="cls-row" data-c="spinning"><div><span class="cls-time">19:30 · LUN A VIE</span><span class="cls-name">Indoor Cycling Sprint</span><span class="cls-coach">Coach Franco · 45 min</span></div><button type="button" class="btn-lime" data-open-pass="Indoor Cycling (19:30)">Probar</button></div>
+          <div class="cls-row" data-c="funcional"><div><span class="cls-time">09:00 · SÁBADOS</span><span class="cls-name">Team WOD &amp; Movilidad</span><span class="cls-coach">Coach Bruno · 60 min</span></div><button type="button" class="btn-lime" data-open-pass="Team WOD Sábado (09:00)">Probar</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="planes">
+      <div class="container">
+        <h2>Planes en soles (ejemplo)</h2>
+        <div class="plans">
+          <div class="plan"><strong>Plan Mensual</strong><span class="plan-price">S/ 139</span><p>Acceso libre a zona de fuerza + 3 clases grupales por semana.</p><button type="button" class="btn-lime" data-open-pass="Plan Mensual (S/ 139)">Elegir</button></div>
+          <div class="plan featured"><strong>Trimestral Pro</strong><span class="plan-price">S/ 349</span><p>Clases ilimitadas, evaluación corporal inicial y congelamiento de 10 días.</p><button type="button" class="btn-lime" data-open-pass="Trimestral Pro (S/ 349)">Elegir</button></div>
+          <div class="plan"><strong>Pase Libre Mes</strong><span class="plan-price">S/ 189</span><p>Acceso total sin límites a todas las disciplinas + invitado 1 vez al mes.</p><button type="button" class="btn-lime" data-open-pass="Pase Libre Mes (S/ 189)">Elegir</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">PULSO 24 (EJEMPLO DE PORTAFOLIO · SOVEREIGN LOGIC) · AV. ANGAMOS 1120 · HORARIOS Y TARIFAS DE EJEMPLO.</div>
+  </footer>
+
+  <dialog id="gym-dlg">
+    <h3>Genera tu pase</h3>
+    <form id="gym-form">
+      <input class="d-in" id="g-item" type="text" readonly>
+      <input class="d-in" id="g-name" type="text" placeholder="Tu nombre (ejemplo)" required>
+      <button type="submit" class="btn-lime" style="width:100%">Generar código P24 →</button>
+      <button type="button" id="g-close" style="width:100%;margin-top:0.5rem;padding:0.45rem;color:var(--muted)">Cerrar</button>
+    </form>
+    <div class="pass-ok" id="g-ok" role="status" aria-live="polite" hidden></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const dlg = document.getElementById("gym-dlg");
+      const gItem = document.getElementById("g-item");
+      const gOk = document.getElementById("g-ok");
+
+      document.querySelectorAll(".f-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const f = b.dataset.f;
+          document.querySelectorAll(".f-btn").forEach((x) => x.classList.toggle("active", x === b));
+          document.querySelectorAll(".cls-row").forEach((r) => r.classList.toggle("hidden", f !== "all" && r.dataset.c !== f));
+        });
+      });
+
+      document.querySelectorAll("[data-open-pass]").forEach((b) => {
+        b.addEventListener("click", () => { gItem.value = b.dataset.openPass; gOk.hidden = true; dlg.showModal(); });
+      });
+      document.getElementById("g-close").addEventListener("click", () => dlg.close());
+      const gymForm = document.getElementById("gym-form");
+      gymForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const submitBtn = gymForm.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
+        const code = `P24-${Math.floor(1000 + Math.random() * 9000)}`;
+        const who = document.getElementById("g-name").value.trim();
+        const msg = `Hola Pulso 24 (ejemplo), soy ${who}. Quiero activar: ${gItem.value}. Pase: ${code}.`;
+        gOk.innerHTML = `<strong>Pase activo · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(gItem.value)}.<br><a href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:var(--lime);font-weight:700;text-decoration:underline">Confirmar por WhatsApp →</a>`;
+        gOk.hidden = false;
+        setTimeout(() => {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
+        }, 250);
+      });
+    })();
+  </script>
+</body>
+</html>

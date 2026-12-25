@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vértice Constructora — Arquitectura e Ingeniería a Precio Cerrado (Ejemplo)</title>
+  <meta name="description" content="Constructora especializada en arquitectura residencial, edificios boutique, espacios comerciales e infraestructura industrial con ingeniería BIM y presupuesto cerrado. Proyecto conceptual de portafolio.">
+
+  <!-- Preconnect y tipografía arquitectónica (Space Grotesk + Plus Jakarta Sans, woff2 con swap) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload imagen crítica del Hero en AVIF responsivo (LCP) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-constructora-480.avif 480w, assets/img/hero-constructora-1280.avif 1280w, assets/img/hero-constructora-2400.avif 2400w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="displacement.js" defer></script>
+  <script src="cotizador.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Aviso discreto de proyecto conceptual -->
+  <div class="demo-ribbon" id="inicio" role="note">
+    <p>Portafolio conceptual · Obras, cifras y contacto son <strong>de ejemplo</strong></p>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Vértice Constructora — Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="24" height="24" rx="5" fill="#161614"/>
+            <path d="M8 20V11.5L14 7.5L20 11.5V20" stroke="#F4F2EE" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M14 7.5V20" stroke="#D4844A" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VÉRTICE</span>
+          <span class="brand-tag">Constructora · Ejemplo</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="nav-principal" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#respaldo">Respaldo</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li>
+            <button type="button" class="nav-cta" data-open-quote="residencial">
+              Cotizar obra
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ================================================================
+         1. HERO (sin loading="lazy", con fetchpriority="high")
+            En móvil: foto 100% nítida arriba + texto espaciado abajo.
+            En escritorio: portada arquitectónica full-bleed con scrim suave.
+         ================================================================ -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-media">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="assets/img/hero-constructora-480.avif 480w, assets/img/hero-constructora-1280.avif 1280w, assets/img/hero-constructora-2400.avif 2400w"
+            sizes="100vw"
+          >
+          <img
+            src="assets/img/hero-constructora-1280.jpg"
+            srcset="assets/img/hero-constructora-480.jpg 480w, assets/img/hero-constructora-1280.jpg 1280w, assets/img/hero-constructora-2400.jpg 2400w"
+            sizes="100vw"
+            alt="Torre residencial y pabellón contemporáneo de concreto expuesto y vidrio iluminado al atardecer"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow">Ingeniería BIM · Llave en Mano · Lima (Ejemplo)</p>
+          <h1 id="hero-titulo" class="hero-title">
+            Obras de precisión arquitectónica, a <em>precio cerrado</em> y en plazo.
+          </h1>
+          <p class="hero-lead">
+            Diseñamos y construimos residencias, edificios boutique y espacios comerciales con control semanal de partidas y garantía estructural por contrato.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-quote="residencial">
+              <span>Estimar mi proyecto</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#proyectos" class="btn btn-ghost-light">Ver obras en 2.5D</a>
+          </div>
+        </div>
+
+        <dl class="hero-specs" aria-label="Compromisos clave de obra">
+          <div class="hero-spec">
+            <dt>Presupuesto</dt>
+            <dd>Precio cerrado por partidas</dd>
+          </div>
+          <div class="hero-spec">
+            <dt>Control</dt>
+            <dd>Bitácora semanal verificable</dd>
+          </div>
+          <div class="hero-spec">
+            <dt>Respaldo</dt>
+            <dd>Garantía estructural 10 años</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. SOCIAL PROOF (Métricas 2x2 móvil, estándares, testimonios y equipo)
+         ================================================================ -->
+    <section class="section section-proof" id="respaldo" aria-labelledby="respaldo-titulo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="eyebrow">Respaldo y trayectoria (datos de ejemplo)</p>
+          <h2 id="respaldo-titulo">Números auditables en cada metro cuadrado ejecutado.</h2>
+        </div>
+
+        <div class="metrics-grid" data-reveal>
+          <article class="metric-card">
+            <p class="metric-value">+42,800 m²</p>
+            <p class="metric-label">Construidos en obra residencial, comercial e industrial.</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-value">98%</p>
+            <p class="metric-label">De obras entregadas dentro de la fecha contractual.</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-value">0%</p>
+            <p class="metric-label">De adicionales no aprobados previamente por escrito.</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-value">10 años</p>
+            <p class="metric-label">De garantía estructural formal y soporte postventa.</p>
+          </article>
+        </div>
+
+        <div class="cert-strip" aria-label="Estándares y protocolos de ingeniería" data-reveal>
+          <span class="cert-badge">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2.5L16.5 5.5V10.5C16.5 14.3 13.7 17.5 10 18.5C6.3 17.5 3.5 14.3 3.5 10.5V5.5L10 2.5Z" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 10.3L9.1 12.2L13 8.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ISO 9001 (Ref.)
+          </span>
+          <span class="cert-badge">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M7 9H13M7 12.5H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            BIM LOD 350
+          </span>
+          <span class="cert-badge">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.5V10L12.5 11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            Seguridad SST
+          </span>
+          <span class="cert-badge">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 16L10 4L16 16H4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            Norma E.030
+          </span>
+        </div>
+
+        <div class="testimonials-grid" data-reveal>
+          <blockquote class="testimonial-card">
+            <p class="testimonial-quote">
+              “Recibimos nuestro edificio de 8 pisos 11 días antes del plazo. La bitácora semanal con curva S eliminó por completo la incertidumbre financiera.”
+            </p>
+            <footer class="testimonial-meta">
+              <strong>Arq. Valeria Mendoza</strong>
+              <span>Directora de Desarrollo · Grupo Mirador (Ejemplo)</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p class="testimonial-quote">
+              “Construir nuestra casa de 380 m² fue sorprendentemente ordenado. Antes de mover tierra ya sabíamos cada partida y acabado exacto sin sorpresas.”
+            </p>
+            <footer class="testimonial-meta">
+              <strong>Carlos y Andrea Paredes</strong>
+              <span>Casa Cantilever · La Molina (Ejemplo)</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card">
+            <p class="testimonial-quote">
+              “Habilitaron nuestra nave logística de 1,800 m² mientras seguíamos operando en el lote vecino. Cero incidentes y acabados impecables.”
+            </p>
+            <footer class="testimonial-meta">
+              <strong>Ing. Rodrigo Salgado</strong>
+              <span>Gerente de Operaciones · Nexo Logístico (Ejemplo)</span>
+            </footer>
+          </blockquote>
+        </div>
+
+        <!-- Dirección técnica (humaniza la constructora como en referentes líderes) -->
+        <div class="team-block" data-reveal>
+          <div class="team-header">
+            <p class="eyebrow">Dirección técnica en obra (ejemplo)</p>
+            <h3>Quienes responden directamente por tu proyecto.</h3>
+          </div>
+          <div class="team-grid">
+            <article class="team-card">
+              <span class="team-avatar" aria-hidden="true">MA</span>
+              <div>
+                <h4>Ing. Martín Alarcón</h4>
+                <p class="team-role">Director de Ingeniería · CIP (Ejemplo)</p>
+                <p class="team-bio">16 años dirigiendo estructuras sismorresistentes y edificios multifamiliares.</p>
+              </div>
+            </article>
+            <article class="team-card">
+              <span class="team-avatar" aria-hidden="true">LC</span>
+              <div>
+                <h4>Arq. Lucía Cáceres</h4>
+                <p class="team-role">Líder de Arquitectura y BIM · CAP (Ejemplo)</p>
+                <p class="team-bio">Especialista en diseño residencial llave en mano y coordinación LOD 350.</p>
+              </div>
+            </article>
+            <article class="team-card">
+              <span class="team-avatar" aria-hidden="true">DR</span>
+              <div>
+                <h4>Ing. Diego Ríos</h4>
+                <p class="team-role">Gerente de Costos y Control de Obra</p>
+                <p class="team-bio">Responsable de presupuestos a suma alzada, compras y bitácoras semanales.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. PROBLEM (Dolores clásicos de obra que resolvemos)
+         ================================================================ -->
+    <section class="section section-problem" id="desafios" aria-labelledby="problema-titulo">
+      <div class="container problem-grid">
+        <div class="problem-media" data-reveal>
+          <picture>
+            <source
+              type="image/avif"
+              srcset="assets/img/problema-obra-480.avif 480w, assets/img/problema-obra-1280.avif 1280w, assets/img/problema-obra-2400.avif 2400w"
+              sizes="(max-width: 900px) 100vw, 46vw"
+            >
+            <img
+              src="assets/img/problema-obra-1280.jpg"
+              srcset="assets/img/problema-obra-480.jpg 480w, assets/img/problema-obra-1280.jpg 1280w, assets/img/problema-obra-2400.jpg 2400w"
+              sizes="(max-width: 900px) 100vw, 46vw"
+              alt="Planos arquitectónicos, nivel láser y muestras de concreto sobre una mesa de ingeniería"
+              width="1280"
+              height="960"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+          <div class="problem-caption">
+            <span class="caption-tag">Ingeniería preventiva</span>
+            <p>Detectamos cruces de instalaciones en modelo digital antes de vaciar el primer metro cúbico de concreto.</p>
+          </div>
+        </div>
+
+        <div class="problem-copy" data-reveal>
+          <p class="eyebrow">El problema real de construir</p>
+          <h2 id="problema-titulo">Por qué la mayoría de obras superan su presupuesto y su plazo.</h2>
+          <p class="section-lead">
+            En construcción tradicional, empezar con planos incompletos y metrados estimados traslada todos los errores al propietario cuando la obra ya está en marcha.
+          </p>
+
+          <ul class="problem-list">
+            <li class="problem-item">
+              <span class="problem-num" aria-hidden="true">01</span>
+              <div>
+                <h3>Presupuestos “gancho” llenos de adicionales</h3>
+                <p>Cotizaciones iniciales que omiten partidas críticas y disparan el costo final entre un 20% y 35% a mitad de obra.</p>
+              </div>
+            </li>
+            <li class="problem-item">
+              <span class="problem-num" aria-hidden="true">02</span>
+              <div>
+                <h3>Retrasos invisibles sin cronograma real</h3>
+                <p>Falta de dirección técnica diaria: el cliente recién se entera del atraso cuando la fecha de entrega ya venció.</p>
+              </div>
+            </li>
+            <li class="problem-item">
+              <span class="problem-num" aria-hidden="true">03</span>
+              <div>
+                <h3>Cero coordinación entre especialidades</h3>
+                <p>Picar muros recién tarrajeados por cruces eléctricos o sanitarios destruye acabados y alarga innecesariamente los plazos.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. BENEFITS, SERVICES & PORTFOLIO 2.5D
+         ================================================================ -->
+    <section class="section section-projects" id="servicios" aria-labelledby="servicios-titulo">
+      <div class="container">
+        <!-- Modalidades de servicio (inspirado en Turner / Balfour Beatty / Skanska) -->
+        <div class="section-header" data-reveal>
+          <p class="eyebrow">Servicios y modalidades de contratación</p>
+          <h2 id="servicios-titulo">Soluciones claras según el tipo y etapa de tu proyecto.</h2>
+        </div>
+
+        <div class="services-grid" data-reveal>
+          <article class="service-card">
+            <span class="service-tag">Design-Build</span>
+            <h3>Obra Llave en Mano</h3>
+            <p>Un solo contrato para arquitectura, ingeniería BIM, licencias municipales y construcción completa hasta la entrega de llaves.</p>
+            <button type="button" class="btn btn-link-sm" data-open-quote="residencial">Cotizar llave en mano →</button>
+          </article>
+
+          <article class="service-card">
+            <span class="service-tag">Suma Alzada</span>
+            <h3>Edificación Multifamiliar</h3>
+            <p>Ejecución de edificios residenciales y mixtos con control de curva S, calzaduras, sótanos y acabados de alta durabilidad.</p>
+            <button type="button" class="btn btn-link-sm" data-open-quote="edificio">Cotizar edificio →</button>
+          </article>
+
+          <article class="service-card">
+            <span class="service-tag">Fast-Track</span>
+            <h3>Habilitación Comercial</h3>
+            <p>Oficinas, lobbies corporativos y locales comerciales en plazos acelerados con coordinación acústica, eléctrica y de climatización.</p>
+            <button type="button" class="btn btn-link-sm" data-open-quote="comercial">Cotizar local u oficina →</button>
+          </article>
+
+          <article class="service-card">
+            <span class="service-tag">Alta Especificación</span>
+            <h3>Naves e Infraestructura</h3>
+            <p>Estructuras metálicas de grandes luces, losas industriales superplanas niveladas con láser y patios de maniobra certificados.</p>
+            <button type="button" class="btn btn-link-sm" data-open-quote="industrial">Cotizar nave industrial →</button>
+          </article>
+        </div>
+
+        <!-- Portafolio 2.5D -->
+        <div class="portfolio-anchor" id="proyectos">
+          <div class="section-header section-header-split" data-reveal>
+            <div>
+              <p class="eyebrow">Portafolio seleccionado</p>
+              <h2 id="proyectos-titulo">Obras diseñadas para durar décadas, explorables en profundidad 2.5D.</h2>
+            </div>
+            <div class="projects-controls">
+              <p class="projects-hint">Mueve el cursor sobre cada obra (o inclina tu celular) para percibir el relieve arquitectónico.</p>
+              <button type="button" id="gyro-permission-btn" class="btn-gyro" hidden aria-pressed="false">
+                Activar giroscopio 2.5D
+              </button>
+            </div>
+          </div>
+
+          <!-- Filtros de categoría (carril horizontal limpio en móvil) -->
+          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por especialidad" data-reveal>
+            <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="todos">Todas (4)</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="residencial">Residencial</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="edificio">Edificios</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="comercial">Comercial</button>
+            <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="industrial">Industrial</button>
+          </div>
+
+          <div class="projects-status" id="projects-status" aria-live="polite"></div>
+
+          <!-- Grilla de proyectos con Displacement Parallax 2.5D -->
+          <div class="projects-grid" id="projects-grid">
+            <!-- Proyecto 1: Residencial -->
+            <article class="project-card" data-category="residencial" data-reveal>
+              <div
+                class="project-stage"
+                data-displacement-depth="assets/displacement/proyecto-residencial-depth.png"
+                data-displacement-max="22"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/proyecto-residencial-480.avif 480w, assets/img/proyecto-residencial-1280.avif 1280w, assets/img/proyecto-residencial-2400.avif 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  >
+                  <img
+                    src="assets/img/proyecto-residencial-1280.jpg"
+                    srcset="assets/img/proyecto-residencial-480.jpg 480w, assets/img/proyecto-residencial-1280.jpg 1280w, assets/img/proyecto-residencial-2400.jpg 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    alt="Casa Cantilever: residencia contemporánea de concreto expuesto, madera de cedro y espejo de agua"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-badge" aria-hidden="true">2.5D</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Residencial · Llave en mano</span>
+                  <span class="project-year">2026</span>
+                </div>
+                <h3 class="project-title">Casa Cantilever</h3>
+                <p class="project-desc">Volúmenes en voladizo de concreto caravista, carpintería en cedro y eficiencia térmica pasiva.</p>
+                <dl class="project-stats">
+                  <div><dt>Área</dt><dd>410 m²</dd></div>
+                  <div><dt>Plazo</dt><dd>11 meses</dd></div>
+                  <div><dt>Distrito</dt><dd>La Molina</dd></div>
+                </dl>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-outline-sm" data-open-spec="residencial">Ver ficha técnica</button>
+                  <button type="button" class="btn btn-link-sm" data-open-quote="residencial">Cotizar similar →</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyecto 2: Edificio -->
+            <article class="project-card" data-category="edificio" data-reveal>
+              <div
+                class="project-stage"
+                data-displacement-depth="assets/displacement/proyecto-edificio-depth.png"
+                data-displacement-max="22"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/proyecto-edificio-480.avif 480w, assets/img/proyecto-edificio-1280.avif 1280w, assets/img/proyecto-edificio-2400.avif 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  >
+                  <img
+                    src="assets/img/proyecto-edificio-1280.jpg"
+                    srcset="assets/img/proyecto-edificio-480.jpg 480w, assets/img/proyecto-edificio-1280.jpg 1280w, assets/img/proyecto-edificio-2400.jpg 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    alt="Torre Piedra Alta: edificio residencial boutique de 10 pisos con fachada de piedra y balcones ajardinados"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-badge" aria-hidden="true">2.5D</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Edificios · Multifamiliar</span>
+                  <span class="project-year">2025</span>
+                </div>
+                <h3 class="project-title">Torre Piedra Alta</h3>
+                <p class="project-desc">Edificio boutique de 10 niveles con 3 sótanos, fachada ventilada en piedra y terrazas verdes.</p>
+                <dl class="project-stats">
+                  <div><dt>Área</dt><dd>3,200 m²</dd></div>
+                  <div><dt>Plazo</dt><dd>18 meses</dd></div>
+                  <div><dt>Distrito</dt><dd>Miraflores</dd></div>
+                </dl>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-outline-sm" data-open-spec="edificio">Ver ficha técnica</button>
+                  <button type="button" class="btn btn-link-sm" data-open-quote="edificio">Cotizar similar →</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyecto 3: Comercial -->
+            <article class="project-card" data-category="comercial" data-reveal>
+              <div
+                class="project-stage"
+                data-displacement-depth="assets/displacement/proyecto-comercial-depth.png"
+                data-displacement-max="22"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/proyecto-comercial-480.avif 480w, assets/img/proyecto-comercial-1280.avif 1280w, assets/img/proyecto-comercial-2400.avif 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  >
+                  <img
+                    src="assets/img/proyecto-comercial-1280.jpg"
+                    srcset="assets/img/proyecto-comercial-480.jpg 480w, assets/img/proyecto-comercial-1280.jpg 1280w, assets/img/proyecto-comercial-2400.jpg 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    alt="Atrio Corporativo Kanto: lobby comercial de doble altura con columnas de concreto, listones de roble y bronce"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-badge" aria-hidden="true">2.5D</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Comercial · Corporativo</span>
+                  <span class="project-year">2026</span>
+                </div>
+                <h3 class="project-title">Atrio Corporativo Kanto</h3>
+                <p class="project-desc">Habilitación integral de doble altura con acústica arquitectónica, iluminación técnica y bronce cepillado.</p>
+                <dl class="project-stats">
+                  <div><dt>Área</dt><dd>860 m²</dd></div>
+                  <div><dt>Plazo</dt><dd>6 meses</dd></div>
+                  <div><dt>Distrito</dt><dd>San Isidro</dd></div>
+                </dl>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-outline-sm" data-open-spec="comercial">Ver ficha técnica</button>
+                  <button type="button" class="btn btn-link-sm" data-open-quote="comercial">Cotizar similar →</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyecto 4: Industrial -->
+            <article class="project-card" data-category="industrial" data-reveal>
+              <div
+                class="project-stage"
+                data-displacement-depth="assets/displacement/proyecto-industrial-depth.png"
+                data-displacement-max="22"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/proyecto-industrial-480.avif 480w, assets/img/proyecto-industrial-1280.avif 1280w, assets/img/proyecto-industrial-2400.avif 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                  >
+                  <img
+                    src="assets/img/proyecto-industrial-1280.jpg"
+                    srcset="assets/img/proyecto-industrial-480.jpg 480w, assets/img/proyecto-industrial-1280.jpg 1280w, assets/img/proyecto-industrial-2400.jpg 2400w"
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    alt="Hub Logístico Sur: nave industrial moderna de acero oscuro, paneles prefabricados y lucernarios geométricos"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-badge" aria-hidden="true">2.5D</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="project-cat">Industrial · Logística</span>
+                  <span class="project-year">2025</span>
+                </div>
+                <h3 class="project-title">Hub Logístico Sur</h3>
+                <p class="project-desc">Estructura metálica de grandes luces, losa superplana de alta resistencia y patios de maniobra.</p>
+                <dl class="project-stats">
+                  <div><dt>Área</dt><dd>2,150 m²</dd></div>
+                  <div><dt>Plazo</dt><dd>9 meses</dd></div>
+                  <div><dt>Distrito</dt><dd>Lurín</dd></div>
+                </dl>
+                <div class="project-actions">
+                  <button type="button" class="btn btn-outline-sm" data-open-spec="industrial">Ver ficha técnica</button>
+                  <button type="button" class="btn btn-link-sm" data-open-quote="industrial">Cotizar similar →</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Estado vacío accesible si un filtro no devuelve resultados -->
+          <div class="empty-state" id="projects-empty" hidden>
+            <p>No encontramos obras en esta categoría todavía.</p>
+            <button type="button" class="btn btn-outline-sm" id="reset-filters-btn">Mostrar todas las obras</button>
+          </div>
+        </div>
+
+        <!-- Beneficios concretos de ingeniería -->
+        <div class="benefits-band" data-reveal>
+          <article class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L21 8V16L12 21L3 16V8L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 12L21 8M12 12V21M12 12L3 8" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <h3>Compatibilización BIM previa</h3>
+            <p>Modelamos arquitectura, estructuras e instalaciones en 3D antes de iniciar obra para eliminar interferencias y retrabajos.</p>
+          </article>
+
+          <article class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M8 8H16M8 12H16M8 16H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Presupuesto a suma alzada</h3>
+            <p>Desglose transparente por partidas con precios unitarios fijos y calendario de valorizaciones vinculado a hitos reales.</p>
+          </article>
+
+          <article class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 18L9 13L13 16L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7H20V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Reporte semanal con curva S</h3>
+            <p>Cada viernes recibes fotos geolocalizadas, avance físico vs. programado y proyección de cierre de la semana siguiente.</p>
+          </article>
+
+          <article class="benefit-item">
+            <span class="benefit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 6.5V12C19 16.5 15.8 19.8 12 21C8.2 19.8 5 16.5 5 12V6.5L12 3Z" stroke="currentColor" stroke-width="1.8"/><path d="M9 12.2L11 14.2L15.2 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Dossier as-built y postventa</h3>
+            <p>Entregamos planos finales conforme a obra, manual de mantenimiento y atención postventa durante toda la garantía.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. HOW IT WORKS (Proceso en 4 etapas claras)
+         ================================================================ -->
+    <section class="section section-process" id="proceso" aria-labelledby="proceso-titulo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="eyebrow">Cómo trabajamos</p>
+          <h2 id="proceso-titulo">Cuatro fases disciplinadas del terreno vacío a la entrega de llaves.</h2>
+        </div>
+
+        <ol class="process-steps" data-reveal>
+          <li class="process-step">
+            <span class="step-index">01</span>
+            <h3>Diagnóstico y visita técnica</h3>
+            <p>Evaluamos el terreno o local, parámetros urbanísticos, accesos y objetivos de inversión sin costo inicial.</p>
+            <span class="step-time">Semana 1</span>
+          </li>
+          <li class="process-step">
+            <span class="step-index">02</span>
+            <h3>Ingeniería y presupuesto cerrado</h3>
+            <p>Compatibilizamos planos en BIM, cerramos metrados exactos y firmamos cronograma y precio garantizado.</p>
+            <span class="step-time">Semanas 2 – 4</span>
+          </li>
+          <li class="process-step">
+            <span class="step-index">03</span>
+            <h3>Ejecución con residente dedicado</h3>
+            <p>Dirección técnica permanente en obra, pruebas de calidad de concreto y reportes semanales verificables.</p>
+            <span class="step-time">Según tipología</span>
+          </li>
+          <li class="process-step">
+            <span class="step-index">04</span>
+            <h3>Entrega llave en mano</h3>
+            <p>Recorrido de checklist de acabados, entrega de planos as-built y activación de garantía estructural de 10 años.</p>
+            <span class="step-time">Cierre garantizado</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. FAQ (Preguntas frecuentes accesibles con details/summary)
+         ================================================================ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-layout">
+        <div class="faq-intro" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-titulo">Claridad técnica y financiera antes de firmar.</h2>
+          <p class="section-lead">
+            Respondemos las dudas más habituales sobre presupuestos cerrados, licencias municipales y plazos de ejecución.
+          </p>
+          <button type="button" class="btn btn-outline-sm" data-open-quote="residencial">
+            Abrir estimador referencial
+          </button>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>¿Qué incluye exactamente la modalidad de precio cerrado?</summary>
+            <div class="faq-answer">
+              <p>Incluye mano de obra, materiales especificados, dirección técnica, seguridad en obra y gestión de subcontratistas según el expediente compatibilizado. Solo existen adicionales si solicitas un cambio de alcance o acabado posterior por escrito.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo construir si aún no tengo planos ni licencia municipal?</summary>
+            <div class="faq-answer">
+              <p>Sí. Podemos encargarnos desde el anteproyecto arquitectónico, desarrollo de especialidades en BIM y tramitación de licencia de edificación ante la municipalidad correspondiente.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo se estructuran los pagos durante la obra?</summary>
+            <div class="faq-answer">
+              <p>Trabajamos por valorizaciones quincenales o por hitos físicos verificables (cimentación, casco estructural, instalaciones, acabados y entrega), nunca por adelantos discrecionales sin respaldo de avance.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué cubre la garantía estructural de 10 años?</summary>
+            <div class="faq-answer">
+              <p>Cubre integridad estructural de cimentaciones, columnas, placas y losas conforme a la norma vigente, además de 12 meses de garantía integral en instalaciones sanitarias, eléctricas y acabados.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿El estimador de esta web da un presupuesto definitivo?</summary>
+            <div class="faq-answer">
+              <p>El estimador brinda un rango referencial inmediato según m², tipología y nivel de acabados (valores de ejemplo). El presupuesto definitivo a precio cerrado se emite tras revisar el terreno y el expediente técnico.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. CTA FINAL
+         ================================================================ -->
+    <section class="section section-cta" id="contacto" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <div class="cta-copy">
+            <p class="eyebrow eyebrow-light">Empieza con números claros</p>
+            <h2 id="cta-titulo">Calcula una estimación referencial en 30 segundos y agenda tu visita técnica.</h2>
+            <p>Sin compromiso ni letras pequeñas. Recibe un rango de inversión y cronograma estimado para tu proyecto residencial, comercial o industrial.</p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-quote="residencial">
+              <span>Abrir cotizador de obra</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="cta-direct">
+              <span>Contacto de ejemplo:</span>
+              <a href="mailto:proyectos@vertice-ejemplo.pe">proyectos@vertice-ejemplo.pe</a>
+              <span aria-hidden="true">·</span>
+              <a href="tel:+51015550190">(01) 555-0190</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-logo">VÉRTICE CONSTRUCTORA</p>
+        <p class="footer-note">Diseño conceptual de portafolio. Todas las marcas, obras, métricas y canales de contacto son de ejemplo.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navegación de pie de página">
+        <a href="#respaldo">Respaldo</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MODAL 1: COTIZADOR / ESTIMADOR REFERENCIAL DE OBRA
+       ================================================================ -->
+  <div class="modal-backdrop" id="modal-cotizador" role="dialog" aria-modal="true" aria-labelledby="cotizador-titulo" hidden>
+    <div class="modal-dialog modal-dialog-wide">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Estimador referencial (valores de ejemplo)</p>
+          <h2 id="cotizador-titulo">Cotiza tu proyecto constructivo</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar cotizador">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="quote-layout">
+        <form class="quote-form" id="quote-form" novalidate>
+          <div class="field-group">
+            <label for="quote-type">Tipología de obra</label>
+            <select id="quote-type" name="type">
+              <option value="residencial">Casa / Residencia a medida</option>
+              <option value="edificio">Edificio multifamiliar boutique</option>
+              <option value="comercial">Local comercial / Oficinas</option>
+              <option value="industrial">Nave industrial / Logística</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="quote-area">Área techada estimada</label>
+              <output id="quote-area-output" for="quote-area" class="area-badge">350 m²</output>
+            </div>
+            <input type="range" id="quote-area" name="area" min="80" max="2500" step="10" value="350">
+            <div class="range-ticks" aria-hidden="true">
+              <span>80 m²</span>
+              <span>1,200 m²</span>
+              <span>2,500 m²</span>
+            </div>
+          </div>
+
+          <fieldset class="field-group">
+            <legend>Nivel de acabados</legend>
+            <div class="segmented-control">
+              <label class="seg-option">
+                <input type="radio" name="finish" value="estandar">
+                <span>Estándar</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="finish" value="premium" checked>
+                <span>Premium</span>
+              </label>
+              <label class="seg-option">
+                <input type="radio" name="finish" value="alta">
+                <span>Alta gama</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="quote-name">Nombre y apellido</label>
+              <input type="text" id="quote-name" name="name" placeholder="Ej. Mariana Quispe" autocomplete="name" required>
+            </div>
+            <div class="field-group">
+              <label for="quote-phone">Teléfono o WhatsApp</label>
+              <input type="tel" id="quote-phone" name="phone" placeholder="Ej. 999 000 123" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="quote-district">Distrito o ubicación del terreno</label>
+            <input type="text" id="quote-district" name="district" placeholder="Ej. Surco, Miraflores, Lurín..." required>
+          </div>
+
+          <div class="form-feedback" id="quote-feedback" role="alert" hidden></div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="quote-submit-btn">
+            Solicitar visita técnica (demo)
+          </button>
+        </form>
+
+        <aside class="quote-summary" aria-live="polite">
+          <div class="currency-toggle" role="group" aria-label="Moneda de visualización">
+            <button type="button" class="currency-btn is-active" data-currency="USD" aria-pressed="true">USD $</button>
+            <button type="button" class="currency-btn" data-currency="PEN" aria-pressed="false">Soles S/</button>
+          </div>
+
+          <p class="summary-label">Inversión referencial estimada</p>
+          <p class="summary-range" id="summary-range">$ 367,500 – $ 420,000</p>
+          <p class="summary-rate" id="summary-rate">Referencia: $ 1,050 – $ 1,200 / m²</p>
+
+          <dl class="summary-grid">
+            <div>
+              <dt>Plazo estimado</dt>
+              <dd id="summary-months">10 – 12 meses</dd>
+            </div>
+            <div>
+              <dt>Ingeniería BIM</dt>
+              <dd>Incluida</dd>
+            </div>
+          </dl>
+
+          <div class="summary-breakdown">
+            <p class="breakdown-title">Distribución aproximada de partidas</p>
+            <ul>
+              <li><span>Estructuras y obra gris (45%)</span><strong id="bd-structure">$ 177,188</strong></li>
+              <li><span>Instalaciones sanitarias / eléctricas (20%)</span><strong id="bd-mep">$ 78,750</strong></li>
+              <li><span>Arquitectura y acabados (35%)</span><strong id="bd-finish">$ 137,812</strong></li>
+            </ul>
+          </div>
+
+          <p class="summary-disclaimer">
+            Cálculo demostrativo de frontend. No constituye oferta vinculante; el precio cerrado se define con el expediente técnico.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MODAL 2: FICHA TÉCNICA DE PROYECTO
+       ================================================================ -->
+  <div class="modal-backdrop" id="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="ficha-cat">Ficha técnica</p>
+          <h2 id="ficha-titulo">Proyecto</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Cerrar ficha técnica">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="spec-body" id="ficha-body">
+        <!-- Poblado dinámicamente por script.js -->
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-sm" data-close-modal>Cerrar</button>
+        <button type="button" class="btn btn-primary" id="ficha-quote-btn">Cotizar proyecto similar</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

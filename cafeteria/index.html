@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bruma &amp; Grano — Cafetería de Especialidad (Ejemplo de Portafolio)</title>
+  <meta name="description" content="Diseño web conceptual de una sola página para cafetería de especialidad con imágenes AVIF/JPG responsivas y parallax WebGL con displacement map. Textos y precios de ejemplo.">
+
+  <!-- Preconnect y tipografía editorial (serif elegante + sans-serif limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Preload imagen crítica del Hero en AVIF responsivo (LCP) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-cafeteria-480.avif 480w, assets/img/hero-cafeteria-1280.avif 1280w, assets/img/hero-cafeteria-2400.avif 2400w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="displacement.js" defer></script>
+  <script src="reservas.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Aviso discreto de proyecto conceptual -->
+  <div class="demo-ribbon" role="note">
+    <p>Diseño conceptual de portafolio · Textos, reseñas, precios, horarios y dirección son <strong>de ejemplo</strong></p>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Bruma y Grano — Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M14 5.5C10.5 9.2 10.5 18.8 14 22.5C17.5 18.8 17.5 9.2 14 5.5Z" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M14 5.5C14.8 10.2 13.2 17.8 14 22.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Bruma &amp; Grano</span>
+          <span class="brand-tag">Ejemplo</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="nav-principal" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#beneficios">Menú</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><button type="button" class="nav-cta" data-open-booking>Visítanos y agenda</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ================================================================
+         1. HERO (sin loading="lazy", con fetchpriority="high")
+         ================================================================ -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-media">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="assets/img/hero-cafeteria-480.avif 480w, assets/img/hero-cafeteria-1280.avif 1280w, assets/img/hero-cafeteria-2400.avif 2400w"
+            sizes="100vw"
+          >
+          <img
+            src="assets/img/hero-cafeteria-1280.jpg"
+            srcset="assets/img/hero-cafeteria-480.jpg 480w, assets/img/hero-cafeteria-1280.jpg 1280w, assets/img/hero-cafeteria-2400.jpg 2400w"
+            sizes="100vw"
+            alt="Interior cálido de la cafetería con mesas de madera de nogal, paredes crema bañadas en luz matutina y una taza de café humeante"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">Cafetería de especialidad · Muestra de ejemplo</p>
+        <h1 id="hero-titulo" class="hero-title">
+          El ritmo pausado del <em>café bien hecho.</em>
+        </h1>
+        <p class="hero-lead">
+          Un refugio de luz tibia, tuestes pequeños y repostería horneada cada mañana.
+          <span class="example-inline">(Texto descriptivo de ejemplo)</span>
+        </p>
+        <div class="hero-actions">
+          <a href="#beneficios" class="btn btn-primary">
+            <span>Explorar el menú</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#como-funciona" class="btn btn-ghost">Cómo lo preparamos</a>
+        </div>
+      </div>
+
+      <a href="#resenas" class="scroll-cue" aria-label="Desplazar hacia la prueba social">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Descubrir</span>
+      </a>
+    </section>
+
+    <!-- ================================================================
+         2. SOCIAL PROOF
+         ================================================================ -->
+    <section class="section section-proof" id="resenas" aria-labelledby="proof-titulo">
+      <div class="container">
+        <div class="proof-header" data-reveal>
+          <p class="eyebrow">Quienes ya nos eligen</p>
+          <h2 id="proof-titulo" class="section-title">Un favorito de barrio para empezar bien el día</h2>
+          <p class="section-subtitle">
+            Cifras y opiniones ilustrativas para mostrar cómo presentar prueba social con calidez.
+            <span class="example-badge">Datos y reseñas de ejemplo</span>
+          </p>
+        </div>
+
+        <dl class="proof-stats" data-reveal style="--reveal-delay: 80ms;">
+          <div class="stat-card">
+            <dt>Valoración promedio <em>(ejemplo)</em></dt>
+            <dd>4.9 <span class="stat-accent" aria-hidden="true">★</span></dd>
+          </div>
+          <div class="stat-card">
+            <dt>Tazas servidas por semana <em>(ejemplo)</em></dt>
+            <dd>+1,200</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Lotes de tueste semanal <em>(ejemplo)</em></dt>
+            <dd>100% fresco</dd>
+          </div>
+        </dl>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 120ms;">
+            <p class="testimonial-quote">
+              “El flat white llega siempre a la temperatura exacta y la luz de la mañana en las mesas de madera hace que uno quiera quedarse una hora más.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Camila R.</strong>
+              <span>Vecina del barrio · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 180ms;">
+            <p class="testimonial-quote">
+              “Por fin un V60 limpio y aromático sin pretensiones, acompañado de un rol de cardamomo tibio recién salido del horno.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Mateo V.</strong>
+              <span>Amante del café filtrado · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 240ms;">
+            <p class="testimonial-quote">
+              “Es mi parada fija antes de trabajar: atienden con calma, explican cada grano si preguntas y el ambiente se siente genuinamente acogedor.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Lucía M.</strong>
+              <span>Cliente habitual · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. PROBLEM (Por qué existimos / Sobre nosotros)
+         ================================================================ -->
+    <section class="section section-problem" id="problema" aria-labelledby="problema-titulo">
+      <div class="container problem-grid">
+        <div class="problem-content" data-reveal>
+          <p class="eyebrow">El problema cotidiano</p>
+          <h2 id="problema-titulo" class="section-title">
+            Cansados del café quemado, servido con prisa y sin alma.
+          </h2>
+          <p class="problem-lead">
+            Muchas mañanas terminan con una taza amarga que solo se tolera con azúcar, en locales ruidosos donde nadie disfruta realmente la pausa.
+            <span class="example-inline">(Narrativa de ejemplo)</span>
+          </p>
+
+          <ul class="problem-list">
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Tuestes oscuros y sobreextraídos:</strong> ocultan el sabor natural del grano y dejan un regusto áspero <em>(ejemplo)</em>.
+              </div>
+            </li>
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Espacios fríos y acelerados:</strong> música estridente, filas incómodas y poca atención al detalle <em>(ejemplo)</em>.
+              </div>
+            </li>
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Repostería industrial recalentada:</strong> acompañamientos sin textura ni frescura real del día <em>(ejemplo)</em>.
+              </div>
+            </li>
+          </ul>
+
+          <p class="problem-bridge">
+            Por eso imaginamos <strong>Bruma &amp; Grano</strong>: cerámica tibia, madera honesta y tiempo bien aprovechado en cada extracción.
+          </p>
+        </div>
+
+        <div class="problem-media" data-reveal style="--reveal-delay: 120ms;">
+          <figure class="about-figure">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="assets/img/sobre-barista-480.avif 480w, assets/img/sobre-barista-1280.avif 1280w, assets/img/sobre-barista-2400.avif 2400w"
+                sizes="(min-width: 860px) 44vw, (min-width: 680px) 470px, 92vw"
+              >
+              <img
+                src="assets/img/sobre-barista-1280.jpg"
+                srcset="assets/img/sobre-barista-480.jpg 480w, assets/img/sobre-barista-1280.jpg 1280w, assets/img/sobre-barista-2400.jpg 2400w"
+                sizes="(min-width: 860px) 44vw, (min-width: 680px) 470px, 92vw"
+                alt="Manos de barista vertiendo microespuma de leche en una taza de gres artesanal sobre barra de madera iluminada por el sol"
+                width="1280"
+                height="1707"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+            <figcaption class="about-caption">Oficio manual en barra · Fotografía ilustrativa de ejemplo</figcaption>
+          </figure>
+          <div class="about-accent-card" aria-hidden="true">
+            <span class="accent-number">18 h</span>
+            <span class="accent-text">Maceración lenta<br><small>(dato de ejemplo)</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. BENEFITS + MENÚ DESTACADO (Con Displacement Parallax 2.5D)
+         ================================================================ -->
+    <section class="section section-benefits" id="beneficios" aria-labelledby="beneficios-titulo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <p class="eyebrow">Lo que cambia en cada taza</p>
+            <h2 id="beneficios-titulo" class="section-title">Beneficios y menú destacado</h2>
+            <p class="section-subtitle">
+              Grano recién tostado, preparaciones equilibradas y cuatro opciones insignia con profundidad interactiva al mover el cursor o inclinar el celular.
+              <span class="example-badge">Precios y textos de ejemplo</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilares de beneficio -->
+        <dl class="benefits-pillars" data-reveal style="--reveal-delay: 60ms;">
+          <div class="pillar-card">
+            <dt>Dulzor natural sin amargor</dt>
+            <dd>Tueste medio en lotes pequeños para conservar notas de cacao, fruta y avellana <em>(ejemplo)</em>.</dd>
+          </div>
+          <div class="pillar-card">
+            <dt>Vajilla de gres y terracota</dt>
+            <dd>Tazas artesanales que mantienen la temperatura ideal del primer al último sorbo <em>(ejemplo)</em>.</dd>
+          </div>
+          <div class="pillar-card">
+            <dt>Horneado cada madrugada</dt>
+            <dd>Bollería laminada con mantequilla y especias recién salidas del horno <em>(ejemplo)</em>.</dd>
+          </div>
+        </dl>
+
+        <!-- Barra de filtros del menú + botón de permiso de giroscopio en iOS -->
+        <div class="menu-bar" data-reveal>
+          <div class="menu-bar-left">
+            <h3 class="menu-subheading">Selección de la barra</h3>
+            <button type="button" class="gyro-btn" id="gyro-permission-btn" aria-pressed="false" hidden>
+              Activar giroscopio en iPhone
+            </button>
+          </div>
+          <div class="menu-filters" role="group" aria-label="Filtrar productos del menú">
+            <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="calientes" aria-pressed="false">Calientes</button>
+            <button type="button" class="filter-btn" data-filter="frios" aria-pressed="false">Fríos</button>
+            <button type="button" class="filter-btn" data-filter="bolleria" aria-pressed="false">Bollería</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="menu-status" aria-live="polite">Mostrando 4 productos de ejemplo.</p>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Producto 1 -->
+          <article class="menu-card" data-category="calientes" data-reveal>
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/menu-flat-white-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/menu-flat-white-480.avif 480w, assets/img/menu-flat-white-1280.avif 1280w, assets/img/menu-flat-white-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/menu-flat-white-1280.jpg"
+                  srcset="assets/img/menu-flat-white-480.jpg 480w, assets/img/menu-flat-white-1280.jpg 1280w, assets/img/menu-flat-white-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Taza de cerámica artesanal con flat white y arte latte tipo rosetta sobre mesa de madera"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Caliente</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Flat White de la Casa</h4>
+                <div class="menu-price">
+                  <span class="price-value">$4.50</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Doble ristretto de tueste medio con leche texturizada sedosa y notas dulces de cacao y avellana.
+                <em>(Descripción de ejemplo)</em>
+              </p>
+              <p class="menu-card-meta">180 ml · Opción vegetal disponible</p>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="menu-card" data-category="calientes" data-reveal style="--reveal-delay: 80ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/menu-v60-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/menu-v60-480.avif 480w, assets/img/menu-v60-1280.avif 1280w, assets/img/menu-v60-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/menu-v60-1280.jpg"
+                  srcset="assets/img/menu-v60-480.jpg 480w, assets/img/menu-v60-1280.jpg 1280w, assets/img/menu-v60-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Extracción artesanal de café filtrado V60 cayendo en jarra de vidrio junto a taza de cerámica terracota"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Filtrado</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Filtrado V60 de Temporada</h4>
+                <div class="menu-price">
+                  <span class="price-value">$5.20</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Extracción manual limpia y aromática, servida en jarra de vidrio para apreciar matices florales y cítricos.
+                <em>(Descripción de ejemplo)</em>
+              </p>
+              <p class="menu-card-meta">250 ml · Grano rotativo de ejemplo</p>
+            </div>
+          </article>
+
+          <!-- Producto 3 -->
+          <article class="menu-card" data-category="frios" data-reveal style="--reveal-delay: 140ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/menu-cold-brew-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/menu-cold-brew-480.avif 480w, assets/img/menu-cold-brew-1280.avif 1280w, assets/img/menu-cold-brew-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/menu-cold-brew-1280.jpg"
+                  srcset="assets/img/menu-cold-brew-480.jpg 480w, assets/img/menu-cold-brew-1280.jpg 1280w, assets/img/menu-cold-brew-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Vaso acanalado con cold brew frío, crema en remolino y rodaja de naranja deshidratada sobre posavasos terracota"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Frío</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Cold Brew Naranja &amp; Avena</h4>
+                <div class="menu-price">
+                  <span class="price-value">$5.50</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Infusión en frío de 18 horas coronada con crema ligera de avena y un toque aromático de naranja deshidratada.
+                <em>(Descripción de ejemplo)</em>
+              </p>
+              <p class="menu-card-meta">300 ml · Baja acidez, refrescante</p>
+            </div>
+          </article>
+
+          <!-- Producto 4 -->
+          <article class="menu-card" data-category="bolleria" data-reveal style="--reveal-delay: 200ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/menu-bolleria-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/menu-bolleria-480.avif 480w, assets/img/menu-bolleria-1280.avif 1280w, assets/img/menu-bolleria-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/menu-bolleria-1280.jpg"
+                  srcset="assets/img/menu-bolleria-480.jpg 480w, assets/img/menu-bolleria-1280.jpg 1280w, assets/img/menu-bolleria-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Croissant dorado hojaldrado y bollo especiado de cardamomo en plato de cerámica crema con servilleta terracota"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Horno del día</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Croissant &amp; Rol de Cardamomo</h4>
+                <div class="menu-price">
+                  <span class="price-value">$4.00</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Masa laminada con mantequilla fermentada y bollería especiada recién salida del horno cada mañana.
+                <em>(Descripción de ejemplo)</em>
+              </p>
+              <p class="menu-card-meta">Porción individual · Horneado diario</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. HOW IT WORKS + GALERÍA
+         ================================================================ -->
+    <section class="section section-how" id="como-funciona" aria-labelledby="how-titulo">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">Cómo funciona tu visita</p>
+          <h2 id="how-titulo" class="section-title">Tres pasos simples del grano a tu mesa</h2>
+          <p class="section-subtitle">
+            Así se vive el ritual en barra y en sala. Haz clic en cualquier fotografía de la galería para verla en detalle.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card" data-reveal>
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3 class="step-title">Elige tu perfil o método</h3>
+            <p class="step-desc">
+              Cuéntanos si prefieres algo cremoso, floral o frío; nuestro equipo te recomienda el grano ideal del día <em>(ejemplo)</em>.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal style="--reveal-delay: 90ms;">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3 class="step-title">Extracción al momento</h3>
+            <p class="step-desc">
+              Molemos cada dosis justo antes de preparar tu espresso o V60, cuidando temperatura, peso y textura <em>(ejemplo)</em>.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal style="--reveal-delay: 180ms;">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3 class="step-title">Disfruta aquí o para llevar</h3>
+            <p class="step-desc">
+              Toma un lugar junto a la ventana con tu taza de cerámica o llévate una bolsa de grano molido a tu método en casa <em>(ejemplo)</em>.
+            </p>
+          </li>
+        </ol>
+
+        <!-- Galería editorial integrada -->
+        <div class="gallery-block" id="galeria">
+          <h3 class="sr-only">Galería de atmósfera y barra</h3>
+          <div class="gallery-grid">
+            <figure class="gallery-item gallery-item-wide" data-reveal>
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-slug="galeria-rincon"
+                data-lightbox-caption="Rincón soleado con mesa de nogal y tazas de espresso artesanales (imagen de ejemplo)."
+                aria-label="Ampliar foto: Rincón soleado de la cafetería"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/galeria-rincon-480.avif 480w, assets/img/galeria-rincon-1280.avif 1280w, assets/img/galeria-rincon-2400.avif 2400w"
+                    sizes="(min-width: 1160px) 660px, (min-width: 860px) 55vw, (min-width: 680px) 46vw, 94vw"
+                  >
+                  <img
+                    src="assets/img/galeria-rincon-1280.jpg"
+                    srcset="assets/img/galeria-rincon-480.jpg 480w, assets/img/galeria-rincon-1280.jpg 1280w, assets/img/galeria-rincon-2400.jpg 2400w"
+                    sizes="(min-width: 1160px) 660px, (min-width: 860px) 55vw, (min-width: 680px) 46vw, 94vw"
+                    alt="Rincón soleado de la cafetería con mesa redonda de nogal, dos tazas crema de espresso y florero de terracota"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="gallery-caption-hover">Rincón de mañana</span>
+              </button>
+            </figure>
+
+            <figure class="gallery-item" data-reveal style="--reveal-delay: 80ms;">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-slug="galeria-granos"
+                data-lightbox-caption="Granos recién tostados junto a cuchara de cerámica terracota y saco de lino (imagen de ejemplo)."
+                aria-label="Ampliar foto: Granos recién tostados y cuchara terracota"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/galeria-granos-480.avif 480w, assets/img/galeria-granos-1280.avif 1280w, assets/img/galeria-granos-2400.avif 2400w"
+                    sizes="(min-width: 1160px) 470px, (min-width: 860px) 40vw, (min-width: 680px) 46vw, 94vw"
+                  >
+                  <img
+                    src="assets/img/galeria-granos-1280.jpg"
+                    srcset="assets/img/galeria-granos-480.jpg 480w, assets/img/galeria-granos-1280.jpg 1280w, assets/img/galeria-granos-2400.jpg 2400w"
+                    sizes="(min-width: 1160px) 470px, (min-width: 860px) 40vw, (min-width: 680px) 46vw, 94vw"
+                    alt="Primer plano de granos de café recién tostados junto a cuchara de cerámica terracota y bolsa de lino sobre madera oscura"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="gallery-caption-hover">Tueste en grano</span>
+              </button>
+            </figure>
+
+            <figure class="gallery-item" data-reveal style="--reveal-delay: 140ms;">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-slug="menu-v60"
+                data-lightbox-caption="Preparación de café filtrado V60 en barra de madera con luz matutina (imagen de ejemplo)."
+                aria-label="Ampliar foto: Ritual de café filtrado V60"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/menu-v60-480.avif 480w, assets/img/menu-v60-1280.avif 1280w, assets/img/menu-v60-2400.avif 2400w"
+                    sizes="(min-width: 1160px) 470px, (min-width: 860px) 40vw, (min-width: 680px) 46vw, 94vw"
+                  >
+                  <img
+                    src="assets/img/menu-v60-1280.jpg"
+                    srcset="assets/img/menu-v60-480.jpg 480w, assets/img/menu-v60-1280.jpg 1280w, assets/img/menu-v60-2400.jpg 2400w"
+                    sizes="(min-width: 1160px) 470px, (min-width: 860px) 40vw, (min-width: 680px) 46vw, 94vw"
+                    alt="Extracción lenta de café V60 en barra de madera con taza de cerámica terracota"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="gallery-caption-hover">Ritual de filtrado</span>
+              </button>
+            </figure>
+
+            <figure class="gallery-item gallery-item-wide" data-reveal style="--reveal-delay: 200ms;">
+              <button
+                type="button"
+                class="gallery-trigger"
+                data-lightbox-slug="menu-bolleria"
+                data-lightbox-caption="Bollería artesanal horneada cada mañana servida en cerámica mate (imagen de ejemplo)."
+                aria-label="Ampliar foto: Bollería horneada cada mañana"
+              >
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/menu-bolleria-480.avif 480w, assets/img/menu-bolleria-1280.avif 1280w, assets/img/menu-bolleria-2400.avif 2400w"
+                    sizes="(min-width: 1160px) 660px, (min-width: 860px) 55vw, (min-width: 680px) 46vw, 94vw"
+                  >
+                  <img
+                    src="assets/img/menu-bolleria-1280.jpg"
+                    srcset="assets/img/menu-bolleria-480.jpg 480w, assets/img/menu-bolleria-1280.jpg 1280w, assets/img/menu-bolleria-2400.jpg 2400w"
+                    sizes="(min-width: 1160px) 660px, (min-width: 860px) 55vw, (min-width: 680px) 46vw, 94vw"
+                    alt="Croissant dorado y rol de cardamomo sobre plato de cerámica crema y servilleta terracota"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="gallery-caption-hover">Horno de la mañana</span>
+              </button>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. FAQ
+         ================================================================ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-titulo" class="section-title">Resolvemos tus dudas antes de pasar</h2>
+          <p class="section-subtitle">
+            Respuestas breves sobre opciones, granos y visitas.
+            <span class="example-badge">Información de ejemplo</span>
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal style="--reveal-delay: 80ms;">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>¿Tienen leches vegetales u opciones descafeinadas?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Sí, todas las bebidas con leche pueden prepararse con bebida de avena o almendra sin alterar el equilibrio del espresso, y contamos con lote descafeinado de proceso natural <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Es necesario reservar mesa para visitar la cafetería?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                No es obligatorio, pero puedes agendar tu mesa exacta directamente en nuestro plano interactivo más abajo para asegurar tu rincón favorito <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Venden café en grano o molido para preparar en casa?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Sí, ofrecemos bolsas de 250 g de nuestros lotes semanales en grano entero o molido al instante para prensa francesa, V60, moka o espresso <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Se puede trabajar con portátil o ir a leer tranquilo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Claro, disponemos de una mesa compartida con buena luz natural para leer o trabajar entre semana, además de mesas pequeñas para conversar <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. CTA FINAL
+         ================================================================ -->
+    <section class="section section-cta" id="cta-final" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <p class="eyebrow cta-eyebrow">Te esperamos en barra · Ejemplo</p>
+          <h2 id="cta-titulo" class="cta-title">
+            Tu próxima taza favorita se sirve sin prisa.
+          </h2>
+          <p class="cta-lead">
+            Pasa por un espresso de mañana, un filtrado lento de tarde o una bolsa recién tostada para llevar a casa.
+            <span class="example-inline">(Llamado a la acción de ejemplo)</span>
+          </p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-cta-light" data-open-booking>
+              <span>Ver horario y agendar mesa</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#beneficios" class="btn btn-cta-outline">Volver al menú destacado</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA CON HORARIO Y UBICACIÓN -->
+  <footer class="site-footer" id="visitanos">
+    <div class="container">
+      <div class="footer-grid" data-reveal>
+        <div class="footer-brand">
+          <a href="#inicio" class="brand brand-light">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="12.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M14 5.5C10.5 9.2 10.5 18.8 14 22.5C17.5 18.8 17.5 9.2 14 5.5Z" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M14 5.5C14.8 10.2 13.2 17.8 14 22.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Bruma &amp; Grano</span>
+              <span class="brand-tag">Ejemplo</span>
+            </span>
+          </a>
+          <p class="footer-summary">
+            Café de especialidad, bollería artesanal y mañanas tranquilas.
+          </p>
+          <p class="footer-disclaimer">
+            Nota: Esta es una página demostrativa de portafolio. El nombre comercial, las reseñas, los precios, el horario y la dirección mostrados son únicamente <strong>datos de ejemplo</strong>.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Horario <span class="footer-example-tag">(ejemplo)</span></h2>
+          <dl class="hours-list">
+            <div class="hours-row">
+              <dt>Lunes a Viernes</dt>
+              <dd>07:30 – 19:30</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Sábados</dt>
+              <dd>08:30 – 20:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Domingos</dt>
+              <dd>09:00 – 16:00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Ubicación <span class="footer-example-tag">(ejemplo)</span></h2>
+          <address class="footer-address">
+            <p>
+              <strong>Calle del Tostador 124</strong><br>
+              Barrio Artesanal, Ciudad Ejemplo<br>
+              <span class="muted-note">(Dirección ficticia de muestra)</span>
+            </p>
+            <p class="footer-contact">
+              <a href="mailto:hola@cafeteria-ejemplo.test">hola@cafeteria-ejemplo.test</a><br>
+              <span>+00 000 000 000 (Teléfono de ejemplo)</span>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Bruma &amp; Grano (Proyecto de ejemplo) · Portafolio</p>
+        <a href="#inicio" class="back-to-top">
+          <span>Volver arriba</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal nativo <dialog> de Horario, Ubicación y Plano Interactivo de Mesas -->
+  <dialog class="booking-modal" id="booking-modal" aria-labelledby="booking-titulo">
+    <div class="booking-modal-shell">
+      <div class="booking-modal-header">
+        <div>
+          <p class="eyebrow booking-modal-eyebrow">Horario, ubicación y reservas</p>
+          <h2 id="booking-titulo" class="booking-modal-title">Elige tu mesa en el plano del local</h2>
+        </div>
+        <button type="button" class="booking-modal-close" id="booking-modal-close" aria-label="Cerrar ventana de horario y reserva de mesas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Resumen rápido de horario y ubicación (ejemplo) -->
+      <div class="modal-info-strip">
+        <div class="modal-info-item">
+          <strong>Horario (ejemplo):</strong> Lun–Vie 07:30–19:30 · Sáb 08:30–20:00 · Dom 09:00–16:00
+        </div>
+        <div class="modal-info-item">
+          <strong>Ubicación (ejemplo):</strong> Calle del Tostador 124, Barrio Artesanal
+        </div>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Plano arquitectónico interactivo del local -->
+        <div class="floorplan-card">
+          <div class="floorplan-top">
+            <div>
+              <h3 class="floorplan-title">Plano de Bruma &amp; Grano</h3>
+              <p class="floorplan-hint">Toca una mesa disponible para seleccionarla</p>
+            </div>
+            <ul class="floorplan-legend" aria-label="Leyenda de estados de mesas">
+              <li><span class="legend-dot legend-available" aria-hidden="true"></span>Disponible</li>
+              <li><span class="legend-dot legend-selected" aria-hidden="true"></span>Elegida</li>
+              <li><span class="legend-dot legend-occupied" aria-hidden="true"></span>Ocupada</li>
+              <li><span class="legend-dot legend-mine" aria-hidden="true"></span>Tu reserva</li>
+            </ul>
+          </div>
+
+          <p class="sr-only" id="reserva-status" aria-live="polite"></p>
+
+          <div class="floorplan-viewport">
+            <svg
+              id="local-floorplan"
+              class="floorplan-svg"
+              viewBox="0 0 640 440"
+              role="img"
+              aria-label="Plano interactivo del local con 8 mesas ubicadas por zona y su capacidad de personas"
+            >
+              <defs>
+                <pattern id="occupied-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect width="8" height="8" fill="#e6d7c5"/>
+                  <line x1="0" y1="0" x2="0" y2="8" stroke="#b9a08a" stroke-width="2"/>
+                </pattern>
+              </defs>
+
+              <!-- Suelo y perímetro del local -->
+              <rect x="14" y="14" width="612" height="412" rx="18" fill="#fbf7f1" stroke="#3d261b" stroke-width="3"/>
+
+              <!-- Ventanal superior con luz natural -->
+              <rect x="44" y="10" width="372" height="10" rx="3" fill="#d9a07b" stroke="#3d261b" stroke-width="1.5"/>
+              <text x="230" y="38" text-anchor="middle" class="fp-zone-label">VENTANAL · LUZ NATURAL</text>
+
+              <!-- Barra de café y vitrina de bollería (derecha) -->
+              <rect x="456" y="42" width="150" height="236" rx="12" fill="#3d261b"/>
+              <rect x="470" y="56" width="122" height="58" rx="8" fill="#543627"/>
+              <text x="531" y="83" text-anchor="middle" class="fp-bar-label">MÁQUINA</text>
+              <text x="531" y="99" text-anchor="middle" class="fp-bar-label">ESPRESSO</text>
+
+              <rect x="470" y="128" width="122" height="58" rx="8" fill="#543627"/>
+              <text x="531" y="154" text-anchor="middle" class="fp-bar-label">BARRA V60</text>
+              <text x="531" y="170" text-anchor="middle" class="fp-bar-label">&amp; FILTRADOS</text>
+
+              <rect x="470" y="200" width="122" height="64" rx="8" fill="#6b4431"/>
+              <text x="531" y="229" text-anchor="middle" class="fp-bar-label">VITRINA</text>
+              <text x="531" y="245" text-anchor="middle" class="fp-bar-label">BOLLERÍA</text>
+
+              <!-- Zona Patio Botánico (inferior derecha) -->
+              <rect x="438" y="302" width="174" height="110" rx="14" fill="#f3eadf" stroke="#d5c1a9" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="525" y="321" text-anchor="middle" class="fp-zone-label">PATIO BOTÁNICO</text>
+              <circle cx="456" cy="394" r="9" fill="#b34b2f" opacity="0.75"/>
+              <circle cx="594" cy="394" r="9" fill="#b34b2f" opacity="0.75"/>
+
+              <!-- Puerta de entrada (inferior izquierda) -->
+              <rect x="46" y="418" width="76" height="10" rx="3" fill="#b34b2f"/>
+              <path d="M46 418 A62 62 0 0 1 108 356" fill="none" stroke="#b34b2f" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <text x="84" y="408" text-anchor="middle" class="fp-door-label">ENTRADA</text>
+
+              <!-- Etiqueta Salón Central -->
+              <text x="230" y="176" text-anchor="middle" class="fp-zone-label">SALÓN CENTRAL</text>
+
+              <!-- ========== 8 MESAS INTERACTIVAS ========== -->
+              <g class="fp-table" data-table-id="M1" role="button" tabindex="0">
+                <circle cx="66" cy="94" r="9" class="fp-chair"/>
+                <circle cx="134" cy="94" r="9" class="fp-chair"/>
+                <circle cx="100" cy="94" r="28" class="fp-surface"/>
+                <text x="100" y="91" text-anchor="middle" class="fp-table-id">M1</text>
+                <text x="100" y="106" text-anchor="middle" class="fp-table-cap">2 pers</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M2" role="button" tabindex="0">
+                <circle cx="196" cy="94" r="9" class="fp-chair"/>
+                <circle cx="264" cy="94" r="9" class="fp-chair"/>
+                <circle cx="230" cy="94" r="28" class="fp-surface"/>
+                <text x="230" y="91" text-anchor="middle" class="fp-table-id">M2</text>
+                <text x="230" y="106" text-anchor="middle" class="fp-table-cap">2 pers</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M3" role="button" tabindex="0">
+                <circle cx="348" cy="60" r="8" class="fp-chair"/>
+                <circle cx="382" cy="60" r="8" class="fp-chair"/>
+                <circle cx="348" cy="128" r="8" class="fp-chair"/>
+                <circle cx="382" cy="128" r="8" class="fp-chair"/>
+                <rect x="331" y="68" width="68" height="52" rx="12" class="fp-surface"/>
+                <text x="365" y="91" text-anchor="middle" class="fp-table-id">M3</text>
+                <text x="365" y="106" text-anchor="middle" class="fp-table-cap">4 pers</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M4" role="button" tabindex="0">
+                <circle cx="80" cy="202" r="8" class="fp-chair"/>
+                <circle cx="120" cy="202" r="8" class="fp-chair"/>
+                <circle cx="80" cy="272" r="8" class="fp-chair"/>
+                <circle cx="120" cy="272" r="8" class="fp-chair"/>
+                <rect x="62" y="210" width="76" height="54" rx="12" class="fp-surface"/>
+                <text x="100" y="234" text-anchor="middle" class="fp-table-id">M4</text>
+                <text x="100" y="249" text-anchor="middle" class="fp-table-cap">4 pers</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M5" role="button" tabindex="0">
+                <circle cx="212" cy="202" r="8" class="fp-chair"/>
+                <circle cx="264" cy="202" r="8" class="fp-chair"/>
+                <circle cx="316" cy="202" r="8" class="fp-chair"/>
+                <circle cx="212" cy="272" r="8" class="fp-chair"/>
+                <circle cx="264" cy="272" r="8" class="fp-chair"/>
+                <circle cx="316" cy="272" r="8" class="fp-chair"/>
+                <rect x="192" y="210" width="144" height="54" rx="12" class="fp-surface"/>
+                <text x="264" y="234" text-anchor="middle" class="fp-table-id">M5</text>
+                <text x="264" y="249" text-anchor="middle" class="fp-table-cap">6 pers · Compartida</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M6" role="button" tabindex="0">
+                <circle cx="222" cy="354" r="9" class="fp-chair"/>
+                <circle cx="290" cy="354" r="9" class="fp-chair"/>
+                <circle cx="256" cy="354" r="28" class="fp-surface"/>
+                <text x="256" y="351" text-anchor="middle" class="fp-table-id">M6</text>
+                <text x="256" y="366" text-anchor="middle" class="fp-table-cap">2 pers</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M7" role="button" tabindex="0">
+                <rect x="394" y="148" width="44" height="72" rx="12" class="fp-surface"/>
+                <text x="416" y="180" text-anchor="middle" class="fp-table-id">M7</text>
+                <text x="416" y="195" text-anchor="middle" class="fp-table-cap">2 pers</text>
+              </g>
+
+              <g class="fp-table" data-table-id="M8" role="button" tabindex="0">
+                <circle cx="505" cy="332" r="8" class="fp-chair"/>
+                <circle cx="545" cy="332" r="8" class="fp-chair"/>
+                <circle cx="505" cy="396" r="8" class="fp-chair"/>
+                <circle cx="545" cy="396" r="8" class="fp-chair"/>
+                <rect x="487" y="339" width="76" height="50" rx="12" class="fp-surface"/>
+                <text x="525" y="361" text-anchor="middle" class="fp-table-id">M8</text>
+                <text x="525" y="376" text-anchor="middle" class="fp-table-cap">4 pers</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Panel dinámico de agendamiento -->
+        <div class="booking-panel">
+          <div class="booking-controls">
+            <div class="control-group">
+              <label class="control-label" for="reserva-fecha">1. Fecha</label>
+              <input type="date" id="reserva-fecha" class="control-input">
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. Horario <small>(ejemplo)</small></span>
+              <div class="pill-row" role="group" aria-label="Seleccionar horario de reserva">
+                <button type="button" class="slot-btn" data-reserva-hora="08:30" aria-pressed="false">08:30</button>
+                <button type="button" class="slot-btn is-active" data-reserva-hora="10:00" aria-pressed="true">10:00</button>
+                <button type="button" class="slot-btn" data-reserva-hora="12:00" aria-pressed="false">12:00</button>
+                <button type="button" class="slot-btn" data-reserva-hora="15:30" aria-pressed="false">15:30</button>
+                <button type="button" class="slot-btn" data-reserva-hora="17:30" aria-pressed="false">17:30</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. Personas</span>
+              <div class="pill-row" role="group" aria-label="Seleccionar cantidad de personas">
+                <button type="button" class="slot-btn is-active" data-reserva-personas="2" aria-pressed="true">1–2 pers.</button>
+                <button type="button" class="slot-btn" data-reserva-personas="4" aria-pressed="false">3–4 pers.</button>
+                <button type="button" class="slot-btn" data-reserva-personas="6" aria-pressed="false">5–6 pers.</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="selected-table-box" id="mesa-seleccionada-info" aria-live="polite"></div>
+
+          <form class="booking-form" id="reserva-form">
+            <div class="control-group">
+              <label class="control-label" for="reserva-nombre">Tu nombre <small>(ejemplo)</small></label>
+              <input type="text" id="reserva-nombre" class="control-input" placeholder="Ej. Sofía Morales" autocomplete="name" required>
+            </div>
+            <div class="control-group">
+              <label class="control-label" for="reserva-nota">Nota opcional</label>
+              <input type="text" id="reserva-nota" class="control-input" placeholder="Ej. Mesa tranquila para leer">
+            </div>
+            <button type="submit" class="btn btn-primary booking-submit" id="reserva-submit" disabled>
+              Confirmar mesa (ejemplo)
+            </button>
+            <p class="booking-demo-note">Simulación local de portafolio: no se envían datos a ningún servidor.</p>
+          </form>
+
+          <div class="booking-confirmation" id="reserva-confirmacion" tabindex="-1" hidden>
+            <p class="confirm-badge">Reserva confirmada · Ejemplo</p>
+            <h3 class="confirm-title">¡Tu mesa quedó apartada!</h3>
+            <div class="confirm-details" id="reserva-confirmacion-detalles"></div>
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-primary" id="reserva-nueva">Agendar otra mesa</button>
+              <button type="button" class="btn btn-cancel" id="reserva-cancelar">Cancelar reserva</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Lightbox accesible nativo con <dialog> y <picture> AVIF + JPG -->
+  <dialog class="lightbox" id="galeria-lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" aria-label="Cerrar imagen ampliada">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <picture>
+        <source id="lightbox-avif" type="image/avif" srcset="" sizes="(min-width: 960px) 900px, 92vw">
+        <img class="lightbox-img" id="lightbox-img" src="" srcset="" sizes="(min-width: 960px) 900px, 92vw" alt="" width="1280" height="960" loading="lazy" decoding="async">
+      </picture>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </dialog>
+</body>
+</html>

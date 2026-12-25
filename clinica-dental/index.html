@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonrisa Clara — Clínica Dental y Estética Odontológica (Ejemplo)</title>
+  <meta name="description" content="Clínica odontológica moderna con diagnósticos claros, limpieza ultrasónica, blanqueamiento, ortodoncia e implantes. Proyecto de portafolio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-dental-480.avif 480w, assets/img/hero-dental-1280.avif 1280w, assets/img/hero-dental-2400.avif 2400w" imagesizes="(min-width: 900px) 52vw, 94vw" fetchpriority="high">
+  <script src="displacement.js" defer></script>
+  <style>
+    :root {
+      --white: #ffffff;
+      --glacier: #f0f5f7;
+      --teal: #0e4d58;
+      --mint: #2a9d8f;
+      --ink: #12262b;
+      --muted: #566d73;
+      --line: #dbe6ea;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--white); color: var(--ink); line-height: 1.62; overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+    .container { width: min(100% - 2rem, 1140px); margin-inline: auto; }
+
+    header { position: sticky; top: 0; z-index: 60; background: rgba(255,255,255,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; gap: 1rem; }
+    .brand { font-family: var(--font-serif); font-size: 1.7rem; color: var(--teal); white-space: nowrap; }
+    .links { display: none; gap: 1.8rem; font-size: 0.9rem; color: var(--muted); }
+    .links a:hover { color: var(--teal); }
+    .btn-teal {
+      padding: 0.65rem 1.25rem; border-radius: 999px; background: var(--teal); color: #fff;
+      font-size: 0.88rem; font-weight: 700; white-space: nowrap;
+    }
+    .btn-teal:hover { background: var(--mint); }
+
+    .hero { padding: clamp(2.5rem, 6vw, 4.75rem) 0; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .tag { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--mint); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.75rem; }
+    h1 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(2.6rem, 6.5vw, 4.5rem); font-weight: 400; line-height: 1.02; color: var(--teal); }
+    h1 em { font-style: italic; color: var(--mint); }
+    .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 48ch; font-size: 1.04rem; }
+    .hero-media { position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+    .hero-media picture, .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+    .displacement-stage .displacement-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transform: translateZ(0); }
+    .displacement-stage.is-displacement-ready img { opacity: 0; }
+
+    .band { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--glacier); border-block: 1px solid var(--line); }
+    .sec-h { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.5vw, 3.2rem); font-weight: 400; color: var(--teal); margin: 0 0 0.5rem; line-height: 1.06; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+    .tab { padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--white); font-size: 0.88rem; font-weight: 500; color: var(--muted); }
+    .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .treat-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.35rem, 3.5vw, 2.25rem);
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center;
+    }
+    .treat-meta { font-size: 0.82rem; font-weight: 700; color: var(--mint); text-transform: uppercase; letter-spacing: 0.08em; }
+    .treat-card h3 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin: 0.25rem 0 0.75rem; color: var(--teal); }
+    .treat-card p { margin: 0 0 1rem; color: var(--muted); }
+    .treat-price { font-size: 1.15rem; font-weight: 700; color: var(--teal); margin-bottom: 1.1rem; display: block; }
+    .treat-img { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; }
+    .treat-img picture, .treat-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .trust { padding: clamp(3rem, 6vw, 4.5rem) 0; }
+    .trust-grid { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.75rem; }
+    .trust-item { padding: 1.4rem; border: 1px solid var(--line); border-radius: 16px; }
+    .trust-item strong { display: block; color: var(--teal); font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .trust-item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    footer { padding: 2.5rem 0; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--muted); }
+    .f-row { display: flex; flex-direction: column; gap: 0.75rem; }
+
+    dialog { border: 1px solid var(--line); border-radius: 20px; padding: 1.75rem; width: min(92vw, 480px); }
+    dialog::backdrop { background: rgba(14, 77, 88, 0.45); backdrop-filter: blur(6px); }
+    dialog h3 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; color: var(--teal); margin: 0 0 1rem; }
+    .f-grp { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; font-size: 0.86rem; font-weight: 500; }
+    .f-grp input, .f-grp select { min-height: 44px; padding: 0.55rem 0.8rem; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+    .ok-box { padding: 1rem; border-radius: 12px; background: var(--glacier); margin-top: 0.75rem; font-size: 0.9rem; }
+    .ok-box[hidden] { display: none; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    @media (max-width: 420px) {
+      .nav { gap: 0.5rem; }
+      .brand { font-size: 1.3rem; }
+      .btn-teal, .tab { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .treat-card h3 { font-size: 1.65rem; }
+    }
+    @media (min-width: 760px) {
+      .links { display: flex; }
+      .hero-grid { grid-template-columns: 1fr 1.05fr; }
+      .treat-card { grid-template-columns: 1.1fr 0.9fr; }
+      .trust-grid { grid-template-columns: repeat(3, 1fr); }
+      .f-row { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Sonrisa Clara</a>
+      <nav class="links" aria-label="Navegación">
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#protocolo">Clínica</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button type="button" class="btn-teal" data-open-dental>Agendar evaluación</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">Odontología estética y preventiva · Ejemplo</span>
+          <h1>Cuidado dental <em>sereno</em>, claro y sin prisas.</h1>
+          <p class="lead">
+            Diagnóstico digital explicado paso a paso, sin letra pequeña ni presupuestos confusos. Agenda tu evaluación inicial en minutos.
+          </p>
+          <button type="button" class="btn-teal" data-open-dental>Solicitar cita de evaluación →</button>
+        </div>
+        <div class="hero-media displacement-stage" data-displacement-depth="assets/displacement/hero-dental-depth.png" data-displacement-max="24">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-dental-480.avif 480w, assets/img/hero-dental-1280.avif 1280w, assets/img/hero-dental-2400.avif 2400w" sizes="(min-width: 900px) 52vw, 94vw">
+            <img src="assets/img/hero-dental-1280.jpg" srcset="assets/img/hero-dental-480.jpg 480w, assets/img/hero-dental-1280.jpg 1280w, assets/img/hero-dental-2400.jpg 2400w" sizes="(min-width: 900px) 52vw, 94vw" alt="Consultorio odontológico moderno estilo nórdico" width="1280" height="720" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="tratamientos">
+      <div class="container">
+        <span class="tag">Especialidades (tarifas referenciales de ejemplo)</span>
+        <h2 class="sec-h">Explora cada tratamiento</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-t="limpieza">Limpieza ultrasónica</button>
+          <button type="button" class="tab" data-t="blanqueamiento">Blanqueamiento</button>
+          <button type="button" class="tab" data-t="ortodoncia">Ortodoncia invisible</button>
+          <button type="button" class="tab" data-t="implantes">Implantes</button>
+        </div>
+
+        <div class="treat-card">
+          <div>
+            <span class="treat-meta" id="t-meta">Preventivo · 45 minutos</span>
+            <h3 id="t-title">Limpieza ultrasónica profunda</h3>
+            <p id="t-desc">Eliminación indolora de sarro y manchas superficiales con ultrasonido y pulido de flúor para encías sanas (descripción de ejemplo).</p>
+            <span class="treat-price" id="t-price">Desde S/ 120 (ejemplo)</span>
+            <button type="button" class="btn-teal" data-open-dental>Agendar este tratamiento</button>
+          </div>
+          <div class="treat-img displacement-stage" data-displacement-depth="assets/displacement/estetica-dental-depth.png" data-displacement-max="24">
+            <picture>
+              <source type="image/avif" srcset="assets/img/estetica-dental-480.avif 480w, assets/img/estetica-dental-1280.avif 1280w" sizes="(min-width: 760px) 40vw, 94vw">
+              <img src="assets/img/estetica-dental-1280.jpg" alt="Ilustración clínica de estética dental" width="1280" height="960" loading="lazy" decoding="async">
+            </picture>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" id="protocolo">
+      <div class="container">
+        <span class="tag">Nuestro protocolo (ejemplo)</span>
+        <h2 class="sec-h">Tranquilidad desde la primera consulta</h2>
+        <div class="trust-grid">
+          <div class="trust-item"><strong>Esterilización certificada</strong><p>Instrumental sellado por paciente y ambientes ventilados bajo norma sanitaria.</p></div>
+          <div class="trust-item"><strong>Presupuesto por escrito</strong><p>Recibes el plan completo en soles antes de iniciar cualquier procedimiento.</p></div>
+          <div class="trust-item"><strong>Recordatorios puntuales</strong><p>Confirmación por WhatsApp para que nunca pierdas tu control semestral.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container f-row">
+      <span><strong>Sonrisa Clara (Ejemplo)</strong> · Av. Pardo 810, Of. 402 · Lun–Sáb 09:00–20:00</span>
+      <span>Portafolio · Datos demostrativos</span>
+    </div>
+  </footer>
+
+  <dialog id="dental-dlg">
+    <h3>Agendar evaluación dental</h3>
+    <form id="dental-form">
+      <div class="f-grp"><label for="d-treat">Tratamiento de interés</label><select id="d-treat"><option>Limpieza ultrasónica</option><option>Blanqueamiento</option><option>Ortodoncia invisible</option><option>Implantes</option></select></div>
+      <div class="f-grp"><label for="d-shift">Turno preferido</label><select id="d-shift"><option>Mañana (09:00 – 13:00)</option><option>Tarde (15:00 – 19:30)</option></select></div>
+      <div class="f-grp"><label for="d-name">Nombre del paciente (ejemplo)</label><input id="d-name" type="text" placeholder="Ej. Gabriela Paz" required></div>
+      <button type="submit" class="btn-teal" style="width:100%">Confirmar solicitud (ejemplo)</button>
+      <button type="button" id="d-close" style="width:100%;margin-top:0.5rem;padding:0.5rem;color:var(--muted)">Cerrar</button>
+    </form>
+    <div class="ok-box" id="d-ok" role="status" aria-live="polite" hidden></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const DATA = {
+        limpieza: { meta: "Preventivo · 45 minutos", title: "Limpieza ultrasónica profunda", desc: "Eliminación indolora de sarro y manchas superficiales con ultrasonido y pulido protector (ejemplo).", price: "Desde S/ 120 (ejemplo)" },
+        blanqueamiento: { meta: "Estética · 1 sesión", title: "Blanqueamiento LED controlado", desc: "Aclaramiento gradual con gel desensibilizante para un tono natural y parejo (ejemplo).", price: "Desde S/ 320 (ejemplo)" },
+        ortodoncia: { meta: "Alineación · Plan digital", title: "Ortodoncia con alineadores", desc: "Escaneo 3D y férulas transparentes removibles con controles mensuales (ejemplo).", price: "Evaluación S/ 80 (ejemplo)" },
+        implantes: { meta: "Rehabilitación · Titanio", title: "Implantes de carga guiada", desc: "Planificación tomográfica para recuperar piezas con máxima precisión y confort (ejemplo).", price: "Evaluación S/ 90 (ejemplo)" },
+      };
+      const dlg = document.getElementById("dental-dlg");
+      const dTreat = document.getElementById("d-treat");
+      const dOk = document.getElementById("d-ok");
+
+      document.querySelectorAll(".tab").forEach((t) => {
+        t.addEventListener("click", () => {
+          const item = DATA[t.dataset.t];
+          document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+          document.getElementById("t-meta").textContent = item.meta;
+          document.getElementById("t-title").textContent = item.title;
+          document.getElementById("t-desc").textContent = item.desc;
+          document.getElementById("t-price").textContent = item.price;
+          dTreat.value = t.textContent;
+        });
+      });
+
+      document.querySelectorAll("[data-open-dental]").forEach((b) => b.addEventListener("click", () => { dOk.hidden = true; dlg.showModal(); }));
+      document.getElementById("d-close").addEventListener("click", () => dlg.close());
+      const dentalForm = document.getElementById("dental-form");
+      dentalForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const submitBtn = dentalForm.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
+        const code = `SC-${Math.floor(1000 + Math.random() * 9000)}`;
+        const who = document.getElementById("d-name").value.trim();
+        const shift = document.getElementById("d-shift").value;
+        const msg = `Hola Sonrisa Clara (ejemplo), soy ${who}. Solicito cita para ${dTreat.value} en turno ${shift}. Código: ${code}.`;
+        dOk.innerHTML = `<strong>Solicitud registrada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(dTreat.value)} (${escapeHtml(shift)}).<br><a href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);font-weight:700;text-decoration:underline">Enviar por WhatsApp →</a>`;
+        dOk.hidden = false;
+        setTimeout(() => {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
+        }, 250);
+      });
+    })();
+  </script>
+</body>
+</html>

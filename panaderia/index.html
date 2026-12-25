@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horno de Trigo — Panadería de Barrio · Solo para Llevar (Ejemplo)</title>
+  <meta name="description" content="Panadería de barrio solo para llevar (sin mesas): pan redondo, italiano y chabata por soles, cruasán, galletas grandes, cachangas, alfajores, pasteles, empanadas, budines y tartas.">
+
+  <!-- Tipografía luminosa editorial: Italiana + Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Preload imagen crítica del Hero en AVIF responsivo (LCP) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-panaderia-480.avif 480w, assets/img/hero-panaderia-1280.avif 1280w, assets/img/hero-panaderia-2400.avif 2400w"
+    imagesizes="(min-width: 980px) 960px, 94vw"
+    fetchpriority="high"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="displacement.js" defer></script>
+  <script src="horneada.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Cabecera limpia y luminosa -->
+  <header class="site-header" id="inicio">
+    <div class="container nav-bar">
+      <a href="#inicio" class="logo">Horno de Trigo</a>
+
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#vitrina">Vitrina</a>
+        <a href="#horneados">Horneados</a>
+        <a href="#dudas">Dudas</a>
+        <a href="#horario">Horario</a>
+      </nav>
+
+      <span class="tag-takeaway">Solo para llevar</span>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. PORTADA MINIMALISTA CENTRADA -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container">
+        <p class="hero-eyebrow">Panadería de barrio · Sin mesas · Despacho en mostrador</p>
+        <h1 id="hero-titulo">Pan caliente cada mañana, directo a tu bolsa.</h1>
+        <p class="hero-lead">
+          Panes redondos, italianos y chabata por soles, junto a cruasán, galletas grandes, cachangas, alfajores, pasteles, empanadas dulces y de carne, budines y trozos de tarta. Envía tu aviso aquí y recógelo listo en mostrador.
+        </p>
+
+        <div class="hero-photo">
+          <picture>
+            <source
+              type="image/avif"
+              srcset="assets/img/hero-panaderia-480.avif 480w, assets/img/hero-panaderia-1280.avif 1280w, assets/img/hero-panaderia-2400.avif 2400w"
+              sizes="(min-width: 980px) 960px, 94vw"
+            >
+            <img
+              src="assets/img/hero-panaderia-1280.jpg"
+              srcset="assets/img/hero-panaderia-480.jpg 480w, assets/img/hero-panaderia-1280.jpg 1280w, assets/img/hero-panaderia-2400.jpg 2400w"
+              sizes="(min-width: 980px) 960px, 94vw"
+              alt="Mostrador de panadería artesanal con estantes de madera y panes recién horneados"
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              decoding="async"
+            >
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VITRINA DEL DÍA POR PESTAÑAS (12 PRODUCTOS + PEDIDO POR SOLES) -->
+    <section class="menu-section" id="vitrina" aria-labelledby="vitrina-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Vitrina diaria · Precios de ejemplo</p>
+          <h2 id="vitrina-titulo">Arma tu bolsa en soles</h2>
+          <p>Elige tus panes por soles (p. ej. S/ 3 de redondo + S/ 1 de italiano) o suma tus antojos por unidad.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Categorías de la panadería">
+          <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="panes">Panes por soles</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="horneados">Cruasán &amp; Galletas</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="empanadas">Cachangas &amp; Empanadas</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="postres">Postres &amp; Tartas</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 3. GALERÍA EDITORIAL CON DISPLACEMENT PARALLAX 2.5D -->
+    <section class="gallery-section" id="horneados" aria-labelledby="horneados-titulo">
+      <div class="container">
+        <div class="gallery-head">
+          <div>
+            <p class="eyebrow">Recién salidos</p>
+            <h2 id="horneados-titulo">Nuestros horneados del día</h2>
+          </div>
+          <button type="button" class="gyro-btn" id="gyro-permission-btn" aria-pressed="false" hidden>
+            Activar giroscopio en iPhone
+          </button>
+        </div>
+
+        <div class="gal-grid">
+          <figure class="gal-card">
+            <div class="gal-media displacement-stage" data-displacement-depth="assets/displacement/pan-masa-madre-depth.png" data-displacement-max="24">
+              <picture>
+                <source type="image/avif" srcset="assets/img/pan-masa-madre-480.avif 480w, assets/img/pan-masa-madre-1280.avif 1280w, assets/img/pan-masa-madre-2400.avif 2400w" sizes="(min-width: 720px) 46vw, 94vw">
+                <img src="assets/img/pan-masa-madre-1280.jpg" srcset="assets/img/pan-masa-madre-480.jpg 480w, assets/img/pan-masa-madre-1280.jpg 1280w, assets/img/pan-masa-madre-2400.jpg 2400w" sizes="(min-width: 720px) 46vw, 94vw" alt="Panes redondos, italianos y chabata recién horneados" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>Redondo, italiano y chabata · Desde S/ 1</figcaption>
+          </figure>
+
+          <figure class="gal-card">
+            <div class="gal-media displacement-stage" data-displacement-depth="assets/displacement/pan-bolleria-depth.png" data-displacement-max="24">
+              <picture>
+                <source type="image/avif" srcset="assets/img/pan-bolleria-480.avif 480w, assets/img/pan-bolleria-1280.avif 1280w, assets/img/pan-bolleria-2400.avif 2400w" sizes="(min-width: 720px) 46vw, 94vw">
+                <img src="assets/img/pan-bolleria-1280.jpg" srcset="assets/img/pan-bolleria-480.jpg 480w, assets/img/pan-bolleria-1280.jpg 1280w, assets/img/pan-bolleria-2400.jpg 2400w" sizes="(min-width: 720px) 46vw, 94vw" alt="Cruasán dorado y galletas grandes de panadería" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>Cruasán, galletas grandes y cachangas</figcaption>
+          </figure>
+
+          <figure class="gal-card">
+            <div class="gal-media displacement-stage" data-displacement-depth="assets/displacement/pan-dulce-depth.png" data-displacement-max="24">
+              <picture>
+                <source type="image/avif" srcset="assets/img/pan-dulce-480.avif 480w, assets/img/pan-dulce-1280.avif 1280w, assets/img/pan-dulce-2400.avif 2400w" sizes="(min-width: 720px) 46vw, 94vw">
+                <img src="assets/img/pan-dulce-1280.jpg" srcset="assets/img/pan-dulce-480.jpg 480w, assets/img/pan-dulce-1280.jpg 1280w, assets/img/pan-dulce-2400.jpg 2400w" sizes="(min-width: 720px) 46vw, 94vw" alt="Empanadas de carne, empanadas dulces y pasteles" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>Empanadas de carne, dulces y pasteles</figcaption>
+          </figure>
+
+          <figure class="gal-card">
+            <div class="gal-media displacement-stage" data-displacement-depth="assets/displacement/pan-desayuno-depth.png" data-displacement-max="24">
+              <picture>
+                <source type="image/avif" srcset="assets/img/pan-desayuno-480.avif 480w, assets/img/pan-desayuno-1280.avif 1280w, assets/img/pan-desayuno-2400.avif 2400w" sizes="(min-width: 720px) 46vw, 94vw">
+                <img src="assets/img/pan-desayuno-1280.jpg" srcset="assets/img/pan-desayuno-480.jpg 480w, assets/img/pan-desayuno-1280.jpg 1280w, assets/img/pan-desayuno-2400.jpg 2400w" sizes="(min-width: 720px) 46vw, 94vw" alt="Alfajores, budines y trozos de tarta" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>Alfajores, budines y trozos de tarta</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PREGUNTAS BREVES -->
+    <section class="faq-section" id="dudas" aria-labelledby="faq-titulo">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Información práctica</p>
+          <h2 id="faq-titulo">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>¿Hay mesas para sentarse en la panadería?</summary>
+            <p>No. Somos una panadería de despacho directo en mostrador (solo para llevar) para atender rápido y mantener siempre el pan recién salido.</p>
+          </details>
+          <details>
+            <summary>¿Cómo pido montos exactos como “3 soles de redondo + 1 sol de italiano”?</summary>
+            <p>En la pestaña <strong>Panes por soles</strong> tocas +S/1, +S/2 o +S/3 en cada pan y verás el detalle exacto en la barra inferior listo para enviar al mostrador.</p>
+          </details>
+          <details>
+            <summary>¿Qué medios de pago aceptan al recoger?</summary>
+            <p>Yape, Plin y efectivo directamente en mostrador (información de ejemplo).</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA SOBRIO -->
+  <footer class="site-footer" id="horario">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-logo">Horno de Trigo</p>
+        <p class="footer-copy">Panadería de barrio solo para llevar (sin mesas). Precios, horarios y ubicación de ejemplo para portafolio.</p>
+      </div>
+      <div class="footer-info">
+        <p><strong>Horario (ejemplo):</strong> Lun–Sáb 06:00–21:00 · Dom 06:30–19:30</p>
+        <p><strong>Dirección (ejemplo):</strong> Calle del Molino 215 · WhatsApp +51 900 000 000</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA FLOTANTE INFERIOR DE PEDIDO -->
+  <div class="order-bar" role="region" aria-label="Resumen de tu bolsa">
+    <div class="order-bar-inner">
+      <div class="order-preview" id="bar-preview">Tu bolsa está vacía · Agrega panes o dulces</div>
+      <button type="button" class="order-btn" id="open-send" disabled>
+        Avisar pedido (<span id="bar-total">S/ 0.00</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL DE ENVÍO DE NOTIFICACIÓN AL MOSTRADOR -->
+  <dialog id="send-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head">
+      <h3 id="dialog-title">Enviar aviso al mostrador</h3>
+      <button type="button" class="dialog-x" id="close-x" aria-label="Cerrar">×</button>
+    </div>
+
+    <div class="msg-box" id="dialog-msg" aria-live="polite"></div>
+
+    <div class="field">
+      <label for="c-name">Tu nombre (para llamar tu bolsa)</label>
+      <input id="c-name" type="text" placeholder="Ej. Claudia S." autocomplete="name">
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="c-time">Hora de recojo</label>
+        <select id="c-time">
+          <option>En 10 minutos</option>
+          <option>07:00 a.m.</option>
+          <option>11:00 a.m.</option>
+          <option>05:00 p.m.</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-pay">Pago al recoger</label>
+        <select id="c-pay">
+          <option>Yape / Plin</option>
+          <option>Efectivo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <a class="btn-send" id="wa-btn" href="#" target="_blank" rel="noopener noreferrer">Enviar notificación por WhatsApp</a>
+      <button type="button" class="btn-sec" id="copy-btn">Copiar texto del pedido</button>
+      <button type="button" class="btn-sec" id="close-send">Seguir eligiendo</button>
+    </div>
+  </dialog>
+</body>
+</html>

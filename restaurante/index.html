@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brasa Marina — Cevichería y Cocina Peruana Contemporánea (Ejemplo)</title>
+  <meta name="description" content="Cevichería y barra marina peruana con pesca del día, arroces a la brasa y chilcanos artesanales. Reserva de mesa o pedido para llevar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w, assets/img/hero-restaurante-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <script src="displacement.js" defer></script>
+  <style>
+    :root {
+      --navy: #0b253a;
+      --navy-deep: #071928;
+      --stone: #f6f2ea;
+      --stone-2: #eae2d4;
+      --aji: #c84b31;
+      --gold: #d4a853;
+      --muted: #566470;
+      --line: #d8cebd;
+      --font-serif: "Bodoni Moda", Georgia, serif;
+      --font-sans: "Sora", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--stone); color: var(--navy); line-height: 1.62; overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--aji); outline-offset: 3px; }
+    .container { width: min(100% - 2rem, 1120px); margin-inline: auto; }
+
+    header { background: var(--navy); color: var(--stone); padding: 1.1rem 0; position: sticky; top: 0; z-index: 60; border-bottom: 1px solid rgba(212,168,83,0.28); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .brand { font-family: var(--font-serif); font-size: clamp(1.12rem, 4vw, 1.85rem); font-weight: 700; letter-spacing: 0.03em; color: var(--stone); white-space: nowrap; }
+    .btn-aji { padding: 0.48rem 0.85rem; background: var(--aji); color: #fff; font-size: 0.78rem; font-weight: 600; border-radius: 4px; white-space: nowrap; }
+    .btn-aji:hover { background: #a83c25; }
+
+    .cover { background: var(--navy); color: var(--stone); padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+    .cover-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
+    .eyebrow { color: var(--gold); font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 0.75rem; }
+    h1 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(2.45rem, 6.5vw, 4.4rem); font-weight: 600; line-height: 1.02; }
+    h1 em { font-style: italic; color: var(--gold); }
+    .cover p { margin: 0 0 1.75rem; color: #c7d5e0; max-width: 48ch; font-size: 0.98rem; }
+    .cover-media { position: relative; aspect-ratio: 16 / 10; border: 1px solid rgba(212,168,83,0.4); overflow: hidden; }
+    .cover-media picture, .cover-media img { width: 100%; height: 100%; object-fit: cover; }
+    .displacement-stage .displacement-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transform: translateZ(0); }
+    .displacement-stage.is-displacement-ready img { opacity: 0; }
+
+    .carta { padding: clamp(3rem, 6vw, 5rem) 0; }
+    .carta-head { text-align: center; margin-bottom: 2rem; }
+    .carta-head h2 { margin: 0 0 0.45rem; font-family: var(--font-serif); font-size: clamp(2rem, 4.8vw, 3.2rem); }
+    .carta-head p { margin: 0; color: var(--muted); font-size: 0.94rem; }
+
+    .course-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    .c-tab { padding: 0.55rem 1.1rem; border: 1px solid var(--line); background: var(--stone-2); font-size: 0.84rem; font-weight: 600; color: var(--navy); }
+    .c-tab.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
+
+    .menu-paper {
+      background: #fffdf9; border: 1px solid var(--line); padding: clamp(1.35rem, 4vw, 2.75rem);
+      display: grid; grid-template-columns: 1fr; gap: 1.5rem;
+    }
+    .dish { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.95rem; border-bottom: 1px dashed var(--line); }
+    .dish.hidden { display: none; }
+    .dish strong { font-family: var(--font-serif); font-size: 1.25rem; display: block; }
+    .dish span { font-size: 0.85rem; color: var(--muted); }
+    .dish em { font-style: normal; font-weight: 600; color: var(--aji); white-space: nowrap; }
+
+    .provenance { padding: clamp(2.5rem, 5vw, 4rem) 0; background: var(--stone-2); border-block: 1px solid var(--line); }
+    .prov-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: center; }
+    .prov-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
+    .prov-media picture, .prov-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    footer { background: var(--navy-deep); color: #b9cad6; padding: 2.25rem 0; font-size: 0.84rem; text-align: center; }
+
+    dialog { border: 1px solid var(--gold); background: var(--stone); color: var(--navy); padding: 1.6rem; width: min(92vw, 480px); }
+    dialog::backdrop { background: rgba(7,25,40,0.75); }
+    dialog h3 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: 1.9rem; }
+    .f-row { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; font-size: 0.84rem; font-weight: 600; }
+    .f-row input, .f-row select { min-height: 44px; padding: 0.55rem 0.75rem; border: 1px solid var(--line); background: #fff; font: inherit; font-weight: 400; }
+    .res-ok { margin-top: 0.85rem; padding: 0.95rem; background: #fff; border-left: 3px solid var(--aji); font-size: 0.88rem; }
+    .res-ok[hidden] { display: none; }
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    @media (max-width: 420px) {
+      .btn-aji, .c-tab { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+      .dish { flex-direction: column; gap: 0.35rem; }
+    }
+    @media (min-width: 760px) {
+      .cover-grid { grid-template-columns: 1fr 1.05fr; }
+      .menu-paper { grid-template-columns: repeat(2, 1fr); }
+      .prov-grid { grid-template-columns: 0.9fr 1.1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">BRASA MARINA</a>
+      <button type="button" class="btn-aji" data-open-res>Reservar / Pedir</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="cover">
+      <div class="container cover-grid">
+        <div>
+          <p class="eyebrow">Cevichería &amp; Brasa Peruana · Ejemplo</p>
+          <h1>Pesca del día, <em>limón fresco</em> y fuego lento.</h1>
+          <p>Barra marina y cocina criolla contemporánea con insumos costeros de temporada. Reserva tu mesa para almuerzo o encarga para llevar.</p>
+          <button type="button" class="btn-aji" data-open-res>Reservar mesa o encargo →</button>
+        </div>
+        <div class="cover-media displacement-stage" data-displacement-depth="assets/displacement/hero-restaurante-depth.png" data-displacement-max="24">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w, assets/img/hero-restaurante-2400.avif 2400w" sizes="(min-width: 760px) 52vw, 94vw">
+            <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w, assets/img/hero-restaurante-2400.jpg 2400w" sizes="(min-width: 760px) 52vw, 94vw" alt="Arte culinario de cevichería peruana Brasa Marina" width="1280" height="720" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="carta" id="carta">
+      <div class="container">
+        <div class="carta-head">
+          <p class="eyebrow" style="color:var(--aji)">Carta de temporada · Precios de ejemplo</p>
+          <h2>Nuestra mesa marina</h2>
+          <p>Selecciona un tiempo para explorar los platos del día.</p>
+        </div>
+
+        <div class="course-tabs" role="tablist">
+          <button type="button" class="c-tab active" data-course="frios">Ceviches &amp; Fríos</button>
+          <button type="button" class="c-tab" data-course="brasa">Brasa &amp; Arroces</button>
+          <button type="button" class="c-tab" data-course="barra">Chilcanos &amp; Bebidas</button>
+        </div>
+
+        <div class="menu-paper">
+          <div class="dish" data-cat="frios"><div><strong>Ceviche Clásico de Pesca del Día</strong><span>Leche de tigre al momento, camote glaseado y choclo tierno</span></div><em>S/ 42</em></div>
+          <div class="dish" data-cat="frios"><div><strong>Tiradito al Ají Amarillo</strong><span>Láminas frescas, crema suave de ají amarillo y chalaquita</span></div><em>S/ 44</em></div>
+          <div class="dish" data-cat="frios"><div><strong>Causa Acevichada de Langostinos</strong><span>Papa amarilla prensada, palta y salsa acevichada</span></div><em>S/ 36</em></div>
+          <div class="dish" data-cat="frios"><div><strong>Leche de Tigre de la Casa</strong><span>Chicharrón de pota crocante, cebolla roja y cancha</span></div><em>S/ 26</em></div>
+
+          <div class="dish hidden" data-cat="brasa"><div><strong>Arroz con Mariscos al Carbón</strong><span>Sofrito norteño, toque ahumado y salsa criolla</span></div><em>S/ 48</em></div>
+          <div class="dish hidden" data-cat="brasa"><div><strong>Pulpo Anticuchero a la Brasa</strong><span>Papas doradas, chimichurri de huacatay y choclo</span></div><em>S/ 54</em></div>
+          <div class="dish hidden" data-cat="brasa"><div><strong>Tacu Tacu con Lomo Saltado</strong><span>Frijol canario crocante y jugoso salteado al wok</span></div><em>S/ 49</em></div>
+          <div class="dish hidden" data-cat="brasa"><div><strong>Chicharrón Mixto Marino</strong><span>Pescado, calamar y yuca dorada con tártara casera</span></div><em>S/ 46</em></div>
+
+          <div class="dish hidden" data-cat="barra"><div><strong>Chilcano de Maracuyá &amp; Kion</strong><span>Pisco quebranta, ginger ale y limón recién exprimido</span></div><em>S/ 24</em></div>
+          <div class="dish hidden" data-cat="barra"><div><strong>Pisco Sour Clásico</strong><span>Preparado en coctelera con amargo de angostura</span></div><em>S/ 26</em></div>
+          <div class="dish hidden" data-cat="barra"><div><strong>Jarra de Chicha Morada (1 L)</strong><span>Maíz morado, piña, canela y clavo de olor</span></div><em>S/ 18</em></div>
+          <div class="dish hidden" data-cat="barra"><div><strong>Limonada con Hierbabuena</strong><span>Refrescante, preparada al momento</span></div><em>S/ 12</em></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="provenance">
+      <div class="container prov-grid">
+        <div class="prov-media displacement-stage" data-displacement-depth="assets/displacement/plato-marino-depth.png" data-displacement-max="24">
+          <picture>
+            <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w" sizes="(min-width: 760px) 42vw, 94vw">
+            <img src="assets/img/plato-marino-1280.jpg" alt="Plato marino artesanal Brasa Marina" width="1280" height="960" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div>
+          <p class="eyebrow" style="color:var(--aji)">Origen costero (ejemplo)</p>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 0.75rem">Pesca artesanal cada mañana.</h2>
+          <p style="margin:0 0 1.25rem;color:var(--muted)">Trabajamos con lotes frescos del terminal pesquero, limones aromáticos y brasas de algarrobo para almuerzos familiares o cenas ligeras.</p>
+          <button type="button" class="btn-aji" data-open-res>Reservar mesa hoy</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">BRASA MARINA (EJEMPLO DE PORTAFOLIO · SOVEREIGN LOGIC) · MAR–DOM 12:00–17:00 · MALECÓN SUR 310 (EJEMPLO).</div>
+  </footer>
+
+  <dialog id="res-dlg">
+    <h3>Reserva o pedido</h3>
+    <form id="res-form">
+      <div class="f-row"><label for="r-mode">Modalidad</label><select id="r-mode"><option>Mesa en salón (2–4 personas)</option><option>Mesa familiar (5–8 personas)</option><option>Pedido para recoger</option></select></div>
+      <div class="f-row"><label for="r-time">Hora de almuerzo</label><select id="r-time"><option>12:30 p.m.</option><option>01:30 p.m.</option><option>02:30 p.m.</option><option>03:30 p.m.</option></select></div>
+      <div class="f-row"><label for="r-name">Nombre (ejemplo)</label><input id="r-name" type="text" placeholder="Ej. Ricardo Peña" required></div>
+      <button type="submit" class="btn-aji" style="width:100%">Confirmar reserva (ejemplo)</button>
+      <button type="button" id="r-close" style="width:100%;margin-top:0.5rem;padding:0.45rem;color:var(--muted)">Cerrar</button>
+    </form>
+    <div class="res-ok" id="r-ok" role="status" aria-live="polite" hidden></div>
+  </dialog>
+
+  <script>
+    (() => {
+      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const dlg = document.getElementById("res-dlg");
+      const rOk = document.getElementById("r-ok");
+
+      document.querySelectorAll(".c-tab").forEach((t) => {
+        t.addEventListener("click", () => {
+          const c = t.dataset.course;
+          document.querySelectorAll(".c-tab").forEach((x) => x.classList.toggle("active", x === t));
+          document.querySelectorAll(".dish").forEach((d) => d.classList.toggle("hidden", d.dataset.cat !== c));
+        });
+      });
+
+      document.querySelectorAll("[data-open-res]").forEach((b) => b.addEventListener("click", () => { rOk.hidden = true; dlg.showModal(); }));
+      document.getElementById("r-close").addEventListener("click", () => dlg.close());
+      const resForm = document.getElementById("res-form");
+      resForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const submitBtn = resForm.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
+        const code = `BM-${Math.floor(1000 + Math.random() * 9000)}`;
+        const who = document.getElementById("r-name").value.trim();
+        const mode = document.getElementById("r-mode").value;
+        const time = document.getElementById("r-time").value;
+        const msg = `Hola Brasa Marina (ejemplo), soy ${who}. Reservo: ${mode} a las ${time}. Código: ${code}.`;
+        rOk.innerHTML = `<strong>Reserva registrada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(mode)} (${escapeHtml(time)}).<br><a href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:var(--aji);font-weight:700;text-decoration:underline">Enviar por WhatsApp →</a>`;
+        rOk.hidden = false;
+        setTimeout(() => {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
+        }, 250);
+      });
+    })();
+  </script>
+</body>
+</html>

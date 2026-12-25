@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Esquina Fresca — Bodega de Barrio y Pedidos Rápidos (Ejemplo de Portafolio)</title>
+  <meta name="description" content="Diseño web conceptual para bodega de barrio con productos frescos, abarrotes, pan del día, imágenes AVIF/JPG responsivas, parallax WebGL y canasta interactiva en soles.">
+
+  <!-- Preconnect y tipografía editorial cálida (Fraunces + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload imagen crítica del Hero en AVIF responsivo (LCP) -->
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-bodega-480.avif 480w, assets/img/hero-bodega-1280.avif 1280w, assets/img/hero-bodega-2400.avif 2400w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="displacement.js" defer></script>
+  <script src="canasta.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Aviso discreto de proyecto conceptual -->
+  <div class="demo-ribbon" role="note">
+    <p>Diseño conceptual de portafolio · Productos, precios en S/, horarios y dirección son <strong>de ejemplo</strong></p>
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="La Esquina Fresca — Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="24" height="24" rx="7" fill="#194D33"/>
+            <path d="M8.5 13.5H19.5L18.2 20.5H9.8L8.5 13.5Z" stroke="#FAF7F0" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M11 13.5V11C11 9.3 12.3 8 14 8C15.7 8 17 9.3 17 11V13.5" stroke="#F4A261" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">La Esquina</span>
+          <span class="brand-tag">Ejemplo</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="nav-principal" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#resenas">Vecinos</a></li>
+          <li><a href="#beneficios">Productos</a></li>
+          <li><a href="#como-funciona">Cómo pedir</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li>
+            <button type="button" class="nav-cta" data-open-cart>
+              Mi canasta <span class="cart-count-pill" id="header-cart-count">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- ================================================================
+         1. HERO (sin loading="lazy", con fetchpriority="high")
+         ================================================================ -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero-media">
+        <picture>
+          <source
+            type="image/avif"
+            srcset="assets/img/hero-bodega-480.avif 480w, assets/img/hero-bodega-1280.avif 1280w, assets/img/hero-bodega-2400.avif 2400w"
+            sizes="100vw"
+          >
+          <img
+            src="assets/img/hero-bodega-1280.jpg"
+            srcset="assets/img/hero-bodega-480.jpg 480w, assets/img/hero-bodega-1280.jpg 1280w, assets/img/hero-bodega-2400.jpg 2400w"
+            sizes="100vw"
+            alt="Interior soleado de bodega de barrio moderna con cajones de madera llenos de frutas frescas y estantes verde bosque"
+            width="1280"
+            height="720"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </picture>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow hero-eyebrow">Bodega de barrio y frescos · Muestra de ejemplo</p>
+        <h1 id="hero-titulo" class="hero-title">
+          Lo fresco del día, <em>a dos cuadras</em> de tu mesa.
+        </h1>
+        <p class="hero-lead">
+          Frutas escogidas, pan recién salido del horno y tus abarrotes de siempre. Arma tu canasta en soles y recógela lista o recíbela en 20 minutos.
+          <span class="example-inline">(Texto de ejemplo)</span>
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-open-cart>
+            <span>Armar mi canasta</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <a href="#beneficios" class="btn btn-ghost">Ver productos del día</a>
+        </div>
+      </div>
+
+      <a href="#resenas" class="scroll-cue" aria-label="Desplazar hacia la prueba social">
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+        <span>Descubrir</span>
+      </a>
+    </section>
+
+    <!-- ================================================================
+         2. SOCIAL PROOF
+         ================================================================ -->
+    <section class="section section-proof" id="resenas" aria-labelledby="proof-titulo">
+      <div class="container">
+        <div class="proof-header" data-reveal>
+          <p class="eyebrow">Confianza de barrio</p>
+          <h2 id="proof-titulo" class="section-title">La bodega que resuelve tu día sin hacer colas</h2>
+          <p class="section-subtitle">
+            Cifras y opiniones ilustrativas que reflejan la cercanía y rapidez de una bodega moderna.
+            <span class="example-badge">Datos y reseñas de ejemplo</span>
+          </p>
+        </div>
+
+        <dl class="proof-stats" data-reveal style="--reveal-delay: 80ms;">
+          <div class="stat-card">
+            <dt>Productos del día <em>(ejemplo)</em></dt>
+            <dd>+180</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Entrega en el barrio <em>(ejemplo)</em></dt>
+            <dd>20 min</dd>
+          </div>
+          <div class="stat-card">
+            <dt>Abiertos desde <em>(ejemplo)</em></dt>
+            <dd>6:30 a.m.</dd>
+          </div>
+        </dl>
+
+        <div class="testimonials-grid">
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 120ms;">
+            <p class="testimonial-quote">
+              “Antes perdía media hora en el supermercado solo por pan, huevos y verduras. Ahora armo mi canasta aquí y paso a recogerla lista en la puerta.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Elena T.</strong>
+              <span>Vecina de la cuadra 4 · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 180ms;">
+            <p class="testimonial-quote">
+              “Las paltas y tomates siempre llegan en su punto, y saber el total exacto en soles antes de pedir por Yape hace todo mucho más práctico.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Jorge L.</strong>
+              <span>Cliente habitual · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="testimonial-card" data-reveal style="--reveal-delay: 240ms;">
+            <p class="testimonial-quote">
+              “Cuando trabajo desde casa pido el pack de desayuno o jugos fríos y en veinte minutos ya está tocando el timbre con todo bien empacado.”
+            </p>
+            <footer class="testimonial-author">
+              <strong>Mariana D.</strong>
+              <span>Vecina del barrio · Testimonio de ejemplo</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. PROBLEM
+         ================================================================ -->
+    <section class="section section-problem" id="problema" aria-labelledby="problema-titulo">
+      <div class="container problem-grid">
+        <div class="problem-content" data-reveal>
+          <p class="eyebrow">El problema diario</p>
+          <h2 id="problema-titulo" class="section-title">
+            Comprar lo básico de la casa no debería quitarte una hora ni dejarte adivinando precios.
+          </h2>
+          <p class="problem-lead">
+            Entre colas eternas en grandes tiendas y mensajes sueltos por WhatsApp sin saber qué hay en stock, resolver el desayuno o el almuerzo termina agotando.
+            <span class="example-inline">(Narrativa de ejemplo)</span>
+          </p>
+
+          <ul class="problem-list">
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Colas largas por 4 o 5 cosas:</strong> perder tiempo valioso de tu mañana por pan, leche o verduras frescas <em>(ejemplo)</em>.
+              </div>
+            </li>
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Listas confusas por chat:</strong> escribir producto por producto sin ver precios claros ni el total en soles <em>(ejemplo)</em>.
+              </div>
+            </li>
+            <li>
+              <span class="problem-icon" aria-hidden="true">✕</span>
+              <div>
+                <strong>Fruta golpeada o pan frío:</strong> empaques industriales que no se comparan con el cuidado de tu bodeguero de confianza <em>(ejemplo)</em>.
+              </div>
+            </li>
+          </ul>
+
+          <p class="problem-bridge">
+            En <strong>La Esquina Fresca</strong> unimos el trato de siempre con una canasta web rápida: precios claros en S/, productos escogidos a mano y recojo o envío al instante.
+          </p>
+        </div>
+
+        <div class="problem-media" data-reveal style="--reveal-delay: 120ms;">
+          <figure class="about-figure">
+            <picture>
+              <source
+                type="image/avif"
+                srcset="assets/img/problema-bodeguero-480.avif 480w, assets/img/problema-bodeguero-1280.avif 1280w, assets/img/problema-bodeguero-2400.avif 2400w"
+                sizes="(min-width: 860px) 44vw, (min-width: 680px) 470px, 92vw"
+              >
+              <img
+                src="assets/img/problema-bodeguero-1280.jpg"
+                srcset="assets/img/problema-bodeguero-480.jpg 480w, assets/img/problema-bodeguero-1280.jpg 1280w, assets/img/problema-bodeguero-2400.jpg 2400w"
+                sizes="(min-width: 860px) 44vw, (min-width: 680px) 470px, 92vw"
+                alt="Manos de bodeguero con mandil verde bosque acomodando hierbas frescas y verduras en bolsa reutilizable de mercado"
+                width="1280"
+                height="1707"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+            <figcaption class="about-caption">Selección a mano cada mañana · Fotografía ilustrativa de ejemplo</figcaption>
+          </figure>
+          <div class="about-accent-card" aria-hidden="true">
+            <span class="accent-number">20 min</span>
+            <span class="accent-text">Envío al barrio<br><small>(dato de ejemplo)</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. BENEFITS + 4 PRODUCTOS DESTACADOS (Con Displacement 2.5D)
+         ================================================================ -->
+    <section class="section section-benefits" id="beneficios" aria-labelledby="beneficios-titulo">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <div class="section-header-copy">
+            <p class="eyebrow">Lo mejor de la esquina</p>
+            <h2 id="beneficios-titulo" class="section-title">Beneficios y productos del día</h2>
+            <p class="section-subtitle">
+              Agrégales directo a tu canasta en soles. Cada fotografía cuenta con profundidad interactiva al mover el cursor o inclinar el celular.
+              <span class="example-badge">Precios en S/ de ejemplo</span>
+            </p>
+          </div>
+        </div>
+
+        <dl class="benefits-pillars" data-reveal style="--reveal-delay: 60ms;">
+          <div class="pillar-card">
+            <dt>Frescura renovada a diario</dt>
+            <dd>Frutas, verduras y pan artesanal seleccionados temprano cada mañana <em>(ejemplo)</em>.</dd>
+          </div>
+          <div class="pillar-card">
+            <dt>Precios claros en soles</dt>
+            <dd>Ves cada precio y el total exacto en tu canasta antes de confirmar tu pedido <em>(ejemplo)</em>.</dd>
+          </div>
+          <div class="pillar-card">
+            <dt>Recojo gratis o delivery rápido</dt>
+            <dd>Pasa sin esperar turno o recíbelo en tu puerta pagando con Yape, Plin o efectivo <em>(ejemplo)</em>.</dd>
+          </div>
+        </dl>
+
+        <div class="menu-bar" data-reveal>
+          <div class="menu-bar-left">
+            <h3 class="menu-subheading">Selección destacada</h3>
+            <button type="button" class="gyro-btn" id="gyro-permission-btn" aria-pressed="false" hidden>
+              Activar giroscopio en iPhone
+            </button>
+          </div>
+          <div class="menu-filters" role="group" aria-label="Filtrar productos de la bodega">
+            <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="frescos" aria-pressed="false">Frescos</button>
+            <button type="button" class="filter-btn" data-filter="panaderia" aria-pressed="false">Pan</button>
+            <button type="button" class="filter-btn" data-filter="abarrotes" aria-pressed="false">Desayuno</button>
+            <button type="button" class="filter-btn" data-filter="bebidas" aria-pressed="false">Bebidas</button>
+          </div>
+        </div>
+
+        <p class="sr-only" id="menu-status" aria-live="polite">Mostrando 4 productos de ejemplo.</p>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- Producto 1 -->
+          <article class="menu-card" data-category="frescos" data-reveal>
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/prod-frescos-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/prod-frescos-480.avif 480w, assets/img/prod-frescos-1280.avif 1280w, assets/img/prod-frescos-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/prod-frescos-1280.jpg"
+                  srcset="assets/img/prod-frescos-480.jpg 480w, assets/img/prod-frescos-1280.jpg 1280w, assets/img/prod-frescos-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Canasta de madera tejida llena de paltas maduras, tomates cherry, mangos dorados, hojas verdes y limones frescos"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Frescos del día</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Canasta de Frutas y Verduras</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 24.00</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Selección matutina de paltas en su punto, tomates, hojas verdes, limones y fruta de estación escogida a mano.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">Aprox. 3 kg · Bolsa reutilizable</span>
+                <button type="button" class="card-add-btn" data-add-item="frescos">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto 2 -->
+          <article class="menu-card" data-category="panaderia" data-reveal style="--reveal-delay: 80ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/prod-panaderia-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/prod-panaderia-480.avif 480w, assets/img/prod-panaderia-1280.avif 1280w, assets/img/prod-panaderia-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/prod-panaderia-1280.jpg"
+                  srcset="assets/img/prod-panaderia-480.jpg 480w, assets/img/prod-panaderia-1280.jpg 1280w, assets/img/prod-panaderia-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Panes artesanales dorados y masa madre recién horneados dentro de canasta de mimbre con paño de lino"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Horneado hoy</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Bolsa de Pan Artesanal</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 9.50</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Seis panes crujientes de la mañana o hogaza tibia de masa madre horneada en lote corto para el desayuno.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">Recién salido · 7:00 a.m. y 4:30 p.m.</span>
+                <button type="button" class="card-add-btn" data-add-item="panaderia">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto 3 -->
+          <article class="menu-card" data-category="abarrotes" data-reveal style="--reveal-delay: 140ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/prod-abarrotes-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/prod-abarrotes-480.avif 480w, assets/img/prod-abarrotes-1280.avif 1280w, assets/img/prod-abarrotes-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/prod-abarrotes-1280.jpg"
+                  srcset="assets/img/prod-abarrotes-480.jpg 480w, assets/img/prod-abarrotes-1280.jpg 1280w, assets/img/prod-abarrotes-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Pack de desayuno con botella de leche fresca, huevos de granja en cartón kraft, café molido y mantequilla"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Favorito</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Pack Desayuno de Barrio</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 18.90</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Leche fresca, media docena de huevos de granja, mantequilla artesanal y café pasado listo para tu semana.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">4 básicos · Ahorro en combo</span>
+                <button type="button" class="card-add-btn" data-add-item="abarrotes">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Producto 4 -->
+          <article class="menu-card" data-category="bebidas" data-reveal style="--reveal-delay: 200ms;">
+            <div
+              class="menu-card-media displacement-stage"
+              data-displacement-depth="assets/displacement/prod-bebidas-depth.png"
+              data-displacement-max="24"
+            >
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/prod-bebidas-480.avif 480w, assets/img/prod-bebidas-1280.avif 1280w, assets/img/prod-bebidas-2400.avif 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                >
+                <img
+                  src="assets/img/prod-bebidas-1280.jpg"
+                  srcset="assets/img/prod-bebidas-480.jpg 480w, assets/img/prod-bebidas-1280.jpg 1280w, assets/img/prod-bebidas-2400.jpg 2400w"
+                  sizes="(min-width: 1160px) 560px, (min-width: 680px) 46vw, 94vw"
+                  alt="Tres botellas frías de vidrio con jugos naturales de naranja, maracuyá y limón con hierbabuena sobre madera rústica"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
+              <span class="menu-chip">Frío al paso</span>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <h4 class="menu-card-title">Trío de Jugos Naturales</h4>
+                <div class="menu-price">
+                  <span class="price-value">S/ 14.50</span>
+                  <span class="price-label">Precio ejemplo</span>
+                </div>
+              </div>
+              <p class="menu-card-desc">
+                Naranja recién exprimida, maracuyá y limonada con hierbabuena en envase frío listo para almuerzo o lonche.
+                <em>(Ejemplo)</em>
+              </p>
+              <div class="menu-card-footer">
+                <span class="menu-card-meta">3 botellas x 350 ml · Sin preservantes</span>
+                <button type="button" class="card-add-btn" data-add-item="bebidas">+ Agregar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. HOW IT WORKS
+         ================================================================ -->
+    <section class="section section-how" id="como-funciona" aria-labelledby="how-titulo">
+      <div class="container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">Así de rápido</p>
+          <h2 id="how-titulo" class="section-title">Tres pasos de tu lista a tu cocina</h2>
+          <p class="section-subtitle">
+            Sin bajar aplicaciones pesadas ni escribir largas listas desordenadas.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card" data-reveal>
+            <span class="step-number" aria-hidden="true">01</span>
+            <h3 class="step-title">Arma tu canasta en S/</h3>
+            <p class="step-desc">
+              Agrega los frescos del día y abarrotes básicos desde la web viendo tu subtotal actualizado en tiempo real <em>(ejemplo)</em>.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal style="--reveal-delay: 90ms;">
+            <span class="step-number" aria-hidden="true">02</span>
+            <h3 class="step-title">Elige recojo o delivery</h3>
+            <p class="step-desc">
+              Recoge tu bolsa lista sin hacer fila en la esquina o recibe el envío rápido en 20 minutos dentro del barrio <em>(ejemplo)</em>.
+            </p>
+          </li>
+
+          <li class="step-card" data-reveal style="--reveal-delay: 180ms;">
+            <span class="step-number" aria-hidden="true">03</span>
+            <h3 class="step-title">Paga como prefieras</h3>
+            <p class="step-desc">
+              Aceptamos Yape, Plin, tarjeta o efectivo contra entrega, con tu código de pedido claro para cualquier consulta <em>(ejemplo)</em>.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. FAQ
+         ================================================================ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-titulo">
+      <div class="container faq-container">
+        <div class="section-header section-header-center" data-reveal>
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-titulo" class="section-title">Dudas comunes de nuestros vecinos</h2>
+          <p class="section-subtitle">
+            Todo lo que necesitas saber sobre entregas, horarios y medios de pago.
+            <span class="example-badge">Información de ejemplo</span>
+          </p>
+        </div>
+
+        <div class="faq-list" data-reveal style="--reveal-delay: 80ms;">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>¿Cuál es el horario de atención y hasta qué hora hacen delivery?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Atendemos en tienda todos los días desde las 6:30 a.m. hasta las 10:00 p.m., y los pedidos con delivery al barrio se despachan hasta las 9:30 p.m. <em>(horario de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Cuánto cuesta el delivery al barrio y hay monto mínimo?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                El recojo en bodega es siempre gratis. El envío dentro de 10 cuadras a la redonda tiene un costo fijo referencial de S/ 3.00 (gratis en canastas desde S/ 45.00) <em>(dato de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Puedo pagar con Yape, Plin o tarjeta al recibir?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Sí, puedes pagar con Yape, Plin, POS inalámbrico con tarjeta o efectivo al momento de recoger o recibir tu canasta <em>(respuesta de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>¿Qué pasa si algún producto fresco no está en su punto?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-answer">
+              <p>
+                Escogemos cada fruta y verdura a mano; si algo no llega como esperabas, lo cambiamos el mismo día sin preguntas <em>(garantía de ejemplo)</em>.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. CTA FINAL
+         ================================================================ -->
+    <section class="section section-cta" id="cta-final" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-banner" data-reveal>
+          <p class="eyebrow cta-eyebrow">Canasta rápida en soles · Ejemplo</p>
+          <h2 id="cta-titulo" class="cta-title">
+            Resuelve tus compras del día en menos de un minuto.
+          </h2>
+          <p class="cta-lead">
+            Abre tu canasta, suma frutas frescas, pan del día o abarrotes básicos y genera tu código de pedido para recojo o delivery.
+            <span class="example-inline">(Llamado a la acción de ejemplo)</span>
+          </p>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-cta-light" data-open-cart>
+              <span>Abrir mi canasta ahora</span>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10H15.5M15.5 10L11 5.5M15.5 10L11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <a href="#beneficios" class="btn btn-cta-outline">Explorar productos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer" id="contacto">
+    <div class="container">
+      <div class="footer-grid" data-reveal>
+        <div class="footer-brand">
+          <a href="#inicio" class="brand brand-light">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="2" width="24" height="24" rx="7" fill="#F4A261"/>
+                <path d="M8.5 13.5H19.5L18.2 20.5H9.8L8.5 13.5Z" stroke="#103523" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M11 13.5V11C11 9.3 12.3 8 14 8C15.7 8 17 9.3 17 11V13.5" stroke="#103523" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">La Esquina</span>
+              <span class="brand-tag">Ejemplo</span>
+            </span>
+          </a>
+          <p class="footer-summary">
+            Bodega de barrio con productos frescos, pan del día y abarrotes listos para recojo o entrega rápida.
+          </p>
+          <p class="footer-disclaimer">
+            Nota: Página demostrativa de portafolio. El nombre comercial, los productos, los precios en soles, los horarios y la dirección son únicamente <strong>datos de ejemplo</strong>.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Horario <span class="footer-example-tag">(ejemplo)</span></h2>
+          <dl class="hours-list">
+            <div class="hours-row">
+              <dt>Lunes a Sábado</dt>
+              <dd>06:30 – 22:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Domingos</dt>
+              <dd>07:00 – 20:00</dd>
+            </div>
+            <div class="hours-row">
+              <dt>Delivery barrio</dt>
+              <dd>Hasta las 21:30</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Ubicación <span class="footer-example-tag">(ejemplo)</span></h2>
+          <address class="footer-address">
+            <p>
+              <strong>Jr. Los Olivos 318, Esquina Parque</strong><br>
+              Barrio Residencial, Ciudad Ejemplo<br>
+              <span class="muted-note">(Dirección ficticia de muestra)</span>
+            </p>
+            <p class="footer-contact">
+              <a href="mailto:pedidos@laesquina-ejemplo.test">pedidos@laesquina-ejemplo.test</a><br>
+              <span>+51 900 000 000 (WhatsApp de ejemplo)</span>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 La Esquina Fresca (Proyecto de ejemplo) · Portafolio</p>
+        <a href="#inicio" class="back-to-top">
+          <span>Volver arriba</span>
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M10 15.5V4.5M10 4.5L5.5 9M10 4.5L14.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal interactivo <dialog>: Canasta de pedido rápido en S/ -->
+  <dialog class="cart-modal" id="canasta-modal" aria-labelledby="cart-modal-titulo">
+    <div class="cart-modal-shell">
+      <div class="cart-modal-header">
+        <div>
+          <p class="eyebrow cart-modal-eyebrow">Pedido rápido en soles · Ejemplo</p>
+          <h2 id="cart-modal-titulo" class="cart-modal-title">Tu canasta de La Esquina</h2>
+        </div>
+        <button type="button" class="cart-modal-close" id="cart-modal-close" aria-label="Cerrar canasta de pedido">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="cart-layout">
+        <!-- Columna izquierda: Catálogo rápido y cantidades -->
+        <div class="cart-items-card">
+          <h3 class="cart-section-title">1. Elige tus productos <small>(precios de ejemplo)</small></h3>
+          <ul class="cart-catalog-list" id="cart-catalog-list"></ul>
+        </div>
+
+        <!-- Columna derecha: Entrega, pago, total y confirmación -->
+        <div class="cart-checkout-card">
+          <div class="control-group">
+            <span class="control-label">2. Modalidad de entrega</span>
+            <div class="pill-row" role="group" aria-label="Modalidad de entrega">
+              <button type="button" class="slot-btn is-active" data-delivery-mode="recojo" aria-pressed="true">Recojo (Gratis)</button>
+              <button type="button" class="slot-btn" data-delivery-mode="delivery" aria-pressed="false">Delivery (+S/ 3.00)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">3. Medio de pago</span>
+            <div class="pill-row" role="group" aria-label="Medio de pago">
+              <button type="button" class="slot-btn is-active" data-pay-method="Yape / Plin" aria-pressed="true">Yape / Plin</button>
+              <button type="button" class="slot-btn" data-pay-method="Efectivo" aria-pressed="false">Efectivo</button>
+              <button type="button" class="slot-btn" data-pay-method="Tarjeta" aria-pressed="false">Tarjeta</button>
+            </div>
+          </div>
+
+          <div class="cart-summary-box" aria-live="polite">
+            <div class="cart-sum-row">
+              <span>Productos (<span id="cart-items-count">0</span>)</span>
+              <strong id="cart-subtotal">S/ 0.00</strong>
+            </div>
+            <div class="cart-sum-row">
+              <span>Envío</span>
+              <strong id="cart-shipping">Gratis</strong>
+            </div>
+            <div class="cart-sum-total">
+              <span>Total estimado</span>
+              <strong id="cart-total">S/ 0.00</strong>
+            </div>
+          </div>
+
+          <form class="cart-form" id="cart-form">
+            <div class="control-group">
+              <label class="control-label" for="cart-nombre">Tu nombre <small>(ejemplo)</small></label>
+              <input type="text" id="cart-nombre" class="control-input" placeholder="Ej. Patricia Ramos" autocomplete="name" required>
+            </div>
+            <div class="control-group" id="cart-address-group" hidden>
+              <label class="control-label" for="cart-direccion">Dirección en el barrio <small>(ejemplo)</small></label>
+              <input type="text" id="cart-direccion" class="control-input" placeholder="Ej. Calle Las Flores 142, Dpto 201">
+            </div>
+            <button type="submit" class="btn btn-primary cart-submit" id="cart-submit" disabled>
+              Confirmar pedido (ejemplo)
+            </button>
+            <p class="booking-demo-note">Simulación local de portafolio: no se realizan cobros ni envíos reales.</p>
+          </form>
+
+          <div class="cart-confirmation" id="cart-confirmacion" tabindex="-1" hidden>
+            <p class="confirm-badge">Pedido registrado · Ejemplo</p>
+            <h4 class="confirm-title">¡Tu canasta está en marcha!</h4>
+            <div class="confirm-details" id="cart-confirmacion-detalles"></div>
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-primary" id="cart-nuevo">Armar otra canasta</button>
+              <button type="button" class="btn btn-cancel" id="cart-cancelar">Cancelar pedido de prueba</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

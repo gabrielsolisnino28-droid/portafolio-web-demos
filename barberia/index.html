@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navaja &amp; Cedro — Barbería Clásica y Grooming (Ejemplo de Portafolio)</title>
+  <meta name="description" content="Barbería masculina de precisión: corte clásico, perfilado de barba con toalla caliente y reserva de turno por barbero. Proyecto de ejemplo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" imagesizes="(min-width: 960px) 74vw, 94vw" fetchpriority="high">
+  <script src="displacement.js" defer></script>
+  <style>
+    :root {
+      --bg: #0e0e0e;
+      --panel: #161513;
+      --line: rgba(197, 155, 95, 0.22);
+      --brass: #c59b5f;
+      --bone: #f2efe9;
+      --muted: #a69e92;
+      --font-disp: "Syne", system-ui, sans-serif;
+      --font-sans: "Manrope", system-ui, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--bone);
+      line-height: 1.6; overflow-x: clip;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+
+    /* Arquitectura única: barra lateral fija en escritorio + columna editorial derecha */
+    .shell { display: grid; grid-template-columns: 1fr; min-height: 100svh; }
+    .rail {
+      background: #0a0a09; border-bottom: 1px solid var(--line);
+      padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      position: sticky; top: 0; z-index: 60;
+    }
+    .rail-brand { font-family: var(--font-disp); font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; color: var(--brass); }
+    .rail-sub { display: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
+    .rail-nav { display: none; flex-direction: column; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .rail-nav a:hover { color: var(--brass); }
+    .rail-cta {
+      padding: 0.55rem 0.95rem; background: var(--brass); color: #0e0e0e;
+      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .rail-cta:hover { background: #d9b074; }
+    .rail-meta { display: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
+
+    .stage { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.1rem, 4vw, 3.5rem); max-width: 1040px; }
+    .kicker { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin: 0 0 0.75rem; }
+    h1 {
+      margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(2.15rem, 6vw, 4.1rem);
+      font-weight: 800; line-height: 0.98; letter-spacing: -0.025em;
+    }
+    .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 54ch; font-size: 1.02rem; }
+
+    .media-frame {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line);
+      background: var(--panel); margin-bottom: 3rem;
+    }
+    .media-frame picture, .media-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .displacement-stage .displacement-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+      pointer-events: none; will-change: transform; transform: translateZ(0);
+    }
+    .displacement-stage.is-displacement-ready img { opacity: 0; }
+
+    .section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
+    .sec-title { margin: 0 0 1.5rem; font-family: var(--font-disp); font-size: clamp(1.65rem, 3.8vw, 2.5rem); font-weight: 700; line-height: 1.05; }
+
+    .service-list { display: flex; flex-direction: column; }
+    .svc-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 1.1rem 0; border-bottom: 1px solid rgba(242, 239, 233, 0.12);
+    }
+    .svc-name { font-family: var(--font-disp); font-size: 1.15rem; font-weight: 700; display: block; }
+    .svc-desc { font-size: 0.88rem; color: var(--muted); }
+    .svc-right { display: inline-flex; align-items: center; gap: 0.9rem; }
+    .svc-price { font-family: var(--font-mono); color: var(--brass); font-weight: 700; font-size: 0.95rem; }
+    .svc-btn {
+      padding: 0.42rem 0.8rem; border: 1px solid var(--brass); color: var(--brass);
+      font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase;
+    }
+    .svc-btn:hover { background: var(--brass); color: #0e0e0e; }
+
+    .barbers-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .barber-card { padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); }
+    .barber-card strong { font-family: var(--font-disp); font-size: 1.1rem; display: block; }
+    .barber-card span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--brass); display: block; margin-bottom: 0.45rem; }
+    .barber-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    .craft-split { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; }
+    .craft-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
+    .craft-media picture, .craft-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Panel interactivo de cita */
+    .booking-box { background: var(--panel); border: 1px solid var(--brass); padding: clamp(1.25rem, 3vw, 2rem); }
+    .b-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.25rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field label { font-family: var(--font-mono); font-size: 0.74rem; color: var(--brass); text-transform: uppercase; }
+    .field input, .field select {
+      min-height: 44px; padding: 0.55rem 0.8rem; background: #0e0e0e; border: 1px solid var(--line);
+      color: var(--bone); font: inherit;
+    }
+    .slots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .slot {
+      min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--bone);
+    }
+    .slot.active { background: var(--brass); color: #0e0e0e; border-color: var(--brass); font-weight: 700; }
+    .submit-btn {
+      width: 100%; min-height: 48px; background: var(--brass); color: #0e0e0e;
+      font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
+      transition: background-color 180ms ease, opacity 180ms ease;
+    }
+    .submit-btn:hover { background: #d9b074; }
+    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
+    .confirm-box { margin-top: 1rem; padding: 1rem; border: 1px dashed var(--brass); background: #0e0e0e; font-size: 0.9rem; }
+    .confirm-box[hidden] { display: none; }
+    .wa-link { display: inline-block; margin-top: 0.65rem; padding: 0.55rem 1rem; background: var(--brass); color: #0e0e0e; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; }
+
+    footer { padding-top: 2rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
+
+    @media (max-width: 420px) {
+      .rail { padding: 0.9rem 1rem; }
+      .rail-brand { font-size: 1.05rem; }
+      .rail-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 0.5rem 0.75rem; font-size: 0.72rem; }
+      .svc-btn, .slot { min-height: 44px; display: inline-flex; align-items: center; }
+      .svc-right { width: 100%; justify-content: space-between; }
+    }
+    @media (min-width: 720px) {
+      .barbers-grid { grid-template-columns: repeat(3, 1fr); }
+      .craft-split { grid-template-columns: 0.9fr 1.1fr; }
+      .b-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .shell { grid-template-columns: 260px 1fr; }
+      .rail {
+        height: 100svh; flex-direction: column; align-items: stretch; justify-content: space-between;
+        border-bottom: 0; border-right: 1px solid var(--line); padding: 2rem 1.5rem;
+      }
+      .rail-sub, .rail-nav, .rail-meta { display: flex; }
+      .rail-meta { flex-direction: column; gap: 0.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Navegación principal">
+      <div>
+        <a href="#inicio" class="rail-brand">NAVAJA &amp; CEDRO</a>
+        <span class="rail-sub">BARBERÍA · MUESTRA</span>
+      </div>
+      <nav class="rail-nav">
+        <a href="#servicios">Servicios</a>
+        <a href="#barberos">Barberos</a>
+        <a href="#agenda">Reservar cita</a>
+      </nav>
+      <div>
+        <a href="#agenda" class="rail-cta" style="display:block;text-align:center">Reservar silla</a>
+        <div class="rail-meta">
+          <span>MAR–DOM · 10:00–21:00</span>
+          <span>AV. LARCO 420 (EJEMPLO)</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="stage" id="inicio">
+      <p class="kicker">Barbería masculina de precisión · Proyecto de ejemplo</p>
+      <h1>Corte exacto, navaja caliente y cero esperas.</h1>
+      <p class="lead">
+        Reserva tu silla con tu barbero preferido en menos de un minuto. Sin filas de sábado ni improvisaciones.
+      </p>
+
+      <div class="media-frame displacement-stage" data-displacement-depth="assets/displacement/hero-barberia-depth.png" data-displacement-max="24">
+        <picture>
+          <source type="image/avif" srcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 960px) 74vw, 94vw">
+          <img src="assets/img/hero-barberia-1280.jpg" srcset="assets/img/hero-barberia-480.jpg 480w, assets/img/hero-barberia-1280.jpg 1280w, assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 960px) 74vw, 94vw" alt="Arte editorial de barbería masculina en carbón y latón" width="1280" height="720" fetchpriority="high" decoding="async">
+        </picture>
+      </div>
+
+      <section class="section" id="servicios">
+        <p class="kicker">Tarifario en soles (ejemplo)</p>
+        <h2 class="sec-title">Servicios de silla</h2>
+        <div class="service-list">
+          <div class="svc-row">
+            <div><span class="svc-name">Corte Clásico o Fade</span><span class="svc-desc">Tijera y máquina, lavado rápido y peinado · 40 min</span></div>
+            <div class="svc-right"><span class="svc-price">S/ 35</span><button type="button" class="svc-btn" data-pick-svc="Corte Clásico o Fade (S/ 35)">Elegir</button></div>
+          </div>
+          <div class="svc-row">
+            <div><span class="svc-name">Barba &amp; Toalla Caliente</span><span class="svc-desc">Perfilado a navaja, espuma tibia y aceite de cedro · 25 min</span></div>
+            <div class="svc-right"><span class="svc-price">S/ 25</span><button type="button" class="svc-btn" data-pick-svc="Barba & Toalla Caliente (S/ 25)">Elegir</button></div>
+          </div>
+          <div class="svc-row">
+            <div><span class="svc-name">Ritual Completo (Corte + Barba)</span><span class="svc-desc">Sesión integral de corte, perfilado y masaje capilar · 65 min</span></div>
+            <div class="svc-right"><span class="svc-price">S/ 55</span><button type="button" class="svc-btn" data-pick-svc="Ritual Completo (S/ 55)">Elegir</button></div>
+          </div>
+          <div class="svc-row">
+            <div><span class="svc-name">Perfilado Express</span><span class="svc-desc">Contorno de nuca, patillas y cejas · 15 min</span></div>
+            <div class="svc-right"><span class="svc-price">S/ 20</span><button type="button" class="svc-btn" data-pick-svc="Perfilado Express (S/ 20)">Elegir</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="barberos">
+        <div class="craft-split">
+          <div class="craft-media displacement-stage" data-displacement-depth="assets/displacement/servicio-barberia-depth.png" data-displacement-max="24">
+            <picture>
+              <source type="image/avif" srcset="assets/img/servicio-barberia-480.avif 480w, assets/img/servicio-barberia-1280.avif 1280w, assets/img/servicio-barberia-2400.avif 2400w" sizes="(min-width: 720px) 38vw, 94vw">
+              <img src="assets/img/servicio-barberia-1280.jpg" srcset="assets/img/servicio-barberia-480.jpg 480w, assets/img/servicio-barberia-1280.jpg 1280w, assets/img/servicio-barberia-2400.jpg 2400w" sizes="(min-width: 720px) 38vw, 94vw" alt="Herramientas de precisión de barbería" width="1280" height="960" loading="lazy" decoding="async">
+            </picture>
+          </div>
+          <div>
+            <p class="kicker">Equipo residente (ejemplo)</p>
+            <h2 class="sec-title">Tres manos, un mismo estándar.</h2>
+            <p class="lead" style="margin-bottom:0">Cada barbero atiende con agenda puntual para dedicarle el tiempo real a tu corte.</p>
+          </div>
+        </div>
+        <div class="barbers-grid">
+          <div class="barber-card"><strong>Mateo Ríos</strong><span>Master Barber · Fade &amp; Navaja</span><p>Especialista en degradados limpios y perfilado clásico.</p></div>
+          <div class="barber-card"><strong>Renzo Tapia</strong><span>Barbero Senior · Tijera</span><p>Enfocado en cortes ejecutivos y cabello largo con textura.</p></div>
+          <div class="barber-card"><strong>Sebastián Cruz</strong><span>Grooming &amp; Barba</span><p>Diseño de barba cerrada, toalla caliente y cuidado facial.</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="agenda">
+        <p class="kicker">Agenda directa · Simulación de ejemplo</p>
+        <h2 class="sec-title">Reserva tu turno</h2>
+        <div class="booking-box">
+          <form id="barber-form">
+            <div class="b-grid">
+              <div class="field">
+                <label for="b-svc">Servicio</label>
+                <select id="b-svc">
+                  <option>Corte Clásico o Fade (S/ 35)</option>
+                  <option>Barba &amp; Toalla Caliente (S/ 25)</option>
+                  <option>Ritual Completo (S/ 55)</option>
+                  <option>Perfilado Express (S/ 20)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-barber">Barbero</label>
+                <select id="b-barber">
+                  <option>Mateo Ríos</option>
+                  <option>Renzo Tapia</option>
+                  <option>Sebastián Cruz</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="b-name">Tu nombre</label>
+                <input id="b-name" type="text" placeholder="Ej. Diego Morales" required>
+              </div>
+              <div class="field">
+                <label>Horario hoy</label>
+                <div class="slots" role="group" aria-label="Horarios disponibles">
+                  <button type="button" class="slot active" data-slot="11:00">11:00</button>
+                  <button type="button" class="slot" data-slot="13:30">13:30</button>
+                  <button type="button" class="slot" data-slot="16:00">16:00</button>
+                  <button type="button" class="slot" data-slot="18:30">18:30</button>
+                  <button type="button" class="slot" data-slot="20:00">20:00</button>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="submit-btn">Confirmar cita (ejemplo) →</button>
+          </form>
+          <div class="confirm-box" id="b-confirm" role="status" aria-live="polite" hidden></div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 NAVAJA &amp; CEDRO (MUESTRA DE PORTAFOLIO · SOVEREIGN LOGIC) · PRECIOS, BARBEROS Y DIRECCIÓN DE EJEMPLO.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      let chosenSlot = "11:00";
+      const svcSelect = document.getElementById("b-svc");
+      const barberSelect = document.getElementById("b-barber");
+      const nameInput = document.getElementById("b-name");
+      const confirmBox = document.getElementById("b-confirm");
+
+      document.querySelectorAll("[data-pick-svc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          svcSelect.value = btn.dataset.pickSvc;
+          document.getElementById("agenda").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll(".slot").forEach((s) => {
+        s.addEventListener("click", () => {
+          chosenSlot = s.dataset.slot;
+          document.querySelectorAll(".slot").forEach((x) => x.classList.toggle("active", x === s));
+        });
+      });
+
+      const barberForm = document.getElementById("barber-form");
+      barberForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const submitBtn = barberForm.querySelector('button[type="submit"]');
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
+        const code = `NC-${Math.floor(1000 + Math.random() * 9000)}`;
+        const who = (nameInput.value || "Cliente").trim();
+        const msg = `Hola Navaja & Cedro (ejemplo), soy ${who}. Reservo ${svcSelect.value} con ${barberSelect.value} a las ${chosenSlot}. Ticket: ${code}.`;
+        confirmBox.innerHTML = `<strong>Cita reservada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(svcSelect.value)} con ${escapeHtml(barberSelect.value)} (${escapeHtml(chosenSlot)}).<br><a class="wa-link" href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp →</a>`;
+        confirmBox.hidden = false;
+        setTimeout(() => {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
+        }, 250);
+      });
+    })();
+  </script>
+</body>
+</html>
