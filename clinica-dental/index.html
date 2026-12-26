@@ -7,7 +7,7 @@
   <meta name="description" content="Clínica odontológica moderna con diagnósticos claros, limpieza ultrasónica, blanqueamiento, ortodoncia e implantes. Proyecto de portafolio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-dental-480.avif 480w, assets/img/hero-dental-1280.avif 1280w, assets/img/hero-dental-2400.avif 2400w" imagesizes="(min-width: 900px) 52vw, 94vw" fetchpriority="high">
   <script src="displacement.js" defer></script>
   <style>
@@ -20,7 +20,7 @@
       --muted: #566d73;
       --line: #dbe6ea;
       --font-serif: "Instrument Serif", Georgia, serif;
-      --font-sans: "DM Sans", system-ui, sans-serif;
+      --font-sans: "Outfit", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -48,10 +48,8 @@
     h1 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(2.6rem, 6.5vw, 4.5rem); font-weight: 400; line-height: 1.02; color: var(--teal); }
     h1 em { font-style: italic; color: var(--mint); }
     .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 48ch; font-size: 1.04rem; }
-    .hero-media { position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
-    .hero-media picture, .hero-media img { width: 100%; height: 100%; object-fit: cover; }
-    .displacement-stage .displacement-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transform: translateZ(0); }
-    .displacement-stage.is-displacement-ready img { opacity: 0; }
+    .hero-media { position: relative; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
+    .hero-media picture, .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
     .band { padding: clamp(3rem, 6vw, 5rem) 0; background: var(--glacier); border-block: 1px solid var(--line); }
     .sec-h { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.5vw, 3.2rem); font-weight: 400; color: var(--teal); margin: 0 0 0.5rem; line-height: 1.06; }
@@ -124,10 +122,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="tag">Odontología estética y preventiva · Ejemplo</span>
-          <h1>Cuidado dental <em>sereno</em>, claro y sin prisas.</h1>
+          <span class="tag">Clínica dental · Datos de ejemplo</span>
+          <h1>Atención dental <em>tranquila</em>, con diagnóstico claro desde el primer día.</h1>
           <p class="lead">
-            Diagnóstico digital explicado paso a paso, sin letra pequeña ni presupuestos confusos. Agenda tu evaluación inicial en minutos.
+            Te mostramos cada hallazgo en pantalla y te entregamos el plan de tratamiento en soles antes de empezar, sin costos sorpresa.
           </p>
           <button type="button" class="btn-teal" data-open-dental>Solicitar cita de evaluación →</button>
         </div>
@@ -143,7 +141,7 @@
     <section class="band" id="tratamientos">
       <div class="container">
         <span class="tag">Especialidades (tarifas referenciales de ejemplo)</span>
-        <h2 class="sec-h">Explora cada tratamiento</h2>
+        <h2 class="sec-h">Tratamientos y tarifas de referencia</h2>
         <div class="tabs" role="tablist">
           <button type="button" class="tab active" data-t="limpieza">Limpieza ultrasónica</button>
           <button type="button" class="tab" data-t="blanqueamiento">Blanqueamiento</button>
@@ -172,7 +170,7 @@
     <section class="trust" id="protocolo">
       <div class="container">
         <span class="tag">Nuestro protocolo (ejemplo)</span>
-        <h2 class="sec-h">Tranquilidad desde la primera consulta</h2>
+        <h2 class="sec-h">Cómo cuidamos cada visita</h2>
         <div class="trust-grid">
           <div class="trust-item"><strong>Esterilización certificada</strong><p>Instrumental sellado por paciente y ambientes ventilados bajo norma sanitaria.</p></div>
           <div class="trust-item"><strong>Presupuesto por escrito</strong><p>Recibes el plan completo en soles antes de iniciar cualquier procedimiento.</p></div>

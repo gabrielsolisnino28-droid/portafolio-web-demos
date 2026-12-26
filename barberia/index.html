@@ -7,7 +7,7 @@
   <meta name="description" content="Barbería masculina de precisión: corte clásico, perfilado de barba con toalla caliente y reserva de turno por barbero. Proyecto de ejemplo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" imagesizes="(min-width: 960px) 74vw, 94vw" fetchpriority="high">
   <script src="displacement.js" defer></script>
   <style>
@@ -18,8 +18,8 @@
       --brass: #c59b5f;
       --bone: #f2efe9;
       --muted: #a69e92;
-      --font-disp: "Syne", system-ui, sans-serif;
-      --font-sans: "Manrope", system-ui, sans-serif;
+      --font-disp: "Oswald", "Arial Narrow", sans-serif;
+      --font-sans: "Source Sans 3", system-ui, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -40,7 +40,7 @@
       padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       position: sticky; top: 0; z-index: 60;
     }
-    .rail-brand { font-family: var(--font-disp); font-size: 1.25rem; font-weight: 800; letter-spacing: 0.04em; color: var(--brass); }
+    .rail-brand { font-family: var(--font-disp); font-size: 1.38rem; font-weight: 700; letter-spacing: 0.06em; color: var(--brass); }
     .rail-sub { display: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
     .rail-nav { display: none; flex-direction: column; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
     .rail-nav a:hover { color: var(--brass); }
@@ -54,21 +54,16 @@
     .stage { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.1rem, 4vw, 3.5rem); max-width: 1040px; }
     .kicker { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin: 0 0 0.75rem; }
     h1 {
-      margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(2.15rem, 6vw, 4.1rem);
-      font-weight: 800; line-height: 0.98; letter-spacing: -0.025em;
+      margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(2.35rem, 6.2vw, 4.35rem);
+      font-weight: 700; line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase;
     }
-    .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 54ch; font-size: 1.02rem; }
+    .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 56ch; font-size: 1.04rem; }
 
     .media-frame {
       position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line);
       background: var(--panel); margin-bottom: 3rem;
     }
-    .media-frame picture, .media-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .displacement-stage .displacement-canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
-      pointer-events: none; will-change: transform; transform: translateZ(0);
-    }
-    .displacement-stage.is-displacement-ready img { opacity: 0; }
+    .media-frame picture, .media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
     .section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
     .sec-title { margin: 0 0 1.5rem; font-family: var(--font-disp); font-size: clamp(1.65rem, 3.8vw, 2.5rem); font-weight: 700; line-height: 1.05; }
@@ -175,10 +170,10 @@
     </aside>
 
     <main class="stage" id="inicio">
-      <p class="kicker">Barbería masculina de precisión · Proyecto de ejemplo</p>
-      <h1>Corte exacto, navaja caliente y cero esperas.</h1>
+      <p class="kicker">Oficio de barbería · Datos de ejemplo</p>
+      <h1>Tu corte al detalle, con silla reservada a tu hora.</h1>
       <p class="lead">
-        Reserva tu silla con tu barbero preferido en menos de un minuto. Sin filas de sábado ni improvisaciones.
+        Elige servicio, barbero y horario en menos de un minuto. Llegas a tu turno y te sientas de frente, sin perder la mañana haciendo fila.
       </p>
 
       <div class="media-frame displacement-stage" data-displacement-depth="assets/displacement/hero-barberia-depth.png" data-displacement-max="24">
@@ -190,7 +185,7 @@
 
       <section class="section" id="servicios">
         <p class="kicker">Tarifario en soles (ejemplo)</p>
-        <h2 class="sec-title">Servicios de silla</h2>
+        <h2 class="sec-title">Carta de corte y barba</h2>
         <div class="service-list">
           <div class="svc-row">
             <div><span class="svc-name">Corte Clásico o Fade</span><span class="svc-desc">Tijera y máquina, lavado rápido y peinado · 40 min</span></div>
@@ -221,8 +216,8 @@
           </div>
           <div>
             <p class="kicker">Equipo residente (ejemplo)</p>
-            <h2 class="sec-title">Tres manos, un mismo estándar.</h2>
-            <p class="lead" style="margin-bottom:0">Cada barbero atiende con agenda puntual para dedicarle el tiempo real a tu corte.</p>
+            <h2 class="sec-title">Conoce a quién te atiende</h2>
+            <p class="lead" style="margin-bottom:0">Trabajamos con turnos espaciados para revisar remolinos, crecimiento de barba y acabados sin apuros.</p>
           </div>
         </div>
         <div class="barbers-grid">
@@ -234,7 +229,7 @@
 
       <section class="section" id="agenda">
         <p class="kicker">Agenda directa · Simulación de ejemplo</p>
-        <h2 class="sec-title">Reserva tu turno</h2>
+        <h2 class="sec-title">Separa tu horario de hoy</h2>
         <div class="booking-box">
           <form id="barber-form">
             <div class="b-grid">
@@ -277,7 +272,7 @@
       </section>
 
       <footer>
-        © 2026 NAVAJA &amp; CEDRO (MUESTRA DE PORTAFOLIO · SOVEREIGN LOGIC) · PRECIOS, BARBEROS Y DIRECCIÓN DE EJEMPLO.
+        © 2026 NAVAJA &amp; CEDRO · MUESTRA DE PORTAFOLIO · PRECIOS, BARBEROS Y DIRECCIÓN DE EJEMPLO.
       </footer>
     </main>
   </div>

@@ -7,7 +7,7 @@
   <meta name="description" content="Cevichería y barra marina peruana con pesca del día, arroces a la brasa y chilcanos artesanales. Reserva de mesa o pedido para llevar.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,500&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w, assets/img/hero-restaurante-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
   <script src="displacement.js" defer></script>
   <style>
@@ -20,8 +20,8 @@
       --gold: #d4a853;
       --muted: #566470;
       --line: #d8cebd;
-      --font-serif: "Bodoni Moda", Georgia, serif;
-      --font-sans: "Sora", system-ui, sans-serif;
+      --font-serif: "Playfair Display", Georgia, serif;
+      --font-sans: "Karla", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -44,10 +44,8 @@
     h1 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(2.45rem, 6.5vw, 4.4rem); font-weight: 600; line-height: 1.02; }
     h1 em { font-style: italic; color: var(--gold); }
     .cover p { margin: 0 0 1.75rem; color: #c7d5e0; max-width: 48ch; font-size: 0.98rem; }
-    .cover-media { position: relative; aspect-ratio: 16 / 10; border: 1px solid rgba(212,168,83,0.4); overflow: hidden; }
-    .cover-media picture, .cover-media img { width: 100%; height: 100%; object-fit: cover; }
-    .displacement-stage .displacement-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; will-change: transform; transform: translateZ(0); }
-    .displacement-stage.is-displacement-ready img { opacity: 0; }
+    .cover-media { position: relative; aspect-ratio: 16 / 9; border: 1px solid rgba(212,168,83,0.4); overflow: hidden; }
+    .cover-media picture, .cover-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
     .carta { padding: clamp(3rem, 6vw, 5rem) 0; }
     .carta-head { text-align: center; margin-bottom: 2rem; }
@@ -111,9 +109,9 @@
     <section class="cover">
       <div class="container cover-grid">
         <div>
-          <p class="eyebrow">Cevichería &amp; Brasa Peruana · Ejemplo</p>
-          <h1>Pesca del día, <em>limón fresco</em> y fuego lento.</h1>
-          <p>Barra marina y cocina criolla contemporánea con insumos costeros de temporada. Reserva tu mesa para almuerzo o encarga para llevar.</p>
+          <p class="eyebrow">Barra marina y carbón · Datos de ejemplo</p>
+          <h1>Ceviche al instante, <em>limón recién exprimido</em> y brasas de algarrobo.</h1>
+          <p>Cocinamos con la pesca que llega cada mañana del terminal. Separa tu mesa para el almuerzo o haz tu pedido para recoger sin esperas.</p>
           <button type="button" class="btn-aji" data-open-res>Reservar mesa o encargo →</button>
         </div>
         <div class="cover-media displacement-stage" data-displacement-depth="assets/displacement/hero-restaurante-depth.png" data-displacement-max="24">
@@ -129,8 +127,8 @@
       <div class="container">
         <div class="carta-head">
           <p class="eyebrow" style="color:var(--aji)">Carta de temporada · Precios de ejemplo</p>
-          <h2>Nuestra mesa marina</h2>
-          <p>Selecciona un tiempo para explorar los platos del día.</p>
+          <h2>La carta de hoy</h2>
+          <p>Elige una sección para ver los platos y precios referenciales en soles.</p>
         </div>
 
         <div class="course-tabs" role="tablist">
@@ -168,8 +166,8 @@
         </div>
         <div>
           <p class="eyebrow" style="color:var(--aji)">Origen costero (ejemplo)</p>
-          <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 0.75rem">Pesca artesanal cada mañana.</h2>
-          <p style="margin:0 0 1.25rem;color:var(--muted)">Trabajamos con lotes frescos del terminal pesquero, limones aromáticos y brasas de algarrobo para almuerzos familiares o cenas ligeras.</p>
+          <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 0.75rem">Del terminal pesquero directo a tu plato.</h2>
+          <p style="margin:0 0 1.25rem;color:var(--muted)">Seleccionamos lotes frescos cada madrugada, ajíes aromáticos y brasas de algarrobo para almuerzos en familia o en barra.</p>
           <button type="button" class="btn-aji" data-open-res>Reservar mesa hoy</button>
         </div>
       </div>
@@ -177,7 +175,7 @@
   </main>
 
   <footer>
-    <div class="container">BRASA MARINA (EJEMPLO DE PORTAFOLIO · SOVEREIGN LOGIC) · MAR–DOM 12:00–17:00 · MALECÓN SUR 310 (EJEMPLO).</div>
+    <div class="container">BRASA MARINA · MUESTRA DE PORTAFOLIO · MAR–DOM 12:00–17:00 · MALECÓN SUR 310 (EJEMPLO).</div>
   </footer>
 
   <dialog id="res-dlg">
