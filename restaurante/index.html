@@ -91,8 +91,23 @@
       .menu-paper { grid-template-columns: repeat(2, 1fr); }
       .prov-grid { grid-template-columns: 0.9fr 1.1fr; }
     }
+    @keyframes plateReveal {
+      from { opacity: 0; transform: translate3d(0, 24px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-anim { animation: plateReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-anim-2 { animation-delay: 0.1s; }
+    .hero-anim-3 { animation-delay: 0.2s; }
+    [data-anim] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-anim].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
+    .btn-aji { transition: background-color 200ms ease, transform 200ms ease; }
+    .btn-aji:hover { transform: translate3d(0, -2px, 0); }
+    .c-tab { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+    .dish { transition: transform 200ms ease, border-color 200ms ease; }
+    .dish:hover { transform: translate3d(4px, 0, 0); border-color: var(--aji); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      [data-anim] { opacity: 1; transform: none; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
@@ -109,21 +124,21 @@
     <section class="cover">
       <div class="container cover-grid">
         <div>
-          <p class="eyebrow">Barra marina y carbón · Datos de ejemplo</p>
-          <h1>Ceviche al instante, <em>limón recién exprimido</em> y brasas de algarrobo.</h1>
-          <p>Cocinamos con la pesca que llega cada mañana del terminal. Separa tu mesa para el almuerzo o haz tu pedido para recoger sin esperas.</p>
-          <button type="button" class="btn-aji" data-open-res>Reservar mesa o encargo →</button>
+          <p class="eyebrow hero-anim">Barra marina &amp; brasas de algarrobo</p>
+          <h1 class="hero-anim hero-anim-2">Pesca de la mañana, <em>limón al instante</em> y fuego vivo.</h1>
+          <p class="hero-anim hero-anim-3">Ceviches frescos al momento, pulpo al carbón y arroces norteños servidos frente al malecón. Separa tu mesa para el almuerzo o pide para recoger.</p>
+          <button type="button" class="btn-aji hero-anim hero-anim-3" data-open-res>Reservar mesa o encargo →</button>
         </div>
-        <div class="cover-media displacement-stage" data-displacement-depth="assets/displacement/hero-restaurante-depth.png" data-displacement-max="24">
+        <div class="cover-media displacement-stage hero-anim hero-anim-2" data-displacement-depth="assets/displacement/hero-restaurante-depth.png" data-displacement-max="24">
           <picture>
             <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w, assets/img/hero-restaurante-2400.avif 2400w" sizes="(min-width: 760px) 52vw, 94vw">
-            <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w, assets/img/hero-restaurante-2400.jpg 2400w" sizes="(min-width: 760px) 52vw, 94vw" alt="Arte culinario de cevichería peruana Brasa Marina" width="1280" height="720" fetchpriority="high" decoding="async">
+            <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w, assets/img/hero-restaurante-2400.jpg 2400w" sizes="(min-width: 760px) 52vw, 94vw" alt="Ceviche peruano clásico servido en cerámica oscura con leche de tigre, camote glaseado, choclo y cebolla roja" width="1280" height="720" fetchpriority="high" decoding="async">
           </picture>
         </div>
       </div>
     </section>
 
-    <section class="carta" id="carta">
+    <section class="carta" id="carta" data-anim>
       <div class="container">
         <div class="carta-head">
           <p class="eyebrow" style="color:var(--aji)">Carta de temporada · Precios de ejemplo</p>
@@ -156,12 +171,12 @@
       </div>
     </section>
 
-    <section class="provenance">
+    <section class="provenance" data-anim>
       <div class="container prov-grid">
         <div class="prov-media displacement-stage" data-displacement-depth="assets/displacement/plato-marino-depth.png" data-displacement-max="24">
           <picture>
-            <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w" sizes="(min-width: 760px) 42vw, 94vw">
-            <img src="assets/img/plato-marino-1280.jpg" alt="Plato marino artesanal Brasa Marina" width="1280" height="960" loading="lazy" decoding="async">
+            <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w, assets/img/plato-marino-2400.avif 2400w" sizes="(min-width: 760px) 42vw, 94vw">
+            <img src="assets/img/plato-marino-1280.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w, assets/img/plato-marino-2400.jpg 2400w" sizes="(min-width: 760px) 42vw, 94vw" alt="Pulpo anticuchero a la brasa servido con papas andinas doradas y chimichurri de hierbas" width="1280" height="960" loading="lazy" decoding="async">
           </picture>
         </div>
         <div>
@@ -222,6 +237,14 @@
           if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
         }, 250);
       });
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("is-in"));
+      }
     })();
   </script>
 </body>

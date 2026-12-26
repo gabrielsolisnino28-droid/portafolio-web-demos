@@ -7,7 +7,7 @@
   <meta name="description" content="Clínica odontológica moderna con diagnósticos claros, limpieza ultrasónica, blanqueamiento, ortodoncia e implantes. Proyecto de portafolio.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-dental-480.avif 480w, assets/img/hero-dental-1280.avif 1280w, assets/img/hero-dental-2400.avif 2400w" imagesizes="(min-width: 900px) 52vw, 94vw" fetchpriority="high">
   <script src="displacement.js" defer></script>
   <style>
@@ -19,8 +19,8 @@
       --ink: #12262b;
       --muted: #566d73;
       --line: #dbe6ea;
-      --font-serif: "Instrument Serif", Georgia, serif;
-      --font-sans: "Outfit", system-ui, sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -99,8 +99,24 @@
       .trust-grid { grid-template-columns: repeat(3, 1fr); }
       .f-row { flex-direction: row; justify-content: space-between; align-items: center; }
     }
+    @keyframes calmReveal {
+      from { opacity: 0; transform: translate3d(0, 22px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-anim { animation: calmReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-anim-2 { animation-delay: 0.12s; }
+    .hero-anim-3 { animation-delay: 0.22s; }
+    [data-anim] { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-anim].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
+    .btn-teal { transition: background-color 200ms ease, transform 200ms ease, box-shadow 220ms ease; }
+    .btn-teal:hover { transform: translate3d(0, -2px, 0); box-shadow: 0 10px 24px -10px rgba(14,77,88,0.45); }
+    .tab { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease; }
+    .tab:hover { border-color: var(--teal); color: var(--teal); }
+    .trust-item { transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms ease; }
+    .trust-item:hover { transform: translate3d(0, -4px, 0); border-color: var(--mint); box-shadow: 0 14px 30px -18px rgba(14,77,88,0.22); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      [data-anim] { opacity: 1; transform: none; }
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
@@ -122,23 +138,23 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="tag">Clínica dental · Datos de ejemplo</span>
-          <h1>Atención dental <em>tranquila</em>, con diagnóstico claro desde el primer día.</h1>
-          <p class="lead">
-            Te mostramos cada hallazgo en pantalla y te entregamos el plan de tratamiento en soles antes de empezar, sin costos sorpresa.
+          <span class="tag hero-anim">Odontología estética y preventiva</span>
+          <h1 class="hero-anim hero-anim-2">Tu sonrisa en manos <em>serenas</em>, con diagnóstico claro.</h1>
+          <p class="lead hero-anim hero-anim-3">
+            Revisamos tus imágenes digitales contigo en pantalla y te entregamos un plan transparente en soles antes de iniciar cualquier procedimiento.
           </p>
-          <button type="button" class="btn-teal" data-open-dental>Solicitar cita de evaluación →</button>
+          <button type="button" class="btn-teal hero-anim hero-anim-3" data-open-dental>Solicitar cita de evaluación →</button>
         </div>
-        <div class="hero-media displacement-stage" data-displacement-depth="assets/displacement/hero-dental-depth.png" data-displacement-max="24">
+        <div class="hero-media displacement-stage hero-anim hero-anim-2" data-displacement-depth="assets/displacement/hero-dental-depth.png" data-displacement-max="24">
           <picture>
             <source type="image/avif" srcset="assets/img/hero-dental-480.avif 480w, assets/img/hero-dental-1280.avif 1280w, assets/img/hero-dental-2400.avif 2400w" sizes="(min-width: 900px) 52vw, 94vw">
-            <img src="assets/img/hero-dental-1280.jpg" srcset="assets/img/hero-dental-480.jpg 480w, assets/img/hero-dental-1280.jpg 1280w, assets/img/hero-dental-2400.jpg 2400w" sizes="(min-width: 900px) 52vw, 94vw" alt="Consultorio odontológico moderno estilo nórdico" width="1280" height="720" fetchpriority="high" decoding="async">
+            <img src="assets/img/hero-dental-1280.jpg" srcset="assets/img/hero-dental-480.jpg 480w, assets/img/hero-dental-1280.jpg 1280w, assets/img/hero-dental-2400.jpg 2400w" sizes="(min-width: 900px) 52vw, 94vw" alt="Recepción luminosa y sala clínica minimalista de Sonrisa Clara con luz natural y piedra travertino" width="1280" height="720" fetchpriority="high" decoding="async">
           </picture>
         </div>
       </div>
     </section>
 
-    <section class="band" id="tratamientos">
+    <section class="band" id="tratamientos" data-anim>
       <div class="container">
         <span class="tag">Especialidades (tarifas referenciales de ejemplo)</span>
         <h2 class="sec-h">Tratamientos y tarifas de referencia</h2>
@@ -159,15 +175,15 @@
           </div>
           <div class="treat-img displacement-stage" data-displacement-depth="assets/displacement/estetica-dental-depth.png" data-displacement-max="24">
             <picture>
-              <source type="image/avif" srcset="assets/img/estetica-dental-480.avif 480w, assets/img/estetica-dental-1280.avif 1280w" sizes="(min-width: 760px) 40vw, 94vw">
-              <img src="assets/img/estetica-dental-1280.jpg" alt="Ilustración clínica de estética dental" width="1280" height="960" loading="lazy" decoding="async">
+              <source type="image/avif" srcset="assets/img/estetica-dental-480.avif 480w, assets/img/estetica-dental-1280.avif 1280w, assets/img/estetica-dental-2400.avif 2400w" sizes="(min-width: 760px) 40vw, 94vw">
+              <img src="assets/img/estetica-dental-1280.jpg" srcset="assets/img/estetica-dental-480.jpg 480w, assets/img/estetica-dental-1280.jpg 1280w, assets/img/estetica-dental-2400.jpg 2400w" sizes="(min-width: 760px) 40vw, 94vw" alt="Retrato natural de paciente sonriendo en ambiente luminoso" width="1280" height="960" loading="lazy" decoding="async">
             </picture>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="trust" id="protocolo">
+    <section class="trust" id="protocolo" data-anim>
       <div class="container">
         <span class="tag">Nuestro protocolo (ejemplo)</span>
         <h2 class="sec-h">Cómo cuidamos cada visita</h2>
@@ -241,6 +257,14 @@
           if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
         }, 250);
       });
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("is-in"));
+      }
     })();
   </script>
 </body>

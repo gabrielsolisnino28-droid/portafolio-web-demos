@@ -7,7 +7,7 @@
   <meta name="description" content="Barbería masculina de precisión: corte clásico, perfilado de barba con toalla caliente y reserva de turno por barbero. Proyecto de ejemplo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
   <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" imagesizes="(min-width: 960px) 74vw, 94vw" fetchpriority="high">
   <script src="displacement.js" defer></script>
   <style>
@@ -18,8 +18,8 @@
       --brass: #c59b5f;
       --bone: #f2efe9;
       --muted: #a69e92;
-      --font-disp: "Oswald", "Arial Narrow", sans-serif;
-      --font-sans: "Source Sans 3", system-ui, sans-serif;
+      --font-disp: "Unbounded", system-ui, sans-serif;
+      --font-sans: "Work Sans", system-ui, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -40,7 +40,7 @@
       padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
       position: sticky; top: 0; z-index: 60;
     }
-    .rail-brand { font-family: var(--font-disp); font-size: 1.38rem; font-weight: 700; letter-spacing: 0.06em; color: var(--brass); }
+    .rail-brand { font-family: var(--font-disp); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.03em; color: var(--brass); }
     .rail-sub { display: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
     .rail-nav { display: none; flex-direction: column; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
     .rail-nav a:hover { color: var(--brass); }
@@ -54,10 +54,33 @@
     .stage { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.1rem, 4vw, 3.5rem); max-width: 1040px; }
     .kicker { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin: 0 0 0.75rem; }
     h1 {
-      margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(2.35rem, 6.2vw, 4.35rem);
-      font-weight: 700; line-height: 1.02; letter-spacing: 0.01em; text-transform: uppercase;
+      margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(1.95rem, 5.2vw, 3.6rem);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; text-transform: none;
     }
     .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 56ch; font-size: 1.04rem; }
+
+    /* Animaciones GPU de entrada y scroll (inspiradas en react-bits / awesome-ui-interactions) */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translate3d(0, 26px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero-anim { animation: riseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hero-anim-2 { animation-delay: 0.1s; }
+    .hero-anim-3 { animation-delay: 0.2s; }
+    .hero-anim-4 { animation-delay: 0.28s; }
+    [data-anim] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+    [data-anim].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
+    .svc-row { transition: background-color 200ms ease, border-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .svc-row:hover { border-color: var(--brass); transform: translate3d(6px, 0, 0); }
+    .barber-card { transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .barber-card:hover { border-color: var(--brass); transform: translate3d(0, -4px, 0); }
+    .submit-btn, .rail-cta { position: relative; overflow: hidden; }
+    .submit-btn::after, .rail-cta::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.32) 50%, transparent 70%);
+      transform: translate3d(-110%, 0, 0); transition: transform 0.6s ease;
+    }
+    .submit-btn:hover::after, .rail-cta:hover::after { transform: translate3d(110%, 0, 0); }
 
     .media-frame {
       position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line);
@@ -153,7 +176,7 @@
     <aside class="rail" aria-label="Navegación principal">
       <div>
         <a href="#inicio" class="rail-brand">NAVAJA &amp; CEDRO</a>
-        <span class="rail-sub">BARBERÍA · MUESTRA</span>
+        <span class="rail-sub">MIRAFLORES · EST. 2019</span>
       </div>
       <nav class="rail-nav">
         <a href="#servicios">Servicios</a>
@@ -170,20 +193,20 @@
     </aside>
 
     <main class="stage" id="inicio">
-      <p class="kicker">Oficio de barbería · Datos de ejemplo</p>
-      <h1>Tu corte al detalle, con silla reservada a tu hora.</h1>
-      <p class="lead">
-        Elige servicio, barbero y horario en menos de un minuto. Llegas a tu turno y te sientas de frente, sin perder la mañana haciendo fila.
+      <p class="kicker hero-anim">Miraflores · Sillón privado y navaja</p>
+      <h1 class="hero-anim hero-anim-2">Corte exacto. Silla lista a tu hora.</h1>
+      <p class="lead hero-anim hero-anim-3">
+        Elige barbero, servicio y turno en menos de un minuto. Llegas a tu hora exacta, sin filas de fin de semana ni cortes apurados.
       </p>
 
-      <div class="media-frame displacement-stage" data-displacement-depth="assets/displacement/hero-barberia-depth.png" data-displacement-max="24">
+      <div class="media-frame displacement-stage hero-anim hero-anim-4" data-displacement-depth="assets/displacement/hero-barberia-depth.png" data-displacement-max="24">
         <picture>
           <source type="image/avif" srcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 960px) 74vw, 94vw">
-          <img src="assets/img/hero-barberia-1280.jpg" srcset="assets/img/hero-barberia-480.jpg 480w, assets/img/hero-barberia-1280.jpg 1280w, assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 960px) 74vw, 94vw" alt="Arte editorial de barbería masculina en carbón y latón" width="1280" height="720" fetchpriority="high" decoding="async">
+          <img src="assets/img/hero-barberia-1280.jpg" srcset="assets/img/hero-barberia-480.jpg 480w, assets/img/hero-barberia-1280.jpg 1280w, assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 960px) 74vw, 94vw" alt="Interior de la barbería Navaja y Cedro con sillones de cuero negro, detalles de latón y luz cálida" width="1280" height="720" fetchpriority="high" decoding="async">
         </picture>
       </div>
 
-      <section class="section" id="servicios">
+      <section class="section" id="servicios" data-anim>
         <p class="kicker">Tarifario en soles (ejemplo)</p>
         <h2 class="sec-title">Carta de corte y barba</h2>
         <div class="service-list">
@@ -206,12 +229,12 @@
         </div>
       </section>
 
-      <section class="section" id="barberos">
+      <section class="section" id="barberos" data-anim>
         <div class="craft-split">
           <div class="craft-media displacement-stage" data-displacement-depth="assets/displacement/servicio-barberia-depth.png" data-displacement-max="24">
             <picture>
               <source type="image/avif" srcset="assets/img/servicio-barberia-480.avif 480w, assets/img/servicio-barberia-1280.avif 1280w, assets/img/servicio-barberia-2400.avif 2400w" sizes="(min-width: 720px) 38vw, 94vw">
-              <img src="assets/img/servicio-barberia-1280.jpg" srcset="assets/img/servicio-barberia-480.jpg 480w, assets/img/servicio-barberia-1280.jpg 1280w, assets/img/servicio-barberia-2400.jpg 2400w" sizes="(min-width: 720px) 38vw, 94vw" alt="Herramientas de precisión de barbería" width="1280" height="960" loading="lazy" decoding="async">
+              <img src="assets/img/servicio-barberia-1280.jpg" srcset="assets/img/servicio-barberia-480.jpg 480w, assets/img/servicio-barberia-1280.jpg 1280w, assets/img/servicio-barberia-2400.jpg 2400w" sizes="(min-width: 720px) 38vw, 94vw" alt="Barbero perfilando una barba con tijera y peine bajo luz cálida" width="1280" height="960" loading="lazy" decoding="async">
             </picture>
           </div>
           <div>
@@ -314,6 +337,14 @@
           if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
         }, 250);
       });
+      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
+      } else {
+        document.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("is-in"));
+      }
     })();
   </script>
 </body>
