@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vecino 7/24 — Minimarket nocturno y bodega exprés en Jesús María</title>
+  <meta name="description" content="Mercado Vecino 7/24 en Jesús María, Lima. Pan fresco, abarrotes y combos rápidos listos para llevar o recibir en casa hasta la medianoche.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+    imagesizes="(max-width: 900px) calc(100vw - 36px), 560px"
+    fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="portfolio-ribbon" role="note">
+    <div class="container ribbon-inner">
+      <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+      <span class="ribbon-location">Jesús María, Lima · 7:00 a. m. – 12:00 a. m.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Mercado Vecino 7/24, inicio">
+        <span class="brand-badge" aria-hidden="true">7/24</span>
+        <span class="brand-text">
+          <strong>Mercado Vecino</strong>
+          <span>Bodega exprés · Jesús María</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#combos">Armar combo</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="cart-pill" href="#resumen-pedido" aria-label="Ir al resumen de tu pedido">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="cart-pill-label">Tu bolsa</span>
+        <span class="cart-pill-count" id="header-cart-count" aria-live="polite">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="open-strip" role="status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="open-strip-strong">Abierto hasta medianoche</span>
+            <span class="open-strip-sep" aria-hidden="true">·</span>
+            <span>Todos los días, 7:00 a 24:00</span>
+          </div>
+
+          <h1 id="hero-title">Tu bodega de esquina en Jesús María, lista cuando ya cerró lo demás.</h1>
+          <p class="hero-lead">
+            Pan francés calientito en la mañana, lo que falta para el almuerzo y salvavidas de último minuto hasta las 12 de la noche. Precios de barrio y entrega en bici en 15 minutos.
+          </p>
+
+          <div class="hero-quick-combos" aria-labelledby="quick-combos-heading">
+            <p class="quick-label" id="quick-combos-heading">Elige un combo exprés ahora mismo:</p>
+            <div class="quick-combo-grid" role="group" aria-label="Selector rápido de combos">
+              <button type="button" class="quick-combo-btn" data-hero-combo="desayuno">
+                <span class="qc-name">Desayuno</span>
+                <span class="qc-meta">Desde S/ 16.50</span>
+              </button>
+              <button type="button" class="quick-combo-btn" data-hero-combo="almuerzo">
+                <span class="qc-name">Almuerzo</span>
+                <span class="qc-meta">Desde S/ 24.90</span>
+              </button>
+              <button type="button" class="quick-combo-btn" data-hero-combo="peliculas">
+                <span class="qc-name">Noche de películas</span>
+                <span class="qc-meta">Desde S/ 22.00</span>
+              </button>
+              <button type="button" class="quick-combo-btn" data-hero-combo="emergencia">
+                <span class="qc-name">Emergencia</span>
+                <span class="qc-meta">Desde S/ 18.40</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#combos">Armar mi Combo Rápido</a>
+            <a class="btn btn-ghost" href="#como-funciona">Ver zona de reparto</a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="parallax-stage" id="hero-parallax-stage">
+            <div class="visual-frame visual-frame--hero" data-photo-slot="hero" id="hero-parallax-card">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                  sizes="(max-width: 900px) calc(100vw - 36px), 560px">
+                <img
+                  src="assets/img/hero-1280.jpg"
+                  srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                  sizes="(max-width: 900px) calc(100vw - 36px), 560px"
+                  width="1280"
+                  height="960"
+                  alt="Interior limpio y cálidamente iluminado de Mercado Vecino 7/24 por la noche, con pasillos ordenados de bebidas, snacks y abarrotes"
+                  fetchpriority="high"
+                  decoding="async">
+              </picture>
+            </div>
+          </div>
+          <figcaption class="visual-caption">
+            Esquina iluminada en Av. Horacio Urteaga con Jr. Pachacútec, Jesús María. Atención continua hasta las 12:00 a. m.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF -->
+    <section class="section section-proof" aria-labelledby="proof-title">
+      <div class="container">
+        <div class="proof-layout">
+          <div class="proof-stats">
+            <p class="eyebrow">Confianza de cuadra</p>
+            <h2 id="proof-title">Lo que dicen los vecinos que bajan en zapatillas a las diez de la noche</h2>
+            <dl class="ledger-list">
+              <div class="ledger-item">
+                <dt>Tiempo promedio en bici</dt>
+                <dd>14 min</dd>
+              </div>
+              <div class="ledger-item">
+                <dt>Horario corrido todo el año</dt>
+                <dd>7 a 24 h</dd>
+              </div>
+              <div class="ledger-item">
+                <dt>Productos básicos con stock fijo</dt>
+                <dd>+420</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="proof-quotes" aria-label="Reseñas de vecinos">
+            <article class="quote-card">
+              <blockquote>
+                “Llego de la clínica pasada las diez y aquí siempre encuentro pan de molde, leche y fruta fresca sin pagar el doble por aplicativo.”
+              </blockquote>
+              <footer>
+                <strong>Claudia M.</strong> · Cuadra 13 de Av. Garzón
+              </footer>
+            </article>
+
+            <article class="quote-card">
+              <blockquote>
+                “Un domingo se malogró el foco de la cocina a las once. Pedí el combo de emergencia y en doce minutos ya estaban tocando el intercomunicador.”
+              </blockquote>
+              <footer>
+                <strong>Renzo P.</strong> · Jr. Huiracocha
+              </footer>
+            </article>
+
+            <article class="quote-card">
+              <blockquote>
+                “Lo mejor es que dejas armado tu combo desde la casa y solo bajas a recogerlo en la ventana sin hacer cola.”
+              </blockquote>
+              <footer>
+                <strong>Sra. Marisol V.</strong> · Av. Brasil cdra. 15
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM -->
+    <section class="section section-problem" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">El apuro diario</p>
+          <h2 id="problem-title">Cuando te faltan tres cosas básicas, ninguna opción habitual ayuda</h2>
+        </div>
+
+        <div class="problem-strip">
+          <article class="problem-item">
+            <span class="problem-num" aria-hidden="true">01</span>
+            <h3>El súper ya cerró sus puertas</h3>
+            <p>A las nueve y media de la noche terminas dando vueltas por el distrito buscando leche, pan o agua de mesa.</p>
+          </article>
+
+          <article class="problem-item">
+            <span class="problem-num" aria-hidden="true">02</span>
+            <h3>Los aplicativos inflan cada producto</h3>
+            <p>Entre comisión de servicio, envío nocturno y monto mínimo, un desayuno simple termina costando casi el doble.</p>
+          </article>
+
+          <article class="problem-item">
+            <span class="problem-num" aria-hidden="true">03</span>
+            <h3>Esperar 45 minutos por un encargo chico</h3>
+            <p>No necesitas un camión de reparto para un paquete de fideos y un litro de leche; necesitas una esquina bien surtida cerca.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS & COMBOS INTERACTIVO -->
+    <section class="section section-combos" id="combos" aria-labelledby="combos-title">
+      <div class="container">
+        <div class="combos-intro-grid">
+          <div>
+            <p class="eyebrow">Armador de Combo Rápido</p>
+            <h2 id="combos-title">Prepara tu bolsa en segundos, con precios claros de bodega</h2>
+            <p class="section-lead">
+              Escoge una categoría según el momento del día, carga el combo sugerido con un toque o ajusta cada producto a tu medida. Envío gratis en Jesús María desde <strong>S/ 35.00</strong>.
+            </p>
+
+            <ul class="benefit-list">
+              <li><strong>Stock verificado del día:</strong> pan fresco, lácteos refrigerados y básicos de despensa siempre disponibles.</li>
+              <li><strong>Sin sobrecargos ocultos:</strong> el precio que ves en pantalla es exactamente el de la caja en tienda.</li>
+              <li><strong>Recojo en esquina sin cola:</strong> avisamos cuando tu bolsa está embolsada en el mostrador exprés.</li>
+            </ul>
+          </div>
+
+          <figure class="combos-visual">
+            <div class="visual-frame visual-frame--combos" data-photo-slot="combos">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/combos-480.avif 480w, assets/img/combos-1280.avif 1280w, assets/img/combos-2400.avif 2400w"
+                  sizes="(max-width: 900px) calc(100vw - 36px), 540px">
+                <img
+                  src="assets/img/combos-1280.jpg"
+                  srcset="assets/img/combos-480.jpg 480w, assets/img/combos-1280.jpg 1280w, assets/img/combos-2400.jpg 2400w"
+                  sizes="(max-width: 900px) calc(100vw - 36px), 540px"
+                  width="1280"
+                  height="960"
+                  alt="Bolsas de papel kraft recién empacadas sobre barra limpia con café, pan fresco, frutas, lácteos y snacks de minimarket"
+                  loading="lazy"
+                  decoding="async">
+              </picture>
+            </div>
+            <figcaption class="visual-caption">
+              Bolsas preparadas al momento con abarrotes, frescos y refrigerados de reposición diaria.
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- ARMADOR INTERACTIVO -->
+        <div class="builder-shell" id="armador-combos">
+          <div class="builder-catalog">
+            <div class="builder-header">
+              <div class="category-tabs" role="tablist" aria-label="Categorías de Combo Rápido">
+                <button type="button" role="tab" class="cat-tab is-active" id="tab-desayuno" aria-selected="true" aria-controls="catalog-panel" data-category="desayuno">
+                  Desayuno
+                </button>
+                <button type="button" role="tab" class="cat-tab" id="tab-almuerzo" aria-selected="false" aria-controls="catalog-panel" data-category="almuerzo">
+                  Almuerzo
+                </button>
+                <button type="button" role="tab" class="cat-tab" id="tab-peliculas" aria-selected="false" aria-controls="catalog-panel" data-category="peliculas">
+                  Noche de películas
+                </button>
+                <button type="button" role="tab" class="cat-tab" id="tab-emergencia" aria-selected="false" aria-controls="catalog-panel" data-category="emergencia">
+                  Emergencia
+                </button>
+              </div>
+
+              <div class="category-banner" id="category-banner">
+                <div>
+                  <h3 id="category-title">Combo Desayuno</h3>
+                  <p id="category-desc">Pan del horno, café pasado y frescos para arrancar el día sin salir de casa.</p>
+                </div>
+                <button type="button" class="btn btn-accent btn-sm" id="add-bundle-btn">
+                  Cargar combo sugerido
+                </button>
+              </div>
+            </div>
+
+            <div class="product-list" id="catalog-panel" role="tabpanel" aria-labelledby="tab-desayuno">
+              <!-- Renderizado dinámico por app.js -->
+            </div>
+          </div>
+
+          <!-- CARRITO / RESUMEN -->
+          <aside class="builder-summary" id="resumen-pedido" aria-labelledby="summary-title">
+            <div class="summary-head">
+              <div>
+                <h3 id="summary-title">Tu bolsa de pedido</h3>
+                <p class="summary-sub" id="delivery-threshold-note">Envío gratis desde S/ 35.00 en Jesús María</p>
+              </div>
+              <button type="button" class="btn-link" id="clear-cart-btn" hidden>Vaciar</button>
+            </div>
+
+            <!-- Estado vacío -->
+            <div class="cart-empty" id="cart-empty">
+              <div class="empty-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                  <line x1="3" y1="6" x2="21" y2="6"></line>
+                  <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+              </div>
+              <p class="empty-title">Tu bolsa está vacía</p>
+              <p class="empty-text">Agrega productos sueltos de la izquierda o carga un combo listo con un solo toque.</p>
+              <button type="button" class="btn btn-secondary btn-sm" id="empty-load-combo-btn">
+                Cargar combo Desayuno
+              </button>
+            </div>
+
+            <!-- Lista de ítems en carrito -->
+            <ul class="cart-items" id="cart-items" aria-label="Productos en tu bolsa" hidden></ul>
+
+            <!-- Totales -->
+            <div class="cart-totals" id="cart-totals" hidden>
+              <div class="total-row">
+                <span>Subtotal</span>
+                <span id="subtotal-amount">S/ 0.00</span>
+              </div>
+              <div class="total-row">
+                <span id="shipping-label">Envío en bici (Jesús María)</span>
+                <span id="shipping-amount">S/ 3.50</span>
+              </div>
+              <div class="total-row total-row--grand">
+                <span>Total a pagar</span>
+                <strong id="total-amount">S/ 0.00</strong>
+              </div>
+            </div>
+
+            <!-- Formulario de confirmación simulada -->
+            <form class="checkout-form" id="checkout-form" novalidate>
+              <fieldset class="mode-fieldset">
+                <legend>¿Cómo lo recibes?</legend>
+                <div class="mode-options">
+                  <label class="mode-option">
+                    <input type="radio" name="deliveryMode" value="delivery" checked>
+                    <span>Envío en bici (15 min)</span>
+                  </label>
+                  <label class="mode-option">
+                    <input type="radio" name="deliveryMode" value="pickup">
+                    <span>Recojo en esquina (S/ 0)</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="customer-name">Tu nombre</label>
+                <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ej. Valeria Quispe" required>
+              </div>
+
+              <div class="form-field" id="address-field-wrap">
+                <label for="customer-address">Dirección en Jesús María</label>
+                <input type="text" id="customer-address" name="customerAddress" autocomplete="street-address" placeholder="Ej. Jr. Huiracocha 1640, dpto. 302" required>
+              </div>
+
+              <div class="form-field">
+                <label for="payment-method">Pago al recibir</label>
+                <select id="payment-method" name="paymentMethod">
+                  <option value="Yape o Plin al entregar">Yape o Plin al entregar</option>
+                  <option value="Tarjeta POS en puerta">Tarjeta POS en puerta</option>
+                  <option value="Efectivo (traer sencillo)">Efectivo (traer sencillo)</option>
+                </select>
+              </div>
+
+              <div class="form-alert" id="form-error" role="alert" aria-live="assertive" hidden></div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="submit-order-btn">
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <span class="btn-label">Confirmar pedido de prueba</span>
+              </button>
+              <p class="form-disclaimer">Pedido simulado en pantalla · No se realiza ningún cobro ni envío real.</p>
+            </form>
+
+            <!-- Confirmación simulada -->
+            <div class="order-confirmation" id="order-confirmation" role="status" aria-live="polite" hidden>
+              <div class="confirm-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </div>
+              <h4>¡Pedido registrado en pantalla!</h4>
+              <p class="confirm-code">Orden de ejemplo <strong id="confirm-order-id">#MV-7241</strong></p>
+              <p class="confirm-summary" id="confirm-summary-text"></p>
+              <ul class="confirm-items" id="confirm-items-list"></ul>
+              <div class="confirm-total">
+                <span>Total estimado</span>
+                <strong id="confirm-total-amount">S/ 0.00</strong>
+              </div>
+              <button type="button" class="btn btn-secondary btn-full" id="new-order-btn">
+                Armar otro combo
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="section section-steps" id="como-funciona" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Sin vueltas</p>
+          <h2 id="steps-title">Cómo funciona Mercado Vecino 7/24</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-index" aria-hidden="true">1</span>
+            <h3>Armas tu bolsa o eliges un combo</h3>
+            <p>Seleccionas lo que te falta desde el celular con precios transparentes en soles y sin montos mínimos exagerados.</p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-index" aria-hidden="true">2</span>
+            <h3>Embolsamos en tienda al instante</h3>
+            <p>Nuestro equipo en Av. Horacio Urteaga verifica fechas, separa refrigerados y prepara tu pedido en menos de 5 minutos.</p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-index" aria-hidden="true">3</span>
+            <h3>Recibes en bici o pasas por la esquina</h3>
+            <p>Llegamos a todo Jesús María en 15 minutos promedio, o pasas directo por la ventanilla exprés sin esperar turno.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section section-faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <div class="section-head">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Dudas rápidas antes de pedir</h2>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>¿Hasta qué hora atienden pedidos a domicilio y en tienda?</summary>
+            <p>Atendemos todos los días de 7:00 a. m. a 12:00 a. m. (medianoche), incluidos domingos y feriados. El último despacho en bici sale a las 11:45 p. m.</p>
+          </details>
+
+          <details>
+            <summary>¿Cuál es la zona de reparto y cuánto cuesta el envío?</summary>
+            <p>Cubrimos todo Jesús María (desde Av. Brasil hasta Av. Arenales, y de Av. Salaverry hasta Av. Bolívar). El envío cuesta S/ 3.50 y es completamente gratis en pedidos desde S/ 35.00.</p>
+          </details>
+
+          <details>
+            <summary>¿Puedo cambiar productos dentro de un Combo Rápido?</summary>
+            <p>Sí. Al cargar un combo sugerido en el armador, puedes sumar cantidades, quitar lo que ya tienes en casa o mezclar productos de otras categorías en la misma bolsa.</p>
+          </details>
+
+          <details>
+            <summary>¿Qué medios de pago aceptan al entregar?</summary>
+            <p>Aceptamos Yape, Plin, tarjeta de débito o crédito con POS inalámbrico y efectivo. No necesitas ingresar datos de tarjeta en la web.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL -->
+    <section class="section section-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-copy">
+            <p class="eyebrow eyebrow--light">Esquina abierta hoy hasta las 24:00</p>
+            <h2 id="cta-title">¿Te falta algo para hoy? Déjalo armado en un minuto.</h2>
+            <p>Av. Horacio Urteaga 1428, esquina con Jr. Pachacútec, Jesús María · Central de ejemplo: (01) 555-0194.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-accent" href="#combos">Ir al armador de combos</a>
+            <a class="btn btn-outline-light" href="#inicio">Volver arriba</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand brand--light">
+          <span class="brand-badge" aria-hidden="true">7/24</span>
+          <span class="brand-text">
+            <strong>Mercado Vecino 7/24</strong>
+            <span>Minimarket nocturno y bodega exprés</span>
+          </span>
+        </div>
+        <p class="footer-address">Av. Horacio Urteaga 1428, Jesús María, Lima · Teléfono de ejemplo: (01) 555-0194 · hola@mercadovecino724.ejemplo</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#combos">Armar combo</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</p>
+      <p>© 2026 Mercado Vecino 7/24 (proyecto de demostración)</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

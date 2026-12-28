@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despensa Don Mateo — Bodega de barrio y reparto en bici en Surquillo</title>
+  <meta name="description" content="Bodega de barrio en Surquillo con precios de pizarra, vales de ahorro y reparto en bicicleta a tu puerta. Arma tu lista y calcula tu boleta en soles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="portfolio-strip" role="note">
+    <div class="container portfolio-strip__inner">
+      <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+      <span class="portfolio-strip__loc">Surquillo, Lima · Reparto en bicicleta</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Despensa Don Mateo, inicio">
+        <span class="brand__mark" aria-hidden="true">DM</span>
+        <span class="brand__text">
+          <span class="brand__name">Despensa Don Mateo</span>
+          <span class="brand__sub">Bodega de barrio · Surquillo</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Ofertas y lista</a>
+        <a href="#como-funciona">Cómo llega</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="header-basket" href="#boleta-panel" aria-label="Ir a tu boleta de compras">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 11h14l-1.5 9h-11L5 11Z"/>
+          <path d="M9 11V7a3 3 0 0 1 6 0v4"/>
+        </svg>
+        <span class="header-basket__label">Boleta</span>
+        <span class="header-basket__count" id="header-basket-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__kicker">
+            <span class="stamp">Pizarra del día</span>
+            <span class="mono-meta">Jr. Las Tiendas 412 · 7:30 a 21:30</span>
+          </div>
+
+          <h1 class="hero__title">Tu bodega de Surquillo, al mismo precio del mostrador y en bici a tu puerta.</h1>
+
+          <p class="hero__lead">
+            Abarrotes, lácteos fríos y fruta escogida a mano. Junta vales de ahorro en cada pedido y recibe tu canasta sin recargos de app.
+          </p>
+
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Buscar ofertas del día">
+            <label for="hero-search-input" class="sr-only">Buscar producto en oferta</label>
+            <div class="hero-search__field">
+              <svg class="hero-search__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+              <input
+                type="search"
+                id="hero-search-input"
+                name="q"
+                placeholder="Busca arroz, leche, palta, chicha..."
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn--primary hero-search__btn">Buscar ofertas</button>
+            </div>
+            <div class="hero-search__hints" aria-label="Búsquedas rápidas">
+              <span class="hero-search__hint-label">Hoy sale mucho:</span>
+              <button type="button" class="quick-term" data-quick-term="Palta">Palta fuerte</button>
+              <button type="button" class="quick-term" data-quick-term="Arroz">Arroz extra</button>
+              <button type="button" class="quick-term" data-quick-term="Leche">Leche evaporada</button>
+              <button type="button" class="quick-term" data-quick-term="Chicha">Chicha morada</button>
+            </div>
+          </form>
+
+          <div class="hero__actions">
+            <a class="btn btn--secondary" href="#catalogo">Ver pizarra completa</a>
+            <span class="hero__note">Envío gratis en bici desde <strong class="mono">S/ 35.00</strong></span>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <figure class="editorial-frame">
+            <div class="visual-slot visual-slot--hero" data-photo-slot="hero" role="img" aria-label="Ilustración editorial del mostrador de Despensa Don Mateo con canasta de mercado, abarrotes y pizarra de precios en Surquillo">
+              <div class="visual-slot__ticket" aria-hidden="true">
+                <span>VALE BARRIO</span>
+                <strong>-15%</strong>
+              </div>
+              <svg class="visual-slot__art" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Fondo gráfico tipo afiche -->
+                <rect x="24" y="24" width="432" height="312" rx="8" fill="#F3EBDC" stroke="#1C1917" stroke-width="2.5"/>
+                <line x1="24" y1="84" x2="456" y2="84" stroke="#1C1917" stroke-width="2"/>
+                <line x1="24" y1="274" x2="456" y2="274" stroke="#1C1917" stroke-width="2"/>
+                <!-- Bandera de pizarra -->
+                <rect x="44" y="40" width="176" height="28" rx="4" fill="#C83E2B"/>
+                <rect x="234" y="46" width="82" height="16" rx="2" fill="#2C5E3B"/>
+                <rect x="330" y="46" width="106" height="16" rx="2" fill="#1C1917"/>
+                <!-- Estante de frascos y botellas -->
+                <rect x="52" y="138" width="52" height="96" rx="10" fill="#2C5E3B" stroke="#1C1917" stroke-width="2.5"/>
+                <rect x="64" y="122" width="28" height="16" rx="3" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
+                <rect x="62" y="164" width="32" height="44" rx="2" fill="#FAF5EB"/>
+                <line x1="68" y1="178" x2="88" y2="178" stroke="#1C1917" stroke-width="2.5"/>
+                <line x1="68" y1="190" x2="84" y2="190" stroke="#C83E2B" stroke-width="2.5"/>
+
+                <rect x="116" y="116" width="44" height="118" rx="8" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
+                <rect x="128" y="100" width="20" height="16" rx="2" fill="#C83E2B" stroke="#1C1917" stroke-width="2.5"/>
+                <rect x="124" y="150" width="28" height="48" fill="#E4DACA" stroke="#1C1917" stroke-width="2"/>
+
+                <!-- Canasta tejida central -->
+                <path d="M188 182 H396 L376 254 H208 L188 182 Z" fill="#C83E2B" stroke="#1C1917" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="196" y1="204" x2="388" y2="204" stroke="#FAF5EB" stroke-width="2"/>
+                <line x1="202" y1="228" x2="382" y2="228" stroke="#FAF5EB" stroke-width="2"/>
+                <line x1="242" y1="182" x2="250" y2="254" stroke="#1C1917" stroke-width="2"/>
+                <line x1="292" y1="182" x2="292" y2="254" stroke="#1C1917" stroke-width="2"/>
+                <line x1="342" y1="182" x2="334" y2="254" stroke="#1C1917" stroke-width="2"/>
+                <!-- Frutas y verduras sobresaliendo -->
+                <circle cx="236" cy="158" r="28" fill="#2C5E3B" stroke="#1C1917" stroke-width="2.5"/>
+                <circle cx="244" cy="152" r="9" fill="#E4DACA"/>
+                <circle cx="288" cy="148" r="32" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
+                <path d="M288 116 C298 102, 314 104, 310 120 C302 124, 294 122, 288 116 Z" fill="#2C5E3B" stroke="#1C1917" stroke-width="2"/>
+                <ellipse cx="348" cy="158" rx="30" ry="26" fill="#E4DACA" stroke="#1C1917" stroke-width="2.5"/>
+                <path d="M332 148 Q348 134 364 148" stroke="#C83E2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Barra inferior tipo boleta -->
+                <rect x="44" y="292" width="150" height="24" rx="3" fill="#1C1917"/>
+                <rect x="210" y="292" width="90" height="24" rx="3" fill="#E4DACA" stroke="#1C1917" stroke-width="2"/>
+                <rect x="316" y="292" width="120" height="24" rx="3" fill="#2C5E3B"/>
+              </svg>
+              <div class="visual-slot__footer-bar" aria-hidden="true">
+                <span>MOSTRADOR SURQUILLO</span>
+                <span>FRUTA DEL DÍA · VALES ACTIVOS</span>
+              </div>
+            </div>
+            <figcaption class="editorial-frame__caption">
+              <span>Mostrador de la cuadra 4 · Surquillo</span>
+              <span class="mono-meta">Precios actualizados hoy</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF -->
+    <section class="section section--tinted" aria-labelledby="social-proof-title">
+      <div class="container">
+        <div class="section-head section-head--inline">
+          <div>
+            <p class="eyebrow">Voces de la cuadra</p>
+            <h2 id="social-proof-title">Vecinos que ya no hacen cola por el desayuno ni el almuerzo</h2>
+          </div>
+          <dl class="barrio-metrics">
+            <div class="barrio-metric">
+              <dt>Entrega en bici</dt>
+              <dd class="mono">20–30 min</dd>
+            </div>
+            <div class="barrio-metric">
+              <dt>Ahorro con vales</dt>
+              <dd class="mono">Hasta 18%</dd>
+            </div>
+            <div class="barrio-metric">
+              <dt>Pedidos semanales</dt>
+              <dd class="mono">+420 casas</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="note-card">
+            <p class="note-card__quote">“Pido las paltas para hoy y para el jueves, y Don Mateo me las separa justo en su punto. En veinte minutos ya está tocando el timbre con la boleta.”</p>
+            <footer class="note-card__author">
+              <strong>Carmen Quispe</strong>
+              <span>Av. Angamos Este · clienta de los lunes</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="note-card">
+            <p class="note-card__quote">“Lo que más agradezco es que no inflan el precio del arroz ni de la leche como en las apps. Con los vales de la semana me ahorro el pasaje y el envío.”</p>
+            <footer class="note-card__author">
+              <strong>Renato Paredes</strong>
+              <span>Calle Narciso de la Colina · pedido semanal</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="note-card">
+            <p class="note-card__quote">“Cuando me falta queso fresco o chicha antes de almorzar, armo la lista en dos minutos y pago con Yape al recibir. Cero bolsas rotas ni cosas cambiadas.”</p>
+            <footer class="note-card__author">
+              <strong>Marisol Huamán</strong>
+              <span>Jr. San Diego · familia de cuatro</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM -->
+    <section class="section" aria-labelledby="problema-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Lo que cansa de comprar a diario</p>
+          <h2 id="problema-title">Tres vueltas innecesarias que te ahorras comprando en el barrio</h2>
+        </div>
+
+        <div class="problem-grid">
+          <article class="problem-item">
+            <span class="problem-item__num mono">01</span>
+            <h3>Precios inflados en aplicaciones</h3>
+            <p>Entre comisión de plataforma, tarifa de servicio y propina obligatoria, una compra chica de S/ 30 termina costando casi S/ 45.</p>
+          </article>
+
+          <article class="problem-item">
+            <span class="problem-item__num mono">02</span>
+            <h3>Fruta elegida al apuro</h3>
+            <p>Te mandan tomates muy verdes o plátanos magullados porque nadie revisa tu bolsa como lo hace el bodeguero que te conoce.</p>
+          </article>
+
+          <article class="problem-item">
+            <span class="problem-item__num mono">03</span>
+            <h3>Colas largas por cinco productos</h3>
+            <p>Salir con bolsas pesadas a las seis de la tarde solo por leche, pan, arroz y limones te quita media hora que prefieres pasar en casa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS / CATÁLOGO INTERACTIVO -->
+    <section id="catalogo" class="section section--catalog" aria-labelledby="catalogo-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pizarra interactiva y vales de ahorro</p>
+          <h2 id="catalogo-title">Arma tu lista de compras y mira tu boleta al instante</h2>
+          <p class="section-lead">Todos los productos con sello verde aplican vale de barrio automático. Suma o quita unidades y calcula tu total en soles.</p>
+        </div>
+
+        <div class="benefits-strip" aria-label="Ventajas de comprar en Despensa Don Mateo">
+          <div class="benefit-pill">
+            <strong>Precio de pizarra real</strong>
+            <span>Sin recargo oculto por pedir a domicilio.</span>
+          </div>
+          <div class="benefit-pill">
+            <strong>Vales acumulables</strong>
+            <span>Descuento directo visible en cada línea de tu boleta.</span>
+          </div>
+          <div class="benefit-pill">
+            <strong>Fruta a tu punto</strong>
+            <span>Indica si la quieres lista para hoy o para la semana.</span>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <!-- Columna izquierda: filtros + productos -->
+          <div class="catalog-main">
+            <div class="catalog-toolbar">
+              <div class="category-tabs" role="tablist" aria-label="Filtrar productos por categoría">
+                <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-category="Todos">Todos</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="Abarrotes">Abarrotes</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="Lácteos">Lácteos</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="Frutas">Frutas</button>
+                <button type="button" class="cat-tab" role="tab" aria-selected="false" data-category="Bebidas">Bebidas</button>
+              </div>
+
+              <div class="catalog-search">
+                <label for="catalog-search-input" class="sr-only">Filtrar lista por nombre</label>
+                <input
+                  type="search"
+                  id="catalog-search-input"
+                  placeholder="Filtrar por nombre (ej. quinua, yogur, mandarina)..."
+                  autocomplete="off"
+                >
+                <button type="button" class="btn-clear-search" id="clear-search-btn" hidden aria-label="Limpiar búsqueda">Limpiar</button>
+              </div>
+            </div>
+
+            <div class="catalog-status-bar">
+              <p id="catalog-count" aria-live="polite">Mostrando 12 productos</p>
+              <button type="button" class="link-btn" id="add-starter-pack">Cargar canasta básica de ejemplo</button>
+            </div>
+
+            <div class="product-grid" id="product-grid" aria-label="Listado de productos disponibles">
+              <!-- Renderizado dinámico por app.js -->
+            </div>
+
+            <div class="empty-catalog" id="empty-catalog" hidden>
+              <h3>No encontramos ese producto en la pizarra</h3>
+              <p>Prueba con otro nombre o revisa todas las categorías disponibles hoy.</p>
+              <button type="button" class="btn btn--secondary" id="reset-filters-btn">Ver todos los productos</button>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Boleta interactiva -->
+          <aside class="receipt-panel" id="boleta-panel" aria-labelledby="boleta-title">
+            <div class="receipt-paper">
+              <div class="receipt-header">
+                <div class="receipt-header__top">
+                  <span class="mono-meta">BOLETA DE EJEMPLO</span>
+                  <span class="mono-meta" id="receipt-date">SURQUILLO</span>
+                </div>
+                <h3 id="boleta-title">Despensa Don Mateo</h3>
+                <p class="receipt-header__sub">Jr. Las Tiendas 412 · Reparto en bici</p>
+              </div>
+
+              <!-- Contador animado de ahorro -->
+              <div class="savings-banner" id="savings-banner" aria-live="polite">
+                <span class="savings-banner__label">Ahorro con vales en esta canasta</span>
+                <strong class="savings-banner__amount mono" id="savings-counter">S/ 0.00</strong>
+              </div>
+
+              <!-- Estado vacío de la boleta -->
+              <div class="receipt-empty" id="receipt-empty">
+                <p>Tu canasta está vacía.</p>
+                <span>Usa los botones <strong>+</strong> en la pizarra para sumar productos y ver tu ahorro al instante.</span>
+              </div>
+
+              <!-- Ítems seleccionados -->
+              <ul class="receipt-items" id="receipt-items" hidden aria-label="Productos en tu boleta"></ul>
+
+              <!-- Totales -->
+              <div class="receipt-totals" id="receipt-totals" hidden>
+                <div class="receipt-row">
+                  <span>Subtotal sin vale</span>
+                  <span class="mono" id="total-regular">S/ 0.00</span>
+                </div>
+                <div class="receipt-row receipt-row--savings">
+                  <span>Descuento por vales</span>
+                  <span class="mono" id="total-discount">- S/ 0.00</span>
+                </div>
+                <div class="receipt-row">
+                  <span id="delivery-label">Reparto en bici</span>
+                  <span class="mono" id="total-delivery">S/ 3.50</span>
+                </div>
+                <p class="delivery-hint" id="delivery-hint"></p>
+                <div class="receipt-row receipt-row--grand">
+                  <strong>Total a pagar</strong>
+                  <strong class="mono" id="total-final">S/ 0.00</strong>
+                </div>
+              </div>
+
+              <!-- Formulario de envío de ejemplo -->
+              <form class="receipt-form" id="order-form" novalidate>
+                <div class="form-field">
+                  <label for="customer-name">Tu nombre</label>
+                  <input type="text" id="customer-name" name="name" placeholder="Ej. Lucía Mendoza" autocomplete="name" required>
+                </div>
+                <div class="form-field">
+                  <label for="customer-address">Dirección en Surquillo (referencia)</label>
+                  <input type="text" id="customer-address" name="address" placeholder="Ej. Jr. Dante 420, dpto. 301" autocomplete="street-address" required>
+                </div>
+                <div class="form-field">
+                  <label for="payment-method">Cómo prefieres pagar al recibir</label>
+                  <select id="payment-method" name="payment">
+                    <option value="Yape o Plin al recibir">Yape o Plin al recibir</option>
+                    <option value="Efectivo contra entrega">Efectivo contra entrega</option>
+                    <option value="Tarjeta en POS inalámbrico">Tarjeta en POS inalámbrico</option>
+                  </select>
+                </div>
+
+                <div class="form-error" id="order-error" role="alert" hidden></div>
+
+                <div class="receipt-actions">
+                  <button type="submit" class="btn btn--primary btn--full" id="submit-order-btn">
+                    <span class="btn-label">Enviar pedido de ejemplo</span>
+                  </button>
+                  <button type="button" class="btn btn--ghost btn--full" id="clear-basket-btn" hidden>Vaciar canasta</button>
+                </div>
+                <p class="receipt-disclaimer">Simulación interactiva de portafolio. No se realizan cobros ni envíos reales.</p>
+              </form>
+
+              <!-- Estado de confirmación -->
+              <div class="receipt-confirmation" id="order-confirmation" hidden aria-live="polite">
+                <div class="confirmation-badge">Pedido de ejemplo registrado</div>
+                <h4>¡Gracias, <span id="confirm-name"></span>!</h4>
+                <p class="confirmation-meta mono" id="confirm-code">Boleta B001-00482 · 20–30 min en bici</p>
+                <p class="confirmation-details" id="confirm-details"></p>
+                <div class="confirmation-summary mono" id="confirm-summary"></div>
+                <button type="button" class="btn btn--secondary btn--full" id="new-order-btn">Armar otro pedido de ejemplo</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section id="como-funciona" class="section section--tinted" aria-labelledby="como-funciona-title">
+      <div class="container how-grid">
+        <div class="how-content">
+          <p class="eyebrow">Del mostrador a tu puerta</p>
+          <h2 id="como-funciona-title">Así sale tu pedido en bicicleta por Surquillo</h2>
+
+          <ol class="steps-list">
+            <li class="step-item">
+              <span class="step-item__badge mono">PASO 1</span>
+              <div>
+                <h3>Escoges directo de la pizarra</h3>
+                <p>Agregas tus abarrotes, lácteos o frutas y ves en la boleta el descuento exacto de los vales del día antes de confirmar.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge mono">PASO 2</span>
+              <div>
+                <h3>Pesan y revisan tu bolsa en tienda</h3>
+                <p>Separamos lo frío aparte de las frutas y respetamos si pediste palta madura para hoy o verde para el fin de semana.</p>
+              </div>
+            </li>
+            <li class="step-item">
+              <span class="step-item__badge mono">PASO 3</span>
+              <div>
+                <h3>Llega en bici y pagas al recibir</h3>
+                <p>Nuestro repartidor llega entre 20 y 30 minutos dentro de Surquillo y límite con Miraflores. Revisas tu boleta y recién pagas.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="how-visual">
+          <figure class="editorial-frame">
+            <div class="visual-slot visual-slot--reparto" data-photo-slot="reparto" role="img" aria-label="Ilustración editorial de bicicleta de reparto con caja de madera de Despensa Don Mateo recorriendo calles de Surquillo">
+              <div class="visual-slot__route-tag mono" aria-hidden="true">RUTA SURQUILLO · 25 MIN</div>
+              <svg class="visual-slot__art" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="24" y="24" width="432" height="312" rx="8" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
+                <!-- Mapa / cuadrícula de calles de fondo -->
+                <path d="M24 120 H456 M24 220 H456 M140 24 V336 M320 24 V336" stroke="#E4DACA" stroke-width="2" stroke-dasharray="6 6"/>
+                <!-- Sol / sello editorial -->
+                <circle cx="386" cy="84" r="32" fill="#C83E2B"/>
+                <circle cx="386" cy="84" r="22" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="4 4"/>
+                <!-- Horizonte / pista -->
+                <line x1="48" y1="274" x2="432" y2="274" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
+                <!-- Bicicleta de carga -->
+                <!-- Ruedas -->
+                <circle cx="146" cy="240" r="34" fill="#F3EBDC" stroke="#1C1917" stroke-width="3.5"/>
+                <circle cx="146" cy="240" r="10" fill="#2C5E3B" stroke="#1C1917" stroke-width="2"/>
+                <circle cx="326" cy="240" r="34" fill="#F3EBDC" stroke="#1C1917" stroke-width="3.5"/>
+                <circle cx="326" cy="240" r="10" fill="#2C5E3B" stroke="#1C1917" stroke-width="2"/>
+                <!-- Cuadro -->
+                <path d="M146 240 L214 176 L296 176 L326 240 M214 176 L232 240 L146 240 M296 176 L284 134 H316" stroke="#1C1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Asiento -->
+                <line x1="194" y1="150" x2="226" y2="150" stroke="#1C1917" stroke-width="6" stroke-linecap="round"/>
+                <line x1="210" y1="150" x2="214" y2="176" stroke="#1C1917" stroke-width="4"/>
+                <!-- Caja de reparto trasera -->
+                <rect x="92" y="132" width="96" height="62" rx="4" fill="#2C5E3B" stroke="#1C1917" stroke-width="3"/>
+                <line x1="92" y1="154" x2="188" y2="154" stroke="#FAF5EB" stroke-width="2"/>
+                <line x1="92" y1="174" x2="188" y2="174" stroke="#FAF5EB" stroke-width="2"/>
+                <!-- Bolsa y pan saliendo de la caja -->
+                <path d="M108 132 L114 98 H152 L158 132 Z" fill="#E4DACA" stroke="#1C1917" stroke-width="2.5"/>
+                <circle cx="168" cy="118" r="14" fill="#C83E2B" stroke="#1C1917" stroke-width="2.5"/>
+                <!-- Líneas de movimiento -->
+                <line x1="56" y1="168" x2="78" y2="168" stroke="#C83E2B" stroke-width="3" stroke-linecap="round"/>
+                <line x1="48" y1="184" x2="74" y2="184" stroke="#2C5E3B" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div class="visual-slot__footer-bar" aria-hidden="true">
+                <span>REPARTO PROPIO EN BICICLETA</span>
+                <span>GRATIS DESDE S/ 35</span>
+              </div>
+            </div>
+            <figcaption class="editorial-frame__caption">
+              <span>Reparto en bici por Surquillo y límite Miraflores</span>
+              <span class="mono-meta">Sin bolsas plásticas de más</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="preguntas" class="section" aria-labelledby="faq-title">
+      <div class="container faq-wrap">
+        <div class="section-head">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Dudas comunes sobre pedidos, vales y reparto</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Hasta qué calles llega el reparto en bicicleta?</summary>
+            <div class="faq-item__body">
+              <p>Cubrimos todo Surquillo (desde Av. Tomás Marsano hasta Av. Aviación y Av. Angamos) además de las primeras cuadras de Miraflores y San Borja colindantes. Si estás dentro de la zona, el tiempo habitual es de 20 a 30 minutos.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo funcionan los vales de ahorro en la boleta?</summary>
+            <div class="faq-item__body">
+              <p>Cada semana marcamos productos básicos de la despensa con vale verde. No necesitas cupones ni códigos: apenas los sumas a tu lista, el descuento aparece restado automáticamente en tu boleta.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Hay monto mínimo para pedir a domicilio?</summary>
+            <div class="faq-item__body">
+              <p>Puedes pedir desde S/ 10.00 con un reparto fijo de S/ 3.50. Cuando tu canasta llega a S/ 35.00 o más, el reparto en bicicleta va por cuenta de la bodega.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuándo pago mi pedido y qué pasa si falta algo?</summary>
+            <div class="faq-item__body">
+              <p>Pagas recién cuando el repartidor llega a tu puerta, sea con Yape, Plin, efectivo o tarjeta. Si algún producto se agotó en el mostrador, te avisamos antes de salir para confirmar si deseas cambiarlo o descontarlo.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL -->
+    <section class="section section--cta" aria-labelledby="cta-final-title">
+      <div class="container">
+        <div class="cta-poster">
+          <div class="cta-poster__copy">
+            <p class="eyebrow eyebrow--light">Abierto hoy hasta las 21:30</p>
+            <h2 id="cta-final-title">Resuelve las compras de hoy sin salir de casa ni pagar de más</h2>
+            <p>Revisa los vales activos de esta semana, arma tu lista en menos de un minuto y prueba cómo queda tu boleta.</p>
+          </div>
+          <div class="cta-poster__actions">
+            <a class="btn btn--paper" href="#catalogo">Ir a la pizarra de ofertas</a>
+            <a class="btn btn--outline-light" href="#boleta-panel">Revisar mi boleta</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div>
+        <p class="footer-brand">Despensa Don Mateo</p>
+        <p class="footer-desc">Bodega de barrio con precios de pizarra, vales de ahorro semanales y reparto propio en bicicleta.</p>
+      </div>
+      <div>
+        <h3 class="footer-heading">Tienda y horario</h3>
+        <ul class="footer-list">
+          <li>Jr. Las Tiendas 412, Surquillo, Lima</li>
+          <li>Lunes a domingo: 7:30 a 21:30</li>
+          <li class="mono">Tel. de ejemplo: (01) 000-0412</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="footer-heading">Accesos rápidos</h3>
+        <ul class="footer-list">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#catalogo">Pizarra y lista interactiva</a></li>
+          <li><a href="#como-funciona">Cómo funciona el reparto</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <div class="container site-footer__bottom-inner">
+        <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+        <span class="mono-meta">Despensa Don Mateo · Surquillo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

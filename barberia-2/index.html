@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casa Tijera — Salón de Barbería y Sastrería Capilar en Barranco</title>
+  <meta name="description" content="Casa Tijera en Jr. Domeyer 218, Barranco. Salón de citas pausadas especializado en corte a tijera, barba a navaja y cuidado masculino.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/retrato-480.avif 480w, assets/img/retrato-1280.avif 1280w, assets/img/retrato-2400.avif 2400w" imagesizes="(min-width: 860px) 460px, 90vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="edition-strip" role="note">
+    <div class="wrapper edition-strip-inner">
+      <span>Muestra de portafolio · Tarifas y horarios de ejemplo</span>
+      <span>Jr. Domeyer 218, Barranco · Mié–Dom 10:00–20:00</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrapper masthead-inner">
+      <div class="masthead-left">
+        <span class="masthead-meta">Barranco · Lima</span>
+      </div>
+
+      <a class="masthead-brand" href="#inicio" aria-label="Casa Tijera, inicio">
+        <span class="brand-serif">Casa Tijera</span>
+        <span class="brand-caption">Salón de Barbería de Autor</span>
+      </a>
+
+      <nav class="masthead-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Paquetes</a>
+        <a href="#barberos">Barberos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA ESTILO REVISTA IMPRESA -->
+    <section id="inicio" class="editorial-hero" aria-labelledby="hero-title">
+      <div class="wrapper">
+        <div class="hero-header">
+          <p class="issue-kicker">Edición de salón · Citas sin prisa</p>
+          <h1 id="hero-title">El oficio de la tijera, <em>hecho a tu medida</em>.</h1>
+          <p class="hero-deck">
+            Cortes construidos según la caída natural de tu cabello y afeitados a navaja en un salón silencioso de solo tres sillones.
+          </p>
+        </div>
+
+        <div class="portrait-stage">
+          <aside class="stage-note stage-note-left" aria-label="Horarios del salón">
+            <span class="note-label">Atención</span>
+            <p>Miércoles a domingo<br>10:00 a 20:00 h</p>
+            <span class="note-rule" aria-hidden="true"></span>
+            <p class="note-sub">Café de origen o infusión fría en cada visita.</p>
+          </aside>
+
+          <figure class="portrait-frame zoom-frame">
+            <picture>
+              <source type="image/avif" srcset="assets/img/retrato-480.avif 480w, assets/img/retrato-1280.avif 1280w, assets/img/retrato-2400.avif 2400w" sizes="(min-width: 860px) 460px, 92vw">
+              <img src="assets/img/retrato-1280.jpg" srcset="assets/img/retrato-480.jpg 480w, assets/img/retrato-1280.jpg 1280w, assets/img/retrato-2400.jpg 2400w" sizes="(min-width: 860px) 460px, 92vw" width="864" height="1152" fetchpriority="high" decoding="async" alt="Cliente con corte prolijo y barba corta sentado en el sillón de barbería">
+            </picture>
+            <figcaption>Fig. 01 — Corte Sastrería y perfilado de contorno natural</figcaption>
+          </figure>
+
+          <aside class="stage-note stage-note-right" aria-label="Ubicación del salón">
+            <span class="note-label">Dirección</span>
+            <p>Jr. Domeyer 218<br>Barranco, Lima</p>
+            <span class="note-rule" aria-hidden="true"></span>
+            <p class="note-sub">Bloques de 50 a 80 minutos por cliente.</p>
+          </aside>
+        </div>
+
+        <!-- BARRA RÁPIDA DE RESERVA HORIZONTAL -->
+        <form id="quick-booking-bar" class="quick-bar" aria-label="Barra rápida de reserva">
+          <div class="quick-field">
+            <label for="bar-service">Servicio</label>
+            <select id="bar-service" name="service">
+              <option value="Corte Sastrería">Corte Sastrería — S/ 48</option>
+              <option value="Barba a Navaja">Barba a Navaja — S/ 32</option>
+              <option value="Sesión Completa Casa Tijera">Sesión Completa — S/ 74</option>
+              <option value="Mantenimiento de Contorno">Mantenimiento Contorno — S/ 24</option>
+            </select>
+          </div>
+
+          <div class="quick-field">
+            <label for="bar-barber">Barbero</label>
+            <select id="bar-barber" name="barber">
+              <option value="Julián Paredes">Julián Paredes</option>
+              <option value="Tomás Vega">Tomás Vega</option>
+              <option value="Álvaro Nolasco">Álvaro Nolasco</option>
+              <option value="Sin preferencia">Sin preferencia</option>
+            </select>
+          </div>
+
+          <div class="quick-field">
+            <label for="bar-time">Horario hoy</label>
+            <select id="bar-time" name="time">
+              <option value="10:30">Hoy · 10:30</option>
+              <option value="12:00">Hoy · 12:00</option>
+              <option value="15:00">Hoy · 15:00</option>
+              <option value="17:30">Hoy · 17:30</option>
+              <option value="19:00">Hoy · 19:00</option>
+            </select>
+          </div>
+
+          <div class="quick-submit-wrap">
+            <button type="submit" class="btn-bottle btn-apartar">Apartar turno</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- RESEÑAS ESTILO CITA DE REVISTA -->
+    <section class="ruled-section" aria-labelledby="citas-title">
+      <div class="wrapper">
+        <div class="section-intro-row">
+          <p class="section-index">01 · Opiniones</p>
+          <h2 id="citas-title" class="editorial-h2">Lo que dicen quienes eligen venir sin apuro</h2>
+        </div>
+
+        <div class="quotes-grid">
+          <blockquote class="pull-quote">
+            <p>“Por fin un salón donde te cortan con tijera de principio a fin y el cabello crece parejo durante cuatro semanas sin perder forma.”</p>
+            <footer>
+              <strong>Sebastián Aramburú</strong>
+              <span>Arquitecto · Corte Sastrería</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="pull-quote">
+            <p>“El ambiente en Barranco es sereno, sin música estridente. Tomás domina la navaja y deja los bordes de la barba limpios y naturales.”</p>
+            <footer>
+              <strong>Gonzalo Ferreyros</strong>
+              <span>Editor · Barba a Navaja</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="pull-quote">
+            <p>“Reservar en la barra superior me tomó veinte segundos. Llegué puntual, me invitaron un espresso y salí listo para mi cena.”</p>
+            <footer>
+              <strong>Nicolás Ugarte</strong>
+              <span>Consultor · Sesión Completa</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ UN SALÓN DE CITAS PAUSADAS -->
+    <section class="ruled-section section-tinted" aria-labelledby="filosofia-title">
+      <div class="wrapper">
+        <div class="essay-grid">
+          <div class="essay-lead">
+            <p class="section-index">02 · Filosofía</p>
+            <h2 id="filosofia-title" class="editorial-h2">Por qué trabajamos con citas pausadas y no por volumen</h2>
+          </div>
+
+          <div class="essay-body">
+            <p>
+              Muchas barberías miden su día por cuántos clientes logran pasar en una hora. El resultado suele ser el mismo: laterales demasiado altos, remolinos sin domar y un corte que solo se ve bien el primer día.
+            </p>
+            <p>
+              En Casa Tijera cada reserva bloquea entre cincuenta y ochenta minutos reales. Observamos la textura, la dirección del crecimiento y la estructura de tu rostro antes de dar el primer corte, para que puedas peinarte en casa en menos de dos minutos.
+            </p>
+            <ul class="editorial-list">
+              <li>Diagnóstico individual de forma y densidad en cada visita.</li>
+              <li>Trabajo prioritario a tijera japonesa con transiciones limpias.</li>
+              <li>Toallas tibias aromáticas, lavado con masaje y productos sin residuos pesados.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTOR INTERACTIVO: PAQUETES / GALERÍA DEL SALÓN -->
+    <section id="catalogo" class="ruled-section" aria-labelledby="catalogo-title">
+      <div class="wrapper">
+        <div class="switcher-header">
+          <div>
+            <p class="section-index">03 · Menú &amp; Salón</p>
+            <h2 id="catalogo-title" class="editorial-h2">Paquetes y galería de Casa Tijera</h2>
+          </div>
+
+          <div class="view-switcher" role="tablist" aria-label="Alternar entre paquetes y galería del salón">
+            <button type="button" id="tab-paquetes" class="switch-btn is-active" role="tab" aria-selected="true" aria-controls="vista-paquetes" data-view="paquetes">
+              Paquetes
+            </button>
+            <button type="button" id="tab-galeria" class="switch-btn" role="tab" aria-selected="false" aria-controls="vista-galeria" data-view="galeria">
+              Galería del Salón
+            </button>
+          </div>
+        </div>
+
+        <!-- VISTA PAQUETES -->
+        <div id="vista-paquetes" class="switch-panel is-active" role="tabpanel" aria-labelledby="tab-paquetes">
+          <div class="packages-grid">
+            <article class="package-item">
+              <div class="package-top">
+                <span class="package-roman">I.</span>
+                <span class="package-time">50 min</span>
+              </div>
+              <h3>Corte Sastrería</h3>
+              <p>Evaluación de caída natural, corte estructurado a tijera y terminación precisa en nuca y patillas, lavado relajante y peinado ligero.</p>
+              <div class="package-foot">
+                <span class="package-price">S/ 48</span>
+                <button type="button" class="btn-line btn-pick-package" data-service="Corte Sastrería">Elegir paquete</button>
+              </div>
+            </article>
+
+            <article class="package-item">
+              <div class="package-top">
+                <span class="package-roman">II.</span>
+                <span class="package-time">30 min</span>
+              </div>
+              <h3>Barba a Navaja</h3>
+              <p>Alineación de volumen a tijera, compresas tibias con romero, espuma de jabón artesanal, doble pase a navaja y tónico calmante frío.</p>
+              <div class="package-foot">
+                <span class="package-price">S/ 32</span>
+                <button type="button" class="btn-line btn-pick-package" data-service="Barba a Navaja">Elegir paquete</button>
+              </div>
+            </article>
+
+            <article class="package-item package-featured">
+              <div class="package-top">
+                <span class="package-roman">III. · Firma de la casa</span>
+                <span class="package-time">80 min</span>
+              </div>
+              <h3>Sesión Completa Casa Tijera</h3>
+              <p>Nuestro servicio insignia: Corte Sastrería completo, ritual de Barba a Navaja, exfoliación suave, masaje craneal y asesoría de peinado diario.</p>
+              <div class="package-foot">
+                <span class="package-price">S/ 74</span>
+                <button type="button" class="btn-gold btn-pick-package" data-service="Sesión Completa Casa Tijera">Elegir paquete</button>
+              </div>
+            </article>
+
+            <article class="package-item">
+              <div class="package-top">
+                <span class="package-roman">IV.</span>
+                <span class="package-time">20 min</span>
+              </div>
+              <h3>Mantenimiento de Contorno</h3>
+              <p>Limpieza prolija de nuca, orejas, patillas y línea alta de mejillas para extender dos semanas más la pulcritud de tu corte.</p>
+              <div class="package-foot">
+                <span class="package-price">S/ 24</span>
+                <button type="button" class="btn-line btn-pick-package" data-service="Mantenimiento de Contorno">Elegir paquete</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- VISTA GALERÍA DEL SALÓN -->
+        <div id="vista-galeria" class="switch-panel" role="tabpanel" aria-labelledby="tab-galeria" hidden>
+          <div class="gallery-editorial">
+            <figure class="gallery-figure gallery-wide">
+              <div class="zoom-frame gallery-media-16x9">
+                <picture>
+                  <source type="image/avif" srcset="../barberia/assets/img/hero-barberia-480.avif 480w, ../barberia/assets/img/hero-barberia-1280.avif 1280w, ../barberia/assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 960px) 1080px, 92vw">
+                  <img src="../barberia/assets/img/hero-barberia-1280.jpg" srcset="../barberia/assets/img/hero-barberia-480.jpg 480w, ../barberia/assets/img/hero-barberia-1280.jpg 1280w, ../barberia/assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 960px) 1080px, 92vw" width="1280" height="720" loading="lazy" decoding="async" alt="Interior del salón Casa Tijera con sillones clásicos, madera cálida y espejos iluminados">
+                </picture>
+              </div>
+              <figcaption>
+                <strong>Lámina 01 · Salón principal en Barranco</strong>
+                <span>Tres sillones espaciados con madera cálida y luz neutra para sesiones privadas.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-figure">
+              <div class="zoom-frame gallery-media-4x3">
+                <picture>
+                  <source type="image/avif" srcset="../barberia/assets/img/servicio-barberia-480.avif 480w, ../barberia/assets/img/servicio-barberia-1280.avif 1280w, ../barberia/assets/img/servicio-barberia-2400.avif 2400w" sizes="(min-width: 860px) 46vw, 92vw">
+                  <img src="../barberia/assets/img/servicio-barberia-1280.jpg" srcset="../barberia/assets/img/servicio-barberia-480.jpg 480w, ../barberia/assets/img/servicio-barberia-1280.jpg 1280w, ../barberia/assets/img/servicio-barberia-2400.jpg 2400w" sizes="(min-width: 860px) 46vw, 92vw" width="1280" height="960" loading="lazy" decoding="async" alt="Barbero trabajando la simetría de una barba a peine y tijera">
+                </picture>
+              </div>
+              <figcaption>
+                <strong>Lámina 02 · Precisión a tijera y peine</strong>
+                <span>Control milimétrico del volumen lateral y transiciones suaves en barba.</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-figure">
+              <div class="zoom-frame gallery-media-4x3">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/retrato-480.avif 480w, assets/img/retrato-1280.avif 1280w, assets/img/retrato-2400.avif 2400w" sizes="(min-width: 860px) 46vw, 92vw">
+                  <img src="assets/img/retrato-1280.jpg" srcset="assets/img/retrato-480.jpg 480w, assets/img/retrato-1280.jpg 1280w, assets/img/retrato-2400.jpg 2400w" sizes="(min-width: 860px) 46vw, 92vw" width="864" height="1152" loading="lazy" decoding="async" alt="Cliente con corte prolijo y barba corta sentado en el sillón de barbería">
+                </picture>
+              </div>
+              <figcaption>
+                <strong>Lámina 03 · Acabado natural</strong>
+                <span>Textura liviana y contornos limpios diseñados para mantenerse ordenados al crecer.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FICHAS EDITORIALES DE BARBEROS -->
+    <section id="barberos" class="ruled-section section-tinted" aria-labelledby="barberos-title">
+      <div class="wrapper">
+        <div class="section-intro-row">
+          <p class="section-index">04 · Equipo</p>
+          <h2 id="barberos-title" class="editorial-h2">Fichas de nuestros barberos</h2>
+        </div>
+
+        <div class="barber-dossier-grid">
+          <article class="dossier-card">
+            <span class="dossier-tag">Sillón I · 11 años de oficio</span>
+            <h3>Julián Paredes</h3>
+            <p class="dossier-specialty">Director de Tijera &amp; Cortes Clásicos</p>
+            <p class="dossier-text">Formado en sastrería capilar masculina. Ideal si buscas un corte prolijo de largo medio que conserve estructura sin usar exceso de cera.</p>
+            <button type="button" class="btn-line btn-pick-barber" data-barber="Julián Paredes">Apartar con Julián</button>
+          </article>
+
+          <article class="dossier-card">
+            <span class="dossier-tag">Sillón II · 8 años de oficio</span>
+            <h3>Tomás Vega</h3>
+            <p class="dossier-specialty">Especialista en Navaja &amp; Barba</p>
+            <p class="dossier-text">Perfeccionista en afeitados de doble pase, simetría de mandíbula y cuidado de pieles que se irritan con facilidad tras el rasurado.</p>
+            <button type="button" class="btn-line btn-pick-barber" data-barber="Tomás Vega">Apartar con Tomás</button>
+          </article>
+
+          <article class="dossier-card">
+            <span class="dossier-tag">Sillón III · 7 años de oficio</span>
+            <h3>Álvaro Nolasco</h3>
+            <p class="dossier-specialty">Texturas, Ondulados &amp; Contorno</p>
+            <p class="dossier-text">Experto en cabellos gruesos, ondulados y degradados sutiles de oficina que se integran suavemente con el volumen superior.</p>
+            <button type="button" class="btn-line btn-pick-barber" data-barber="Álvaro Nolasco">Apartar con Álvaro</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASOS DE EXPERIENCIA + ESTADO DE RESERVA EN PÁGINA -->
+    <section id="experiencia" class="ruled-section" aria-labelledby="experiencia-title">
+      <div class="wrapper">
+        <div class="section-intro-row">
+          <p class="section-index">05 · La experiencia</p>
+          <h2 id="experiencia-title" class="editorial-h2">Del primer café al último toque de peine</h2>
+        </div>
+
+        <ol class="ritual-steps">
+          <li>
+            <span class="roman-num">I</span>
+            <h3>Apartas tu bloque</h3>
+            <p>Seleccionas servicio, barbero y horario desde nuestra barra superior o cualquier paquete y recibes tu código de turno.</p>
+          </li>
+          <li>
+            <span class="roman-num">II</span>
+            <h3>Diagnóstico y pausa</h3>
+            <p>Te recibimos con café pasado o agua con hierbabuena, revisamos el crecimiento de tu cabello y definimos proporciones reales.</p>
+          </li>
+          <li>
+            <span class="roman-num">III</span>
+            <h3>Acabado y guía práctica</h3>
+            <p>Cerramos con lavado tibio, toalla refrescante y recomendaciones simples para mantener tu corte impecable en casa.</p>
+          </li>
+        </ol>
+
+        <div id="estado-reserva-panel" class="inline-status-box" aria-live="polite">
+          <div id="inline-empty" class="inline-status-inner">
+            <div>
+              <span class="note-label">Registro de turno</span>
+              <h3>Aún no has apartado un horario</h3>
+              <p>Usa la barra de portada o pulsa el botón para elegir tu servicio y emitir tu comprobante de visita.</p>
+            </div>
+            <button type="button" class="btn-bottle" id="open-modal-inline">Abrir reserva de turno</button>
+          </div>
+
+          <div id="inline-confirmed" class="inline-status-inner inline-status-confirmed" role="status" hidden>
+            <div>
+              <span class="note-label">Último turno emitido · <strong id="inline-code">CT-0000</strong></span>
+              <h3 id="inline-summary-title">—</h3>
+              <p id="inline-summary-meta">—</p>
+            </div>
+            <button type="button" class="btn-line" id="reopen-receipt-btn">Ver comprobante y mensaje</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="ruled-section section-tinted" aria-labelledby="faq-title">
+      <div class="wrapper faq-narrow">
+        <p class="section-index">06 · Preguntas frecuentes</p>
+        <h2 id="faq-title" class="editorial-h2">Detalles antes de tu visita</h2>
+
+        <div class="editorial-faq">
+          <details open>
+            <summary>¿Trabajan solo con cita previa o también por orden de llegada?</summary>
+            <p>Priorizamos las citas reservadas para respetar los tiempos de cada cliente. Si pasas por Barranco y hay un bloque libre, te atendemos con gusto.</p>
+          </details>
+          <details>
+            <summary>¿Qué medios de pago aceptan en el salón?</summary>
+            <p>Aceptamos efectivo, Yape, Plin y todas las tarjetas de débito y crédito al finalizar tu atención. No solicitamos adelanto para agendar.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tiempo debo reservar para la Sesión Completa?</summary>
+            <p>Recomendamos disponer de 80 minutos completos para disfrutar sin apuro del corte a tijera, el ritual de barba a navaja y el lavado relajante.</p>
+          </details>
+          <details>
+            <summary>¿Puedo cambiar mi horario si surge un imprevisto?</summary>
+            <p>Claro. Solo te pedimos avisar con al menos dos horas de anticipación para liberar el sillón y asignarte el siguiente bloque disponible.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="bottle-cta" aria-labelledby="cta-title">
+      <div class="wrapper bottle-cta-inner">
+        <div>
+          <p class="cta-kicker">Barranco · Citas de miércoles a domingo</p>
+          <h2 id="cta-title">Reserva tu próxima sesión en Casa Tijera</h2>
+        </div>
+        <button type="button" class="btn-gold btn-cta-open" id="open-modal-cta">Apartar turno ahora</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="editorial-footer">
+    <div class="wrapper footer-columns">
+      <div>
+        <p class="footer-logo">Casa Tijera</p>
+        <p class="footer-note">Salón de barbería y sastrería capilar de citas pausadas.</p>
+      </div>
+      <div>
+        <p class="footer-label">Salón</p>
+        <p class="footer-note">Jr. Domeyer 218, Barranco, Lima<br>Mié–Dom · 10:00 a 20:00<br>Tel. (01) 555-0176</p>
+      </div>
+      <div>
+        <p class="footer-label">Nota editorial</p>
+        <p class="footer-note">Muestra de portafolio con negocio, tarifas, reseñas y reservas ficticias.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL INTERACTIVO DE CONFIRMACIÓN DE TURNO -->
+  <div id="booking-modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">Casa Tijera · Reserva de salón</p>
+          <h2 id="modal-title">Confirma tu turno</h2>
+        </div>
+        <button type="button" id="modal-close-btn" class="modal-close" aria-label="Cerrar ventana de reserva">×</button>
+      </div>
+
+      <form id="modal-booking-form" class="modal-form" novalidate>
+        <div class="modal-row">
+          <div class="modal-field">
+            <label for="modal-service">Paquete</label>
+            <select id="modal-service" name="service">
+              <option value="Corte Sastrería">Corte Sastrería — S/ 48 (50 min)</option>
+              <option value="Barba a Navaja">Barba a Navaja — S/ 32 (30 min)</option>
+              <option value="Sesión Completa Casa Tijera">Sesión Completa Casa Tijera — S/ 74 (80 min)</option>
+              <option value="Mantenimiento de Contorno">Mantenimiento de Contorno — S/ 24 (20 min)</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="modal-barber">Barbero</label>
+            <select id="modal-barber" name="barber">
+              <option value="Julián Paredes">Julián Paredes</option>
+              <option value="Tomás Vega">Tomás Vega</option>
+              <option value="Álvaro Nolasco">Álvaro Nolasco</option>
+              <option value="Sin preferencia">Sin preferencia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <div class="modal-field">
+            <label for="modal-time">Horario hoy</label>
+            <select id="modal-time" name="time">
+              <option value="10:30">Hoy · 10:30</option>
+              <option value="12:00">Hoy · 12:00</option>
+              <option value="15:00">Hoy · 15:00</option>
+              <option value="17:30">Hoy · 17:30</option>
+              <option value="19:00">Hoy · 19:00</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label for="modal-client-name">Tu nombre</label>
+            <input id="modal-client-name" type="text" autocomplete="name" placeholder="Ej. Alejandro Quiroz" aria-describedby="modal-name-error" required>
+            <p id="modal-name-error" class="modal-error" role="alert" hidden></p>
+          </div>
+        </div>
+
+        <button id="modal-submit-btn" type="submit" class="btn-bottle btn-full">Generar comprobante de turno</button>
+      </form>
+
+      <div id="modal-receipt" class="modal-receipt" role="status" aria-live="polite" hidden>
+        <div class="receipt-top">
+          <div>
+            <span class="note-label">Comprobante confirmado</span>
+            <h3 id="receipt-code">CT-2940</h3>
+          </div>
+          <span class="receipt-pill">Turno apartado</span>
+        </div>
+
+        <dl class="receipt-dl">
+          <div><dt>Cliente</dt><dd id="receipt-client">—</dd></div>
+          <div><dt>Paquete</dt><dd id="receipt-service">—</dd></div>
+          <div><dt>Barbero</dt><dd id="receipt-barber">—</dd></div>
+          <div><dt>Horario</dt><dd id="receipt-time">—</dd></div>
+          <div><dt>Tarifa</dt><dd id="receipt-price">—</dd></div>
+          <div><dt>Dirección</dt><dd>Jr. Domeyer 218, Barranco</dd></div>
+        </dl>
+
+        <div class="receipt-msg-wrap">
+          <p class="receipt-msg-label">Vista previa del mensaje para WhatsApp</p>
+          <pre id="receipt-wa-text" class="receipt-wa-text"></pre>
+          <div class="receipt-actions">
+            <button type="button" id="receipt-copy-btn" class="btn-bottle">Copiar mensaje</button>
+            <button type="button" id="receipt-edit-btn" class="btn-line">Editar o nuevo turno</button>
+          </div>
+          <p id="receipt-copy-status" class="copy-status" role="status" aria-live="polite"></p>
+          <p class="sim-disclaimer">Simulación de portafolio: no envía mensajes a números reales.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

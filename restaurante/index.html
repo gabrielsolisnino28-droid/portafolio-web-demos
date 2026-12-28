@@ -3,249 +3,716 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Brasa Marina — Cevichería y Cocina Peruana Contemporánea (Ejemplo)</title>
-  <meta name="description" content="Cevichería y barra marina peruana con pesca del día, arroces a la brasa y chilcanos artesanales. Reserva de mesa o pedido para llevar.">
+  <title>Brasa Marina — Cevichería y Brasas de Algarrobo en Miraflores</title>
+  <meta name="description" content="Ceviches recién exprimidos, pulpo anticuchero a la brasa de algarrobo y chilcanos helados en Miraflores. Explora nuestra carta con fotos y reserva tu mesa o pedido para recoger.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w, assets/img/hero-restaurante-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
-  <script src="displacement.js" defer></script>
-  <style>
-    :root {
-      --navy: #0b253a;
-      --navy-deep: #071928;
-      --stone: #f6f2ea;
-      --stone-2: #eae2d4;
-      --aji: #c84b31;
-      --gold: #d4a853;
-      --muted: #566470;
-      --line: #d8cebd;
-      --font-serif: "Playfair Display", Georgia, serif;
-      --font-sans: "Karla", system-ui, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--stone); color: var(--navy); line-height: 1.62; overflow-x: clip; }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--aji); outline-offset: 3px; }
-    .container { width: min(100% - 2rem, 1120px); margin-inline: auto; }
-
-    header { background: var(--navy); color: var(--stone); padding: 1.1rem 0; position: sticky; top: 0; z-index: 60; border-bottom: 1px solid rgba(212,168,83,0.28); }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
-    .brand { font-family: var(--font-serif); font-size: clamp(1.12rem, 4vw, 1.85rem); font-weight: 700; letter-spacing: 0.03em; color: var(--stone); white-space: nowrap; }
-    .btn-aji { padding: 0.48rem 0.85rem; background: var(--aji); color: #fff; font-size: 0.78rem; font-weight: 600; border-radius: 4px; white-space: nowrap; }
-    .btn-aji:hover { background: #a83c25; }
-
-    .cover { background: var(--navy); color: var(--stone); padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
-    .cover-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; align-items: center; }
-    .eyebrow { color: var(--gold); font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 0.75rem; }
-    h1 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(2.45rem, 6.5vw, 4.4rem); font-weight: 600; line-height: 1.02; }
-    h1 em { font-style: italic; color: var(--gold); }
-    .cover p { margin: 0 0 1.75rem; color: #c7d5e0; max-width: 48ch; font-size: 0.98rem; }
-    .cover-media { position: relative; aspect-ratio: 16 / 9; border: 1px solid rgba(212,168,83,0.4); overflow: hidden; }
-    .cover-media picture, .cover-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-
-    .carta { padding: clamp(3rem, 6vw, 5rem) 0; }
-    .carta-head { text-align: center; margin-bottom: 2rem; }
-    .carta-head h2 { margin: 0 0 0.45rem; font-family: var(--font-serif); font-size: clamp(2rem, 4.8vw, 3.2rem); }
-    .carta-head p { margin: 0; color: var(--muted); font-size: 0.94rem; }
-
-    .course-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
-    .c-tab { padding: 0.55rem 1.1rem; border: 1px solid var(--line); background: var(--stone-2); font-size: 0.84rem; font-weight: 600; color: var(--navy); }
-    .c-tab.active { background: var(--navy); color: var(--gold); border-color: var(--navy); }
-
-    .menu-paper {
-      background: #fffdf9; border: 1px solid var(--line); padding: clamp(1.35rem, 4vw, 2.75rem);
-      display: grid; grid-template-columns: 1fr; gap: 1.5rem;
-    }
-    .dish { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: 0.95rem; border-bottom: 1px dashed var(--line); }
-    .dish.hidden { display: none; }
-    .dish strong { font-family: var(--font-serif); font-size: 1.25rem; display: block; }
-    .dish span { font-size: 0.85rem; color: var(--muted); }
-    .dish em { font-style: normal; font-weight: 600; color: var(--aji); white-space: nowrap; }
-
-    .provenance { padding: clamp(2.5rem, 5vw, 4rem) 0; background: var(--stone-2); border-block: 1px solid var(--line); }
-    .prov-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; align-items: center; }
-    .prov-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
-    .prov-media picture, .prov-media img { width: 100%; height: 100%; object-fit: cover; }
-
-    footer { background: var(--navy-deep); color: #b9cad6; padding: 2.25rem 0; font-size: 0.84rem; text-align: center; }
-
-    dialog { border: 1px solid var(--gold); background: var(--stone); color: var(--navy); padding: 1.6rem; width: min(92vw, 480px); }
-    dialog::backdrop { background: rgba(7,25,40,0.75); }
-    dialog h3 { margin: 0 0 1rem; font-family: var(--font-serif); font-size: 1.9rem; }
-    .f-row { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.85rem; font-size: 0.84rem; font-weight: 600; }
-    .f-row input, .f-row select { min-height: 44px; padding: 0.55rem 0.75rem; border: 1px solid var(--line); background: #fff; font: inherit; font-weight: 400; }
-    .res-ok { margin-top: 0.85rem; padding: 0.95rem; background: #fff; border-left: 3px solid var(--aji); font-size: 0.88rem; }
-    .res-ok[hidden] { display: none; }
-    button:disabled { opacity: 0.6; cursor: wait; }
-
-    @media (max-width: 420px) {
-      .btn-aji, .c-tab { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
-      .dish { flex-direction: column; gap: 0.35rem; }
-    }
-    @media (min-width: 760px) {
-      .cover-grid { grid-template-columns: 1fr 1.05fr; }
-      .menu-paper { grid-template-columns: repeat(2, 1fr); }
-      .prov-grid { grid-template-columns: 0.9fr 1.1fr; }
-    }
-    @keyframes plateReveal {
-      from { opacity: 0; transform: translate3d(0, 24px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .hero-anim { animation: plateReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .hero-anim-2 { animation-delay: 0.1s; }
-    .hero-anim-3 { animation-delay: 0.2s; }
-    [data-anim] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    [data-anim].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
-    .btn-aji { transition: background-color 200ms ease, transform 200ms ease; }
-    .btn-aji:hover { transform: translate3d(0, -2px, 0); }
-    .c-tab { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
-    .dish { transition: transform 200ms ease, border-color 200ms ease; }
-    .dish:hover { transform: translate3d(4px, 0, 0); border-color: var(--aji); }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      [data-anim] { opacity: 1; transform: none; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w, assets/img/plato-marino-2400.avif 2400w" imagesizes="(max-width: 860px) 100vw, 54vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="#" class="brand">BRASA MARINA</a>
-      <button type="button" class="btn-aji" data-open-res>Reservar / Pedir</button>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="portfolio-bar" role="note">
+    <div class="container portfolio-bar-inner">
+      <span>Muestra de portafolio · Datos, precios y reservas de ejemplo</span>
+      <span>Almuerzos Mar–Dom · 12:00 a 17:00 · Miraflores</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Brasa Marina inicio">
+        <svg class="brand-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <circle cx="14" cy="14" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M7 16.5c2.2-2.4 4.8-2.4 7 0s4.8 2.4 7 0" fill="none" stroke="#B83B2A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M10.5 11.5c1.5-2.8 3.5-4.2 3.5-4.2s2 1.4 3.5 4.2" fill="none" stroke="#C79348" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+        <span>Brasa Marina</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#carta">Carta con fotos</a>
+        <a href="#origen">Pesca y brasa</a>
+        <a href="#resenas">Reseñas</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <button type="button" class="btn btn-primary header-cta" data-open-reserva>
+        Reservar mesa
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="cover">
-      <div class="container cover-grid">
-        <div>
-          <p class="eyebrow hero-anim">Barra marina &amp; brasas de algarrobo</p>
-          <h1 class="hero-anim hero-anim-2">Pesca de la mañana, <em>limón al instante</em> y fuego vivo.</h1>
-          <p class="hero-anim hero-anim-3">Ceviches frescos al momento, pulpo al carbón y arroces norteños servidos frente al malecón. Separa tu mesa para el almuerzo o pide para recoger.</p>
-          <button type="button" class="btn-aji hero-anim hero-anim-3" data-open-res>Reservar mesa o encargo →</button>
-        </div>
-        <div class="cover-media displacement-stage hero-anim hero-anim-2" data-displacement-depth="assets/displacement/hero-restaurante-depth.png" data-displacement-max="24">
-          <picture>
-            <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w, assets/img/hero-restaurante-2400.avif 2400w" sizes="(min-width: 760px) 52vw, 94vw">
-            <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w, assets/img/hero-restaurante-2400.jpg 2400w" sizes="(min-width: 760px) 52vw, 94vw" alt="Ceviche peruano clásico servido en cerámica oscura con leche de tigre, camote glaseado, choclo y cebolla roja" width="1280" height="720" fetchpriority="high" decoding="async">
-          </picture>
-        </div>
-      </div>
-    </section>
-
-    <section class="carta" id="carta" data-anim>
+  <main id="contenido-principal">
+    <!-- PORTADA DE ALTA VISIBILIDAD -->
+    <section id="inicio" class="hero" aria-labelledby="hero-titulo">
       <div class="container">
-        <div class="carta-head">
-          <p class="eyebrow" style="color:var(--aji)">Carta de temporada · Precios de ejemplo</p>
-          <h2>La carta de hoy</h2>
-          <p>Elige una sección para ver los platos y precios referenciales en soles.</p>
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="hero-hours">
+              <span class="dot-live" aria-hidden="true"></span>
+              Abierto Mar–Dom · 12:00 a 17:00 · Calle Esperanza 348, Miraflores
+            </p>
+            <h1 id="hero-titulo">Pesca fresca de la mañana y <em>pulpo a la brasa</em> de algarrobo</h1>
+            <p class="hero-lead">
+              Ceviches cortados al cuchillo, arroces salteados al carbón y chilcanos bien fríos. Mira nuestros platos reales desde aquí y arma tu mesa o pedido para recoger.
+            </p>
+            <div class="hero-actions">
+              <a href="#carta" class="btn btn-primary">Ver carta con fotos</a>
+              <button type="button" class="btn btn-outline" data-open-reserva>Reservar mesa</button>
+            </div>
+            <dl class="hero-facts">
+              <div>
+                <dt>Pesca del día</dt>
+                <dd>Cabrilla, corvina y lenguado</dd>
+              </div>
+              <div>
+                <dt>Al carbón</dt>
+                <dd>Brasa viva de algarrobo</dd>
+              </div>
+              <div>
+                <dt>Recojo ágil</dt>
+                <dd>Listo en 25 minutos</dd>
+              </div>
+            </dl>
+          </div>
+
+          <figure class="hero-stage">
+            <picture>
+              <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w, assets/img/plato-marino-2400.avif 2400w" sizes="(max-width: 860px) 100vw, 54vw">
+              <img src="assets/img/plato-marino-1280.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w, assets/img/plato-marino-2400.jpg 2400w" sizes="(max-width: 860px) 100vw, 54vw" width="1280" height="960" alt="Pulpo anticuchero a la brasa servido con papas doradas y chimichurri de hierbas en Brasa Marina" fetchpriority="high" decoding="async">
+            </picture>
+            <figcaption class="hero-stage-caption">
+              <div>
+                <span class="caption-kicker">Plato de la casa</span>
+                <strong>Pulpo Anticuchero a la Brasa</strong>
+              </div>
+              <span class="caption-price">S/ 54</span>
+            </figcaption>
+          </figure>
         </div>
 
-        <div class="course-tabs" role="tablist">
-          <button type="button" class="c-tab active" data-course="frios">Ceviches &amp; Fríos</button>
-          <button type="button" class="c-tab" data-course="brasa">Brasa &amp; Arroces</button>
-          <button type="button" class="c-tab" data-course="barra">Chilcanos &amp; Bebidas</button>
-        </div>
+        <!-- 3 PLATOS ESTRELLA VISIBLES SIN BAJAR -->
+        <div class="star-strip" aria-label="Platos estrella destacados">
+          <button type="button" class="star-card" data-star-dish="ceviche-clasico">
+            <div class="star-thumb">
+              <picture>
+                <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w" sizes="(max-width: 640px) 34vw, 140px">
+                <img src="assets/img/hero-restaurante-480.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w" sizes="(max-width: 640px) 34vw, 140px" width="1280" height="720" alt="Ceviche Clásico con camote glaseado, choclo y cancha chulpi" decoding="async">
+              </picture>
+            </div>
+            <div class="star-info">
+              <span class="star-tag">Barra fría</span>
+              <strong>Ceviche Clásico</strong>
+              <span class="star-price">S/ 42</span>
+            </div>
+          </button>
 
-        <div class="menu-paper">
-          <div class="dish" data-cat="frios"><div><strong>Ceviche Clásico de Pesca del Día</strong><span>Leche de tigre al momento, camote glaseado y choclo tierno</span></div><em>S/ 42</em></div>
-          <div class="dish" data-cat="frios"><div><strong>Tiradito al Ají Amarillo</strong><span>Láminas frescas, crema suave de ají amarillo y chalaquita</span></div><em>S/ 44</em></div>
-          <div class="dish" data-cat="frios"><div><strong>Causa Acevichada de Langostinos</strong><span>Papa amarilla prensada, palta y salsa acevichada</span></div><em>S/ 36</em></div>
-          <div class="dish" data-cat="frios"><div><strong>Leche de Tigre de la Casa</strong><span>Chicharrón de pota crocante, cebolla roja y cancha</span></div><em>S/ 26</em></div>
+          <button type="button" class="star-card" data-star-dish="pulpo-brasa">
+            <div class="star-thumb">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 640px) 34vw, 140px">
+                <img src="assets/img/plato-marino-480.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 640px) 34vw, 140px" width="1280" height="960" alt="Pulpo a la Brasa con papas doradas y chimichurri" decoding="async">
+              </picture>
+            </div>
+            <div class="star-info">
+              <span class="star-tag">Al carbón</span>
+              <strong>Pulpo a la Brasa</strong>
+              <span class="star-price">S/ 54</span>
+            </div>
+          </button>
 
-          <div class="dish hidden" data-cat="brasa"><div><strong>Arroz con Mariscos al Carbón</strong><span>Sofrito norteño, toque ahumado y salsa criolla</span></div><em>S/ 48</em></div>
-          <div class="dish hidden" data-cat="brasa"><div><strong>Pulpo Anticuchero a la Brasa</strong><span>Papas doradas, chimichurri de huacatay y choclo</span></div><em>S/ 54</em></div>
-          <div class="dish hidden" data-cat="brasa"><div><strong>Tacu Tacu con Lomo Saltado</strong><span>Frijol canario crocante y jugoso salteado al wok</span></div><em>S/ 49</em></div>
-          <div class="dish hidden" data-cat="brasa"><div><strong>Chicharrón Mixto Marino</strong><span>Pescado, calamar y yuca dorada con tártara casera</span></div><em>S/ 46</em></div>
-
-          <div class="dish hidden" data-cat="barra"><div><strong>Chilcano de Maracuyá &amp; Kion</strong><span>Pisco quebranta, ginger ale y limón recién exprimido</span></div><em>S/ 24</em></div>
-          <div class="dish hidden" data-cat="barra"><div><strong>Pisco Sour Clásico</strong><span>Preparado en coctelera con amargo de angostura</span></div><em>S/ 26</em></div>
-          <div class="dish hidden" data-cat="barra"><div><strong>Jarra de Chicha Morada (1 L)</strong><span>Maíz morado, piña, canela y clavo de olor</span></div><em>S/ 18</em></div>
-          <div class="dish hidden" data-cat="barra"><div><strong>Limonada con Hierbabuena</strong><span>Refrescante, preparada al momento</span></div><em>S/ 12</em></div>
+          <button type="button" class="star-card" data-star-dish="chilcano-maracuya">
+            <div class="star-thumb">
+              <picture>
+                <source type="image/avif" srcset="../bodega/assets/img/prod-bebidas-480.avif 480w, ../bodega/assets/img/prod-bebidas-1280.avif 1280w" sizes="(max-width: 640px) 34vw, 140px">
+                <img src="../bodega/assets/img/prod-bebidas-480.jpg" srcset="../bodega/assets/img/prod-bebidas-480.jpg 480w, ../bodega/assets/img/prod-bebidas-1280.jpg 1280w" sizes="(max-width: 640px) 34vw, 140px" width="1280" height="960" alt="Chilcano helado de maracuyá y limón con hierbabuena" decoding="async">
+              </picture>
+            </div>
+            <div class="star-info">
+              <span class="star-tag">Barra</span>
+              <strong>Chilcano &amp; Barra Fría</strong>
+              <span class="star-price">S/ 24</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
 
-    <section class="provenance" data-anim>
-      <div class="container prov-grid">
-        <div class="prov-media displacement-stage" data-displacement-depth="assets/displacement/plato-marino-depth.png" data-displacement-max="24">
-          <picture>
-            <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w, assets/img/plato-marino-2400.avif 2400w" sizes="(min-width: 760px) 42vw, 94vw">
-            <img src="assets/img/plato-marino-1280.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w, assets/img/plato-marino-2400.jpg 2400w" sizes="(min-width: 760px) 42vw, 94vw" alt="Pulpo anticuchero a la brasa servido con papas andinas doradas y chimichurri de hierbas" width="1280" height="960" loading="lazy" decoding="async">
-          </picture>
+    <!-- CARTA VISUAL RICA EN FOTOGRAFÍAS -->
+    <section id="carta" class="carta-section" aria-labelledby="carta-titulo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Nuestra carta de almuerzo</p>
+            <h2 id="carta-titulo">12 platos fotografiados para elegir sin dudas</h2>
+          </div>
+          <p class="section-intro">
+            Filtra por categoría, amplía cualquier fotografía o añade tus favoritos a la reserva para tenerlos listos al llegar.
+          </p>
         </div>
+
+        <div class="carta-controls">
+          <div class="filter-group" role="tablist" aria-label="Filtrar carta por categoría">
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="todos">Todos (12)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ceviches">Ceviches y Fríos (4)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="brasas">Brasas y Arroces (4)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="bebidas">Bebidas (4)</button>
+          </div>
+
+          <div class="search-wrap">
+            <label for="buscador-carta" class="sr-only">Buscar plato por nombre</label>
+            <input id="buscador-carta" type="search" placeholder="Buscar ceviche, pulpo, chilcano..." autocomplete="off">
+            <button type="button" class="search-clear" id="limpiar-busqueda" hidden aria-label="Limpiar búsqueda">&times;</button>
+          </div>
+        </div>
+
+        <p class="carta-status" id="carta-contador" aria-live="polite">Mostrando 12 platos disponibles hoy</p>
+
+        <div class="menu-grid" id="menu-grid">
+          <!-- CEVICHES Y FRÍOS -->
+          <article class="dish-card" data-category="ceviches" data-dish-id="ceviche-clasico" data-title="Ceviche Clásico de Pesca del Día" data-price="42" data-img-avif="assets/img/hero-restaurante-1280.avif" data-img-jpg="assets/img/hero-restaurante-1280.jpg" data-desc="Cortes firmes de pesca blanca del día, limón norteño exprimido al momento, ají limo, cebolla roja, choclo serrano, cancha chulpi y camote glaseado.">
+            <div class="dish-media">
+              <picture>
+                <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="720" alt="Ceviche Clásico de Pesca del Día en plato de cerámica oscura con camote y choclo" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Ceviches y Fríos</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Ceviche Clásico de Pesca del Día</h3>
+                <span class="dish-price">S/ 42</span>
+              </div>
+              <p>Pesca blanca fresca cortada en cubos firmes, limón norteño recién exprimido, ají limo, choclo tierno, cancha crocante y camote glaseado.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="ceviches" data-dish-id="tiradito-aji" data-title="Tiradito al Ají Amarillo" data-price="44" data-img-avif="assets/img/hero-restaurante-1280.avif" data-img-jpg="assets/img/hero-restaurante-1280.jpg" data-desc="Láminas finas de pescado blanco bañadas en crema tibia de ají amarillo soasado, toque de limón, aceite de oliva y choclo dulce.">
+            <div class="dish-media crop-right">
+              <picture>
+                <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="720" alt="Tiradito al Ají Amarillo con láminas de pesca fresca y guarnición criolla" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Ceviches y Fríos</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Tiradito al Ají Amarillo</h3>
+                <span class="dish-price">S/ 44</span>
+              </div>
+              <p>Láminas delgadas de pesca del día en crema sedosa de ají amarillo, chorrito de limón verde, chalaquita fina y granos de choclo.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="ceviches" data-dish-id="causa-acevichada" data-title="Causa Acevichada de Langostinos" data-price="36" data-img-avif="../bodega/assets/img/prod-frescos-1280.avif" data-img-jpg="../bodega/assets/img/prod-frescos-1280.jpg" data-desc="Papa amarilla prensada con limón y ají amarillo, palta cremosa de estación, langostinos saltados y salsa acevichada de la casa.">
+            <div class="dish-media">
+              <picture>
+                <source type="image/avif" srcset="../bodega/assets/img/prod-frescos-480.avif 480w, ../bodega/assets/img/prod-frescos-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="../bodega/assets/img/prod-frescos-1280.jpg" srcset="../bodega/assets/img/prod-frescos-480.jpg 480w, ../bodega/assets/img/prod-frescos-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Insumos frescos de palta madura, limón y brotes para la Causa Acevichada de Langostinos" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Ceviches y Fríos</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Causa Acevichada de Langostinos</h3>
+                <span class="dish-price">S/ 36</span>
+              </div>
+              <p>Masa suave de papa amarilla con palta madura, coronada con langostinos jugosos y nuestra salsa acevichada ligeramente picante.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="ceviches" data-dish-id="leche-tigre" data-title="Leche de Tigre de la Casa" data-price="26" data-img-avif="assets/img/hero-restaurante-1280.avif" data-img-jpg="assets/img/hero-restaurante-1280.jpg" data-desc="Concentrado frío de pescado, apio, kion y ají limo servido con trozos de pesca fresca, chicharrón de pota y cancha chulpi.">
+            <div class="dish-media crop-left">
+              <picture>
+                <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="720" alt="Leche de Tigre de la Casa con pesca fresca, ají limo y cancha chulpi" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Ceviches y Fríos</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Leche de Tigre de la Casa</h3>
+                <span class="dish-price">S/ 26</span>
+              </div>
+              <p>Bien helada y levantamuertos: fondo fresco de pescado con toque de rocoto, tropezones de pesca del día y chicharrón crocante encima.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- BRASAS Y ARROCES -->
+          <article class="dish-card" data-category="brasas" data-dish-id="arroz-mariscos" data-title="Arroz con Mariscos al Carbón" data-price="48" data-img-avif="assets/img/plato-marino-1280.avif" data-img-jpg="assets/img/plato-marino-1280.jpg" data-desc="Arroz norteño en aderezo de ají panca y coral de mariscos, terminado al fuego de algarrobo con conchas, calamar, langostinos y sarsa criolla.">
+            <div class="dish-media crop-left">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="assets/img/plato-marino-1280.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Arroz con Mariscos al Carbón con mariscos dorados a la brasa y hierbas frescas" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Brasas y Arroces</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Arroz con Mariscos al Carbón</h3>
+                <span class="dish-price">S/ 48</span>
+              </div>
+              <p>Meloso y ligeramente ahumado a la brasa, con aderezo de madre marina, calamar tierno, langostinos y sarsa criolla fresca.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="brasas" data-dish-id="pulpo-brasa" data-title="Pulpo Anticuchero a la Brasa" data-price="54" data-img-avif="assets/img/plato-marino-1280.avif" data-img-jpg="assets/img/plato-marino-1280.jpg" data-desc="Tentáculos de pulpo tiernizados y sellados sobre carbón de algarrobo con aderezo anticuchero, papas nativas doradas y chimichurri de culantro.">
+            <div class="dish-media">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="assets/img/plato-marino-1280.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Pulpo Anticuchero a la Brasa con papas nativas doradas y chimichurri" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Brasas y Arroces</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Pulpo Anticuchero a la Brasa</h3>
+                <span class="dish-price">S/ 54</span>
+              </div>
+              <p>Nuestro favorito de parrilla: pulpo suave por dentro y crujiente por fuera, glaseado en ají panca y acompañado de papas doradas.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="brasas" data-dish-id="tacu-tacu" data-title="Tacu Tacu con Lomo Saltado" data-price="49" data-img-avif="assets/img/plato-marino-1280.avif" data-img-jpg="assets/img/plato-marino-1280.jpg" data-desc="Tacu tacu crocante de frejol canario bañado con jugoso lomo fino saltado al wok, tomate, cebolla roja y culantro fresco.">
+            <div class="dish-media crop-right">
+              <picture>
+                <source type="image/avif" srcset="assets/img/plato-marino-480.avif 480w, assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="assets/img/plato-marino-1280.jpg" srcset="assets/img/plato-marino-480.jpg 480w, assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Tacu Tacu dorado servido al calor de la cocina con guarnición de hierbas" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Brasas y Arroces</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Tacu Tacu con Lomo Saltado</h3>
+                <span class="dish-price">S/ 49</span>
+              </div>
+              <p>Dorado por fuera y cremoso por dentro, coronado con lomo fino flameado al wok, cebolla crocante y jugo criollo.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="brasas" data-dish-id="chicharron-mixto" data-title="Chicharrón Mixto Marino" data-price="46" data-img-avif="../bodega/assets/img/prod-frescos-1280.avif" data-img-jpg="../bodega/assets/img/prod-frescos-1280.jpg" data-desc="Trozos de pescado blanco, aros de calamar y langostinos en rebozado ligero, servidos con yuca frita, sarsa criolla y tártara casera.">
+            <div class="dish-media crop-right">
+              <picture>
+                <source type="image/avif" srcset="../bodega/assets/img/prod-frescos-480.avif 480w, ../bodega/assets/img/prod-frescos-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="../bodega/assets/img/prod-frescos-1280.jpg" srcset="../bodega/assets/img/prod-frescos-480.jpg 480w, ../bodega/assets/img/prod-frescos-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Limones frescos y vegetales seleccionados para acompañar el Chicharrón Mixto Marino" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Brasas y Arroces</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Chicharrón Mixto Marino</h3>
+                <span class="dish-price">S/ 46</span>
+              </div>
+              <p>Pescado fresco, calamar y langostinos crocantes sin exceso de grasa, con yucas doradas, tártara de la casa y sarsa de cebolla.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- BEBIDAS -->
+          <article class="dish-card" data-category="bebidas" data-dish-id="chilcano-maracuya" data-title="Chilcano de Maracuyá & Kion" data-price="24" data-img-avif="../bodega/assets/img/prod-bebidas-1280.avif" data-img-jpg="../bodega/assets/img/prod-bebidas-1280.jpg" data-desc="Pisco quebranta artesanal macerado con kion fresco, pulpa natural de maracuyá, jugo de limón, ginger ale helado y hojas de hierbabuena.">
+            <div class="dish-media">
+              <picture>
+                <source type="image/avif" srcset="../bodega/assets/img/prod-bebidas-480.avif 480w, ../bodega/assets/img/prod-bebidas-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="../bodega/assets/img/prod-bebidas-1280.jpg" srcset="../bodega/assets/img/prod-bebidas-480.jpg 480w, ../bodega/assets/img/prod-bebidas-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Chilcano de Maracuyá y Kion servido bien frío con hierbabuena y cítricos" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Bebidas</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Chilcano de Maracuyá &amp; Kion</h3>
+                <span class="dish-price">S/ 24</span>
+              </div>
+              <p>Pisco quebranta con macerado casero de kion, pulpa fresca de maracuyá, gotas de amargo y abundante hielo cristalino.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="bebidas" data-dish-id="pisco-sour" data-title="Pisco Sour Clásico" data-price="26" data-img-avif="../cafeteria/assets/img/menu-cold-brew-1280.avif" data-img-jpg="../cafeteria/assets/img/menu-cold-brew-1280.jpg" data-desc="Batido al momento con pisco quebranta de Ica, limón recién exprimido, jarabe de goma casero y gotas de amargo de angostura.">
+            <div class="dish-media">
+              <picture>
+                <source type="image/avif" srcset="../cafeteria/assets/img/menu-cold-brew-480.avif 480w, ../cafeteria/assets/img/menu-cold-brew-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="../cafeteria/assets/img/menu-cold-brew-1280.jpg" srcset="../cafeteria/assets/img/menu-cold-brew-480.jpg 480w, ../cafeteria/assets/img/menu-cold-brew-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Bebida artesanal de barra fría con rodaja cítrica y hielo" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Bebidas</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Pisco Sour Clásico</h3>
+                <span class="dish-price">S/ 26</span>
+              </div>
+              <p>Receta equilibrada con pisco puro quebranta, limón verde de primera exprimida y espuma firme perfumada con angostura.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="bebidas" data-dish-id="chicha-morada" data-title="Jarra de Chicha Morada 1 L" data-price="18" data-img-avif="../cafeteria/assets/img/menu-cold-brew-1280.avif" data-img-jpg="../cafeteria/assets/img/menu-cold-brew-1280.jpg" data-desc="Cocción lenta de maíz morado serrano con cáscara de piña, manzana, canela entera y clavo de olor, endulzada al punto y con limón fresco.">
+            <div class="dish-media crop-left">
+              <picture>
+                <source type="image/avif" srcset="../cafeteria/assets/img/menu-cold-brew-480.avif 480w, ../cafeteria/assets/img/menu-cold-brew-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="../cafeteria/assets/img/menu-cold-brew-1280.jpg" srcset="../cafeteria/assets/img/menu-cold-brew-480.jpg 480w, ../cafeteria/assets/img/menu-cold-brew-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Bebida helada de maíz morado y cítricos lista para compartir en mesa" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Bebidas</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Jarra de Chicha Morada 1 L</h3>
+                <span class="dish-price">S/ 18</span>
+              </div>
+              <p>Hervida cada mañana con maíz morado, piña madura, canela y clavo; ideal para acompañar platos a la brasa y ceviches en familia.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-category="bebidas" data-dish-id="limonada-hierbabuena" data-title="Limonada con Hierbabuena" data-price="12" data-img-avif="../bodega/assets/img/prod-bebidas-1280.avif" data-img-jpg="../bodega/assets/img/prod-bebidas-1280.jpg" data-desc="Vaso generoso de limonada recién exprimida con hojas frescas de hierbabuena machacadas ligeramente y hielo frappé.">
+            <div class="dish-media crop-right">
+              <picture>
+                <source type="image/avif" srcset="../bodega/assets/img/prod-bebidas-480.avif 480w, ../bodega/assets/img/prod-bebidas-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw">
+                <img src="../bodega/assets/img/prod-bebidas-1280.jpg" srcset="../bodega/assets/img/prod-bebidas-480.jpg 480w, ../bodega/assets/img/prod-bebidas-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" width="1280" height="960" alt="Limonada helada con hojas frescas de hierbabuena y rodajas de limón" loading="lazy" decoding="async">
+              </picture>
+              <span class="dish-cat">Bebidas</span>
+            </div>
+            <div class="dish-body">
+              <div class="dish-head">
+                <h3>Limonada con Hierbabuena</h3>
+                <span class="dish-price">S/ 12</span>
+              </div>
+              <p>Refrescante, aromática y preparada al instante con limones recién cortados y hojas de hierbabuena de huerto.</p>
+              <div class="dish-actions">
+                <button type="button" class="btn-ghost" data-zoom-dish>Ampliar foto</button>
+                <button type="button" class="btn-add" data-add-dish>+ Pre-ordenar</button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="empty-carta" hidden>
+          <p class="empty-title">No encontramos ese plato hoy</p>
+          <p>Prueba con otro nombre o vuelve a ver toda nuestra carta marina.</p>
+          <button type="button" class="btn btn-primary" id="reset-filtros">Mostrar toda la carta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS DE CLIENTES -->
+    <section id="resenas" class="reviews-section" aria-labelledby="resenas-titulo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Quienes ya almorzaron aquí</p>
+            <h2 id="resenas-titulo">Mesas que vuelven cada fin de semana</h2>
+          </div>
+          <div class="rating-pill" aria-label="Calificación promedio 4.9 de 5">
+            <strong>4.9 / 5</strong>
+            <span>Basado en 340 mesas atendidas</span>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <p>“El pulpo a la brasa llega suavísimo y con ese aroma a carbón de algarrobo que no se encuentra fácil. Pedimos el ceviche clásico al centro y todo salió rapidísimo.”</p>
+            <footer>
+              <strong>Valeria Mendoza</strong>
+              <span>Almuerzo familiar · Sábado</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <p>“Me encanta poder ver los platos con fotos claras antes de venir y pre-ordenar para recoger. En 25 minutos ya tenía el arroz con mariscos caliente y la leche de tigre helada.”</p>
+            <footer>
+              <strong>Renzo Saldarriaga</strong>
+              <span>Pedido para recoger · Jueves</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-card">
+            <p>“El chilcano de maracuyá con kion y el tiradito al ají amarillo hacen la dupla perfecta. Excelente trato en salón y porciones generosas.”</p>
+            <footer>
+              <strong>Claudia Huamán</strong>
+              <span>Mesa en salón · Domingo</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESCA DEL DÍA Y BRASA DE ALGARROBO -->
+    <section id="origen" class="origin-section" aria-labelledby="origen-titulo">
+      <div class="container origin-grid">
+        <div class="origin-photos">
+          <figure class="origin-photo-main">
+            <picture>
+              <source type="image/avif" srcset="../bodega/assets/img/prod-frescos-480.avif 480w, ../bodega/assets/img/prod-frescos-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 44vw">
+              <img src="../bodega/assets/img/prod-frescos-1280.jpg" srcset="../bodega/assets/img/prod-frescos-480.jpg 480w, ../bodega/assets/img/prod-frescos-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 44vw" width="1280" height="960" alt="Limones frescos, paltas maduras y vegetales seleccionados en la cocina de Brasa Marina" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+          <figure class="origin-photo-inset">
+            <picture>
+              <source type="image/avif" srcset="assets/img/hero-restaurante-480.avif 480w, assets/img/hero-restaurante-1280.avif 1280w" sizes="(max-width: 860px) 70vw, 24vw">
+              <img src="assets/img/hero-restaurante-1280.jpg" srcset="assets/img/hero-restaurante-480.jpg 480w, assets/img/hero-restaurante-1280.jpg 1280w" sizes="(max-width: 860px) 70vw, 24vw" width="1280" height="720" alt="Ceviche recién mezclado al momento de salir a la mesa" loading="lazy" decoding="async">
+            </picture>
+          </figure>
+        </div>
+
+        <div class="origin-copy">
+          <p class="eyebrow">Sin atajos en cocina</p>
+          <h2 id="origen-titulo">Por qué el ceviche no espera y la brasa se prende a las once</h2>
+          <p>
+            Muchos lugares guardan el pescado ya marinado o recalientan los arroces. Aquí preferimos cerrar a las 5:00 p.m. y trabajar solo con pesca que llega de madrugada desde terminales artesanales.
+          </p>
+          <ul class="origin-list">
+            <li>
+              <strong>Limón exprimido al instante</strong>
+              <span>Cada plato frío se mezcla cuando entra tu comanda para conservar la textura firme del pescado.</span>
+            </li>
+            <li>
+              <strong>Carbón real de algarrobo</strong>
+              <span>El pulpo y los arroces pasan por fuego vivo para lograr ese sello ahumado limpio y sabroso.</span>
+            </li>
+            <li>
+              <strong>Empaque térmico para recoger</strong>
+              <span>Si pides para llevar, la leche de tigre y la cancha viajan separadas para que todo llegue en su punto.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="steps-section" aria-labelledby="pasos-titulo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Sin colas innecesarias</p>
+            <h2 id="pasos-titulo">Cómo funciona tu visita o recojo</h2>
+          </div>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>Elige tus platos viendo las fotos</h3>
+            <p>Explora los 12 platos de la carta y pulsa <strong>+ Pre-ordenar</strong> si deseas adelantar tu pedido o simplemente reserva tu mesa.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>Escoge horario y modalidad</h3>
+            <p>Indica si vienes en pareja, con mesa familiar de hasta 8 personas o si pasarás a recoger tu almuerzo por barra.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>Recibe tu código de reserva</h3>
+            <p>Te generamos un comprobante con código inmediato y el mensaje listo para copiar y confirmar tu llegada.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="faq-section" aria-labelledby="faq-titulo">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Dudas comunes</p>
+          <h2 id="faq-titulo">Preguntas frecuentes antes de venir</h2>
+          <p>Todo lo que necesitas saber sobre horarios, niveles de picante, niños y recojo en local.</p>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>¿Puedo pedir el ceviche sin picante o aparte?</summary>
+            <p>Sí. Trabajamos cuatro niveles: sin picante, suave, clásico y bien picante. También podemos enviar el ají limo aparte en tu plato o pedido para recoger.</p>
+          </details>
+          <details>
+            <summary>¿Qué pescados usan en el ceviche y tiradito?</summary>
+            <p>Depende de la llegada de la mañana: usualmente cabrilla, corvina, ojo de uva o lenguado. Al confirmar te indicamos la pesca disponible del día.</p>
+          </details>
+          <details>
+            <summary>¿Tienen opciones para quienes no comen mariscos?</summary>
+            <p>Claro. El Tacu Tacu con Lomo Saltado sale de parrilla aparte y también preparamos causa de palta y porciones suaves para niños.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto tiempo guardan la reserva de mesa?</summary>
+            <p>Guardamos tu mesa por 15 minutos desde la hora elegida. Si necesitas mover el turno, solo avisas con tu código de reserva.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-banner" aria-labelledby="cta-titulo">
+      <div class="container cta-inner">
         <div>
-          <p class="eyebrow" style="color:var(--aji)">Origen costero (ejemplo)</p>
-          <h2 style="font-family:var(--font-serif);font-size:clamp(1.9rem,4vw,2.8rem);margin:0 0 0.75rem">Del terminal pesquero directo a tu plato.</h2>
-          <p style="margin:0 0 1.25rem;color:var(--muted)">Seleccionamos lotes frescos cada madrugada, ajíes aromáticos y brasas de algarrobo para almuerzos en familia o en barra.</p>
-          <button type="button" class="btn-aji" data-open-res>Reservar mesa hoy</button>
+          <p class="eyebrow eyebrow-light">Almuerzos de martes a domingo</p>
+          <h2 id="cta-titulo">Asegura tu mesa o deja tu pedido listo para recoger</h2>
+          <p>Calle Esperanza 348, Miraflores · Teléfono referencial (01) 555-0142</p>
         </div>
+        <button type="button" class="btn btn-gold" data-open-reserva>Reservar o pre-ordenar ahora</button>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">BRASA MARINA · MUESTRA DE PORTAFOLIO · MAR–DOM 12:00–17:00 · MALECÓN SUR 310 (EJEMPLO).</div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">Brasa Marina</strong>
+        <p>Calle Esperanza 348, Miraflores, Lima · Mar–Dom 12:00 a 17:00 · (01) 555-0142</p>
+      </div>
+      <p class="footer-note">Sitio de muestra de portafolio con datos, precios y reservas simuladas. Ningún formulario contacta números reales.</p>
+    </div>
   </footer>
 
-  <dialog id="res-dlg">
-    <h3>Reserva o pedido</h3>
-    <form id="res-form">
-      <div class="f-row"><label for="r-mode">Modalidad</label><select id="r-mode"><option>Mesa en salón (2–4 personas)</option><option>Mesa familiar (5–8 personas)</option><option>Pedido para recoger</option></select></div>
-      <div class="f-row"><label for="r-time">Hora de almuerzo</label><select id="r-time"><option>12:30 p.m.</option><option>01:30 p.m.</option><option>02:30 p.m.</option><option>03:30 p.m.</option></select></div>
-      <div class="f-row"><label for="r-name">Nombre (ejemplo)</label><input id="r-name" type="text" placeholder="Ej. Ricardo Peña" required></div>
-      <button type="submit" class="btn-aji" style="width:100%">Confirmar reserva (ejemplo)</button>
-      <button type="button" id="r-close" style="width:100%;margin-top:0.5rem;padding:0.45rem;color:var(--muted)">Cerrar</button>
-    </form>
-    <div class="res-ok" id="r-ok" role="status" aria-live="polite" hidden></div>
+  <!-- BARRA RÁPIDA INFERIOR -->
+  <aside class="quick-bar" aria-label="Acceso rápido a carta y reserva">
+    <div class="container quick-bar-inner">
+      <a href="#carta" class="quick-link">Ver carta (12)</a>
+      <div class="quick-summary" aria-live="polite">
+        <span id="quick-count">0 platos elegidos</span>
+        <strong id="quick-total">S/ 0</strong>
+      </div>
+      <button type="button" class="btn btn-primary quick-cta" data-open-reserva>Reservar / Pedir</button>
+    </div>
+  </aside>
+
+  <!-- VISOR AMPLIADO DE FOTO (LIGHTBOX) -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" aria-labelledby="lightbox-titulo">
+    <div class="lightbox-card">
+      <div class="lightbox-top">
+        <span id="lightbox-cat" class="dish-cat-inline"></span>
+        <button type="button" class="icon-close" id="cerrar-lightbox" aria-label="Cerrar foto ampliada">&times;</button>
+      </div>
+      <div class="lightbox-frame">
+        <picture>
+          <source id="lightbox-avif" type="image/avif" srcset="assets/img/plato-marino-1280.avif">
+          <img id="lightbox-img" src="assets/img/plato-marino-1280.jpg" width="1280" height="960" alt="" decoding="async">
+        </picture>
+      </div>
+      <div class="lightbox-info">
+        <div class="lightbox-head">
+          <h3 id="lightbox-titulo"></h3>
+          <span id="lightbox-precio" class="dish-price"></span>
+        </div>
+        <p id="lightbox-desc"></p>
+        <div class="lightbox-actions">
+          <div class="lightbox-nav">
+            <button type="button" class="btn-ghost" id="lightbox-prev" aria-label="Plato anterior">&larr; Anterior</button>
+            <button type="button" class="btn-ghost" id="lightbox-next" aria-label="Plato siguiente">Siguiente &rarr;</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="lightbox-add">+ Pre-ordenar plato</button>
+        </div>
+      </div>
+    </div>
   </dialog>
 
-  <script>
-    (() => {
-      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      const dlg = document.getElementById("res-dlg");
-      const rOk = document.getElementById("r-ok");
+  <!-- MODAL DE RESERVA Y PEDIDO -->
+  <dialog id="reserva-dialog" class="reserva-dialog" aria-labelledby="reserva-titulo">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Reserva o recojo en barra</p>
+        <h3 id="reserva-titulo">Organiza tu almuerzo en Brasa Marina</h3>
+      </div>
+      <button type="button" class="icon-close" id="cerrar-reserva" aria-label="Cerrar ventana de reserva">&times;</button>
+    </div>
 
-      document.querySelectorAll(".c-tab").forEach((t) => {
-        t.addEventListener("click", () => {
-          const c = t.dataset.course;
-          document.querySelectorAll(".c-tab").forEach((x) => x.classList.toggle("active", x === t));
-          document.querySelectorAll(".dish").forEach((d) => d.classList.toggle("hidden", d.dataset.cat !== c));
-        });
-      });
+    <div class="preorder-box" aria-live="polite">
+      <div class="preorder-head">
+        <strong>Platos pre-seleccionados</strong>
+        <span id="modal-subtotal">S/ 0</span>
+      </div>
+      <p id="preorder-empty" class="preorder-empty">Aún no sumaste platos. Puedes reservar solo tu mesa o añadir platos desde la carta.</p>
+      <ul id="preorder-list" class="preorder-list" hidden></ul>
+    </div>
 
-      document.querySelectorAll("[data-open-res]").forEach((b) => b.addEventListener("click", () => { rOk.hidden = true; dlg.showModal(); }));
-      document.getElementById("r-close").addEventListener("click", () => dlg.close());
-      const resForm = document.getElementById("res-form");
-      resForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const submitBtn = resForm.querySelector('button[type="submit"]');
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
-        const code = `BM-${Math.floor(1000 + Math.random() * 9000)}`;
-        const who = document.getElementById("r-name").value.trim();
-        const mode = document.getElementById("r-mode").value;
-        const time = document.getElementById("r-time").value;
-        const msg = `Hola Brasa Marina (ejemplo), soy ${who}. Reservo: ${mode} a las ${time}. Código: ${code}.`;
-        rOk.innerHTML = `<strong>Reserva registrada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(mode)} (${escapeHtml(time)}).<br><a href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:var(--aji);font-weight:700;text-decoration:underline">Enviar por WhatsApp →</a>`;
-        rOk.hidden = false;
-        setTimeout(() => {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
-        }, 250);
-      });
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-        }, { threshold: 0.12 });
-        document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
-      } else {
-        document.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("is-in"));
-      }
-    })();
-  </script>
+    <form id="reserva-form" novalidate>
+      <div class="form-row">
+        <label for="res-modalidad">Modalidad</label>
+        <select id="res-modalidad" name="modalidad">
+          <option value="Mesa en salón 2–4 personas">Mesa en salón 2–4 personas</option>
+          <option value="Mesa familiar 5–8 personas">Mesa familiar 5–8 personas</option>
+          <option value="Pedido para recoger">Pedido para recoger</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="res-hora">Hora de almuerzo</label>
+        <select id="res-hora" name="hora">
+          <option value="12:30 p.m.">12:30 p.m.</option>
+          <option value="01:30 p.m.">01:30 p.m.</option>
+          <option value="02:30 p.m.">02:30 p.m.</option>
+          <option value="03:30 p.m.">03:30 p.m.</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label for="res-nombre">Nombre del comensal</label>
+        <input id="res-nombre" name="nombre" type="text" placeholder="Ej. Camila Paredes" autocomplete="name" required aria-describedby="res-error">
+        <span id="res-error" class="field-error" role="alert" hidden></span>
+      </div>
+
+      <div class="form-row">
+        <label for="res-notas">Nota para cocina (opcional)</label>
+        <input id="res-notas" name="notas" type="text" placeholder="Ej. Ceviche poco picante, silla para niño">
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full" id="btn-confirmar-res">Generar reserva</button>
+    </form>
+
+    <div id="reserva-comprobante" class="receipt-box" role="status" aria-live="polite" hidden>
+      <div class="receipt-top">
+        <span>Comprobante generado</span>
+        <strong id="receipt-code">BM-0000</strong>
+      </div>
+      <p id="receipt-summary"></p>
+      <label class="preview-label" for="whatsapp-preview">Mensaje listo para WhatsApp:</label>
+      <textarea id="whatsapp-preview" class="whatsapp-preview" readonly rows="5"></textarea>
+      <div class="receipt-actions">
+        <button type="button" class="btn btn-primary" id="btn-copiar-msg">Copiar mensaje</button>
+        <button type="button" class="btn btn-outline" id="btn-nueva-res">Hacer otra reserva</button>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      <p class="sim-disclaimer">Simulación de portafolio: no envía mensajes a números reales.</p>
+    </div>
+  </dialog>
 </body>
 </html>

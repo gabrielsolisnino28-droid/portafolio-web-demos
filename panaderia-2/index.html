@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masa Madre La Molino · Panadería Artesanal en Miraflores, Lima</title>
+  <meta name="description" content="Panadería artesanal de fermentación lenta en Miraflores, Lima. Hogazas de masa madre, bollería hojaldrada y sándwiches de mostrador en tres horneadas diarias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Franja discreta superior -->
+  <div class="portfolio-strip" role="note">
+    <div class="container portfolio-strip__inner">
+      <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+      <span class="portfolio-strip__loc">Calle General Suárez 418, Miraflores · Lima</span>
+    </div>
+  </div>
+
+  <!-- Cabecera editorial -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Masa Madre La Molino, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="18" r="16" stroke-dasharray="2 2"/>
+            <path d="M18 28V9"/>
+            <path d="M18 13c-3.5-1.5-5-4-4-6.5 2.5.5 4 2.5 4 6.5Z"/>
+            <path d="M18 13c3.5-1.5 5-4 4-6.5-2.5.5-4 2.5-4 6.5Z"/>
+            <path d="M18 19c-4-1.2-5.5-3.5-4.8-6 2.6.6 4.2 2.6 4.8 6Z"/>
+            <path d="M18 19c4-1.2 5.5-3.5 4.8-6-2.6.6-4.2 2.6-4.8 6Z"/>
+            <path d="M18 24.5c-3.5-1-5-3-4.3-5.2 2.3.5 3.8 2.2 4.3 5.2Z"/>
+            <path d="M18 24.5c3.5-1 5-3 4.3-5.2-2.3.5-3.8 2.2-4.3 5.2Z"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Masa Madre La Molino</span>
+          <span class="brand__sub">Obrador de fermentación lenta · Miraflores</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#horneadas">Pizarra del día</a>
+        <a href="#harinas">Harinas</a>
+        <a href="#como-funciona">Cómo recoger</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="header-bag-link" href="#bolsa-reserva" aria-label="Ir a tu bolsa de reserva">
+        <span>Tu bolsa</span>
+        <span class="header-bag-link__count" id="header-bag-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO: Estilo afiche artesanal + Pizarra Horneadas de hoy -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero__grid">
+        <div class="hero__editorial">
+          <div class="hero__kicker">
+            <span>Obrador abierto · Mar a Dom</span>
+            <span aria-hidden="true">·</span>
+            <span>Fermentación de 28 horas</span>
+          </div>
+
+          <h1 id="hero-titulo" class="hero__title">
+            Pan de corteza viva, horneado en tres tandas cada día.
+          </h1>
+
+          <p class="hero__lead">
+            Trabajamos harinas molidas a la piedra, agua filtrada, sal de Maras y nuestro fermento natural iniciado en 2019. Sin mejoradores, sin prisas y directo del horno de piso a tu mesa en Miraflores.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#horneadas">Ver pizarra y reservar</a>
+            <a class="btn btn--ghost" href="#harinas">Conocer nuestras harinas</a>
+          </div>
+
+          <!-- Pizarra de Horneadas de hoy (07:00, 11:00, 16:30) -->
+          <div class="slate" aria-labelledby="pizarra-hero-titulo">
+            <div class="slate__header">
+              <div>
+                <h2 id="pizarra-hero-titulo" class="slate__title">Horneadas de hoy</h2>
+                <p class="slate__subtitle">Elige una tanda para revisar disponibilidad y apartar tu hogaza.</p>
+              </div>
+              <div class="slate__tabs" role="tablist" aria-label="Tandas de horneado de hoy">
+                <button type="button" class="slate__tab is-active" role="tab" aria-selected="true" aria-controls="panel-tanda" data-batch="07:00">07:00</button>
+                <button type="button" class="slate__tab" role="tab" aria-selected="false" aria-controls="panel-tanda" data-batch="11:00">11:00</button>
+                <button type="button" class="slate__tab" role="tab" aria-selected="false" aria-controls="panel-tanda" data-batch="16:30">16:30</button>
+              </div>
+            </div>
+
+            <div class="slate__body" id="panel-tanda" role="tabpanel" aria-live="polite">
+              <div class="slate__meta">
+                <span class="slate__badge" id="batch-status">Tanda en mostrador</span>
+                <span class="slate__pickup" id="batch-pickup">Recojo sugerido: 07:30</span>
+              </div>
+              <ul class="slate__list" id="batch-items">
+                <!-- Poblado dinámicamente desde app.js -->
+              </ul>
+              <div class="slate__footer">
+                <div class="slate__featured">
+                  <span class="slate__featured-label">Hogaza principal de esta tanda</span>
+                  <strong id="batch-featured-name">Campesina de Trigo y Centeno · S/ 24.00</strong>
+                </div>
+                <button type="button" class="btn btn--wheat" id="batch-quick-reserve">
+                  Reservar hogaza
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bloque visual intencional de afiche artesanal: data-photo-slot="hero" -->
+        <figure class="poster-slot poster-slot--hero" data-photo-slot="hero">
+          <div class="poster-slot__canvas" role="img" aria-label="Ilustración editorial de hogaza campesina de masa madre con espigas de trigo dorado sobre fondo de corteza tostada">
+            <div class="poster-slot__frame">
+              <div class="poster-slot__top">
+                <span>EDICIÓN DE OBRADOR · LIMA</span>
+                <span>28 H EN FRÍO</span>
+              </div>
+              <svg class="poster-slot__svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Arco de horno de piedra -->
+                <path d="M52 186V116C52 54 110 20 180 20C250 20 308 54 308 116V186" stroke="#C68B3A" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
+                <line x1="36" y1="186" x2="324" y2="186" stroke="#F7F1E5" stroke-width="1.5" opacity="0.7"/>
+                <!-- Espiga izquierda -->
+                <g stroke="#C68B3A" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M98 184C84 148 80 108 86 68"/>
+                  <path d="M84 96C72 91 68 81 71 71C80 74 85 84 84 96Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M84 116C71 112 67 101 70 91C79 94 84 104 84 116Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M86 136C74 132 70 122 73 112C82 115 86 125 86 136Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M87 96C98 89 102 79 99 69C90 73 86 83 87 96Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M87 116C98 109 102 99 99 89C90 93 86 103 87 116Z" fill="#C68B3A" fill-opacity="0.22"/>
+                </g>
+                <!-- Espiga derecha -->
+                <g stroke="#C68B3A" stroke-width="1.5" stroke-linecap="round">
+                  <path d="M262 184C276 148 280 108 274 68"/>
+                  <path d="M276 96C288 91 292 81 289 71C280 74 275 84 276 96Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M276 116C289 112 293 101 290 91C281 94 276 104 276 116Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M274 136C286 132 290 122 287 112C278 115 274 125 274 136Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M273 96C262 89 258 79 261 69C270 73 274 83 273 96Z" fill="#C68B3A" fill-opacity="0.22"/>
+                  <path d="M273 116C262 109 258 99 261 89C270 93 274 103 273 116Z" fill="#C68B3A" fill-opacity="0.22"/>
+                </g>
+                <!-- Hogaza campesina greñada -->
+                <path d="M104 185C104 134 134 102 180 102C226 102 256 134 256 185H104Z" fill="#C68B3A" fill-opacity="0.28" stroke="#F7F1E5" stroke-width="2.2"/>
+                <!-- Oreja / greña de corteza -->
+                <path d="M132 132C152 115 178 112 204 122" stroke="#F7F1E5" stroke-width="2" stroke-linecap="round"/>
+                <path d="M142 146C166 130 194 129 224 142" stroke="#C68B3A" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M156 164C178 152 204 152 232 164" stroke="#F7F1E5" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+                <!-- Sello superior -->
+                <circle cx="180" cy="60" r="21" stroke="#C68B3A" stroke-width="1.3"/>
+                <text x="180" y="57" text-anchor="middle" fill="#F7F1E5" font-family="EB Garamond, Georgia, serif" font-size="11" letter-spacing="1.2">LA MOLINO</text>
+                <text x="180" y="70" text-anchor="middle" fill="#C68B3A" font-family="Red Hat Text, sans-serif" font-size="8" letter-spacing="1.4">EST. 2019</text>
+              </svg>
+              <div class="poster-slot__bottom">
+                <span>HOGAZA CAMPESINA 850 G</span>
+                <span>TRIGO · CENTENO · SAL DE MARAS</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="poster-slot__caption">
+            Hogaza campesina recién salida del horno de piso de las 07:00, con greña abierta y miga húmeda.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF -->
+    <section class="section proof" aria-labelledby="proof-titulo">
+      <div class="container">
+        <div class="proof__bar">
+          <div class="proof__stat">
+            <span class="proof__number">28 h</span>
+            <span class="proof__label">Fermentación en frío antes de cada horneada</span>
+          </div>
+          <div class="proof__stat">
+            <span class="proof__number">3 tandas</span>
+            <span class="proof__label">Pan tibio a las 07:00, 11:00 y 16:30</span>
+          </div>
+          <div class="proof__stat">
+            <span class="proof__number">4 ingredientes</span>
+            <span class="proof__label">Harina, agua, masa madre y sal de Maras</span>
+          </div>
+        </div>
+
+        <div class="section__head section__head--compact">
+          <p class="eyebrow">Voces del barrio</p>
+          <h2 id="proof-titulo" class="section__title">Quienes recogen su pan todas las semanas en Miraflores</h2>
+        </div>
+
+        <div class="quotes-grid">
+          <blockquote class="quote-card">
+            <p class="quote-card__text">“La campesina aguanta cuatro días sin ponerse gomosa. La corto en rebanadas gruesas y al tostador huele a panadería de verdad.”</p>
+            <footer class="quote-card__author">
+              <strong>Lucía Aramburú</strong>
+              <span>Vecina de Calle Independencia</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-card__text">“Reservo el brioche y los croissants para las 11:30 cuando tengo visitas en casa. El hojaldrado cruje limpio y no deja grasa pesada.”</p>
+            <footer class="quote-card__author">
+              <strong>Martín Benavides</strong>
+              <span>Cliente de sábados</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-card__text">“Servimos su pan de campo en nuestros desayunos desde hace dos años. La regularidad de la corteza y la acidez suave no fallan.”</p>
+            <footer class="quote-card__author">
+              <strong>Café Tostado Sur</strong>
+              <span>Barra aliada en Miraflores</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM (incluye data-photo-slot="bolleria") -->
+    <section class="section problem" aria-labelledby="problem-titulo">
+      <div class="container problem__grid">
+        <div class="problem__copy">
+          <p class="eyebrow">Por qué horneamos así</p>
+          <h2 id="problem-titulo" class="section__title">El pan hecho en dos horas te llena, pero no te alimenta ni te dura</h2>
+          <p class="problem__intro">
+            La mayoría del pan de supermercado acelera el levado con dosis altas de levadura comercial, azúcar y emulsionantes. Sale inflado, pierde su corteza antes de la noche y cae pesado al estómago.
+          </p>
+
+          <dl class="contrast-list">
+            <div class="contrast-list__item">
+              <dt>Corteza que cruje, no que se encoge</dt>
+              <dd>Horneamos sobre piedra refractaria con inyección de vapor para lograr caramelización natural y conservar la humedad interna.</dd>
+            </div>
+            <div class="contrast-list__item">
+              <dt>Digestión más ligera</dt>
+              <dd>Las 28 horas de fermentación natural pre-digieren parte del almidón y el gluten, dando una miga aireada y sabor profundo sin acidez agresiva.</dd>
+            </div>
+            <div class="contrast-list__item">
+              <dt>Hojaldre con mantequilla real</dt>
+              <dd>Nuestra bollería se lamina durante tres días con mantequilla de pastura al 82 % de materia grasa, sin margarinas industriales.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Bloque visual intencional de afiche artesanal: data-photo-slot="bolleria" -->
+        <figure class="poster-slot poster-slot--bolleria" data-photo-slot="bolleria">
+          <div class="poster-slot__canvas poster-slot__canvas--warm" role="img" aria-label="Ilustración editorial de croissant hojaldrado y espiga de trigo sobre fondo de harina cruda y corteza tostada">
+            <div class="poster-slot__frame poster-slot__frame--warm">
+              <div class="poster-slot__top">
+                <span>BOLLERÍA DE MAÑANA</span>
+                <span>LAMINADO 72 H</span>
+              </div>
+              <svg class="poster-slot__svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Marco circular punteado -->
+                <circle cx="180" cy="112" r="78" stroke="#4A2C1D" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.45"/>
+                <circle cx="180" cy="112" r="64" stroke="#C68B3A" stroke-width="1.2" opacity="0.6"/>
+                <!-- Croissant estilizado -->
+                <path d="M98 134C108 90 144 68 180 68C216 68 252 90 262 134C250 142 238 140 230 132C220 116 202 108 180 108C158 108 140 116 130 132C122 140 110 142 98 134Z" fill="#C68B3A" fill-opacity="0.34" stroke="#4A2C1D" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Pliegues del hojaldre -->
+                <path d="M148 74C142 90 140 106 144 118" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M212 74C218 90 220 106 216 118" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M180 68V108" stroke="#4A2C1D" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M120 96C116 108 116 122 122 134" stroke="#4A2C1D" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M240 96C244 108 244 122 238 134" stroke="#4A2C1D" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Pequeña espiga horizontal inferior -->
+                <line x1="126" y1="166" x2="234" y2="166" stroke="#4A2C1D" stroke-width="1.3"/>
+                <circle cx="180" cy="166" r="4" fill="#C68B3A" stroke="#4A2C1D" stroke-width="1.3"/>
+                <text x="180" y="190" text-anchor="middle" fill="#4A2C1D" font-family="EB Garamond, Georgia, serif" font-size="13" font-style="italic">Mantequilla de pastura · 27 capas</text>
+              </svg>
+              <div class="poster-slot__bottom">
+                <span>CROISSANT · PAIN AU CHOCOLAT</span>
+                <span>SALIDA 07:00 Y 11:00</span>
+              </div>
+            </div>
+          </div>
+          <figcaption class="poster-slot__caption">
+            Bollería laminada en frío con mantequilla de Cajamarca, horneada en lotes cortos para que salga crujiente.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS / HARINAS + PIZARRA DE HORNEADAS + BOLSA DE RESERVA -->
+    <section class="section craft" id="harinas" aria-labelledby="harinas-titulo">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Oficio y materia prima</p>
+          <h2 id="harinas-titulo" class="section__title">Harinas, hidratación y tiempos de nuestro obrador</h2>
+          <p class="section__desc">Despliega cada ficha para conocer qué grano usamos y cómo influye en la miga de tu pan.</p>
+        </div>
+
+        <!-- Tarjetas desplegables de harinas/fermentación -->
+        <div class="grain-grid" id="grain-cards">
+          <article class="grain-card">
+            <button type="button" class="grain-card__trigger" aria-expanded="true" aria-controls="grain-panel-1">
+              <span class="grain-card__head">
+                <span class="grain-card__tag">78 % hidratación</span>
+                <span class="grain-card__title">Trigo panadero molido a la piedra</span>
+              </span>
+              <span class="grain-card__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="grain-card__body is-open" id="grain-panel-1">
+              <p>Conserva parte del germen y el salvado fino. Aporta notas a nuez tostada, miga cremosa color marfil y una corteza dorada gruesa que protege el pan por días.</p>
+              <p class="grain-card__note">Presente en: Hogaza Campesina, Semillas Andinas y Focaccia de Romero.</p>
+            </div>
+          </article>
+
+          <article class="grain-card">
+            <button type="button" class="grain-card__trigger" aria-expanded="false" aria-controls="grain-panel-2">
+              <span class="grain-card__head">
+                <span class="grain-card__tag">28 horas en frío</span>
+                <span class="grain-card__title">Centeno integral y masa madre activa</span>
+              </span>
+              <span class="grain-card__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="grain-card__body" id="grain-panel-2" hidden>
+              <p>Alimentamos nuestra madre líquida dos veces al día con centeno orgánico y trigo sin blanquear. La fermentación a 4 °C desarrolla aromas lácticos suaves y buena digestibilidad.</p>
+              <p class="grain-card__note">Presente en: Pan de Centeno 50 %, Hogaza de Cacao y Nuez, Campesina.</p>
+            </div>
+          </article>
+
+          <article class="grain-card">
+            <button type="button" class="grain-card__trigger" aria-expanded="false" aria-controls="grain-panel-3">
+              <span class="grain-card__head">
+                <span class="grain-card__tag">72 horas de laminado</span>
+                <span class="grain-card__title">Mantequilla de pastura y cacao Piura</span>
+              </span>
+              <span class="grain-card__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="grain-card__body" id="grain-panel-3" hidden>
+              <p>En la mesa de hojaldre trabajamos a 16 °C para que las capas de mantequilla no se fundan antes de entrar al horno. Rellenamos con bastones de chocolate 65 % cacao de Piura.</p>
+              <p class="grain-card__note">Presente en: Croissant Clásico, Pain au Chocolat y Roll de Cardamomo.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pizarra de horneadas filtrable + Bolsa de reserva en soles -->
+    <section class="section bakery-board" id="horneadas" aria-labelledby="board-titulo">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Pizarra del día · Precios en soles</p>
+          <h2 id="board-titulo" class="section__title">Arma tu bolsa y asegura tu horneada</h2>
+          <p class="section__desc">Filtra por tipo de pieza, suma a tu bolsa y elige tu ventana de recojo en tienda. Pagas al recoger en mostrador.</p>
+        </div>
+
+        <div class="board-layout">
+          <!-- Columna izquierda: filtros y catálogo -->
+          <div class="board-catalog">
+            <div class="filter-bar" role="group" aria-label="Filtrar piezas por categoría">
+              <button type="button" class="filter-btn is-active" data-category="todos" aria-pressed="true">Todos</button>
+              <button type="button" class="filter-btn" data-category="masa-madre" aria-pressed="false">Masa madre</button>
+              <button type="button" class="filter-btn" data-category="bolleria" aria-pressed="false">Bollería</button>
+              <button type="button" class="filter-btn" data-category="sandwiches" aria-pressed="false">Sándwiches</button>
+              <button type="button" class="filter-btn" data-category="dulces" aria-pressed="false">Dulces</button>
+            </div>
+
+            <div class="catalog-grid" id="catalog-grid" aria-live="polite">
+              <!-- Tarjetas generadas desde app.js -->
+            </div>
+          </div>
+
+          <!-- Columna derecha: Bolsa de reserva -->
+          <aside class="bag-panel" id="bolsa-reserva" aria-labelledby="bag-titulo">
+            <div class="bag-panel__head">
+              <div>
+                <h3 id="bag-titulo" class="bag-panel__title">Tu bolsa de reserva</h3>
+                <p class="bag-panel__sub">Sin pago adelantado · Recojo en Miraflores</p>
+              </div>
+              <button type="button" class="bag-clear-btn" id="bag-clear-btn" hidden>Vaciar</button>
+            </div>
+
+            <!-- Estado vacío -->
+            <div class="bag-empty" id="bag-empty">
+              <p class="bag-empty__title">Tu bolsa está vacía</p>
+              <p class="bag-empty__text">Agrega una hogaza, bollería o sándwich desde la pizarra para reservar tu tanda de hoy.</p>
+            </div>
+
+            <!-- Lista de items -->
+            <ul class="bag-list" id="bag-list" hidden></ul>
+
+            <!-- Totales y formulario -->
+            <form class="bag-form" id="reservation-form" novalidate>
+              <div class="bag-summary" id="bag-summary" hidden>
+                <span>Total estimado en mostrador</span>
+                <strong id="bag-total">S/ 0.00</strong>
+              </div>
+
+              <fieldset class="pickup-fieldset">
+                <legend class="field-label">Horario de recojo</legend>
+                <div class="pickup-options">
+                  <label class="pickup-chip">
+                    <input type="radio" name="pickup" value="07:30" checked>
+                    <span>07:30</span>
+                  </label>
+                  <label class="pickup-chip">
+                    <input type="radio" name="pickup" value="11:30">
+                    <span>11:30</span>
+                  </label>
+                  <label class="pickup-chip">
+                    <input type="radio" name="pickup" value="17:00">
+                    <span>17:00</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-group">
+                <label class="field-label" for="customer-name">Nombre para la bolsa</label>
+                <input class="field-input" id="customer-name" name="name" type="text" autocomplete="name" placeholder="Ej. Camila Paredes" required>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="customer-phone">Teléfono de contacto (ejemplo)</label>
+                <input class="field-input" id="customer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="Ej. 900 000 000" required>
+              </div>
+
+              <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite" hidden></div>
+
+              <button type="submit" class="btn btn--primary btn--full" id="submit-reservation">
+                Confirmar reserva de recojo
+              </button>
+            </form>
+
+            <!-- Estado de carga breve -->
+            <div class="bag-loading" id="bag-loading" role="status" aria-live="polite" hidden>
+              <span class="bag-loading__spinner" aria-hidden="true"></span>
+              <p>Apartando tus piezas en la pizarra del obrador…</p>
+            </div>
+
+            <!-- Confirmación en pantalla -->
+            <div class="bag-confirmation" id="bag-confirmation" role="status" aria-live="polite" hidden>
+              <p class="bag-confirmation__eyebrow">Reserva registrada</p>
+              <h4 class="bag-confirmation__title">Código <span id="conf-code">LM-000</span></h4>
+              <p class="bag-confirmation__text" id="conf-summary"></p>
+              <ul class="bag-confirmation__items" id="conf-items"></ul>
+              <p class="bag-confirmation__address">
+                Recoge en <strong>Calle General Suárez 418, Miraflores</strong> mostrando este código en mostrador. Guardamos tu bolsa hasta 45 minutos después de tu horario.
+              </p>
+              <button type="button" class="btn btn--ghost btn--full" id="new-reservation-btn">
+                Hacer otra reserva
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="section steps" id="como-funciona" aria-labelledby="steps-titulo">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Del horno a tu mesa</p>
+          <h2 id="steps-titulo" class="section__title">Cómo funciona la reserva de horneadas</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">01</span>
+            <h3 class="step-card__title">Eliges tus piezas del día</h3>
+            <p class="step-card__text">Revisa la pizarra, suma tus hogazas o bollería a la bolsa y escoge el turno que mejor te quede: 07:30, 11:30 o 17:00.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">02</span>
+            <h3 class="step-card__title">Apartamos tu tanda al salir</h3>
+            <p class="step-card__text">Ni bien el pan reposa en rejilla para asentar la corteza, etiquetamos tu bolsa de papel kraft con tu nombre y código.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">03</span>
+            <h3 class="step-card__title">Recoges sin colas en mostrador</h3>
+            <p class="step-card__text">Pasas por Calle General Suárez 418, pagas con tarjeta, efectivo o Yape de tienda y te llevas tu pan todavía tibio.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section faq" id="preguntas" aria-labelledby="faq-titulo">
+      <div class="container faq__layout">
+        <div class="faq__intro">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-titulo" class="section__title">Dudas comunes sobre nuestras masas y recojos</h2>
+          <p class="section__desc">Si necesitas un pedido especial para reunión familiar o desayuno de oficina, te ayudamos en tienda con 24 horas de anticipación.</p>
+        </div>
+
+        <div class="faq__list">
+          <details class="faq-item" open>
+            <summary class="faq-item__summary">¿Cómo conservo una hogaza de masa madre en casa?</summary>
+            <div class="faq-item__body">
+              <p>Guárdala envuelta en bolsa de tela o papel kraft a temperatura ambiente hasta por 3 días. Si quieres conservarla más tiempo, rebánala entera y congélala en bolsa hermética; directo al tostador recupera corteza y aroma en 2 minutos.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Pueden rebanar mi hogaza en el obrador?</summary>
+            <div class="faq-item__body">
+              <p>Sí, rebanamos sin costo cualquier hogaza que ya haya enfriado al menos 90 minutos tras salir del horno. Si la recoges tibia de la tanda recién salida, te recomendamos llevarla entera para no aplastar la miga.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Qué pasa si llego tarde a mi horario de recojo?</summary>
+            <div class="faq-item__body">
+              <p>Guardamos tu bolsa apartada hasta 45 minutos después del turno elegido (07:30, 11:30 o 17:00). Pasado ese margen, liberamos las piezas al mostrador para que no se desperdicie pan fresco.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Tienen opciones sin lácteos o sin huevo?</summary>
+            <div class="faq-item__body">
+              <p>Todas nuestras hogazas de masa madre (Campesina, Centeno 50 %, Semillas Andinas y Focaccia de Romero) son 100 % libres de lácteos y huevo. La bollería hojaldrada y los dulces sí contienen mantequilla y huevo.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Atienden lunes o feriados?</summary>
+            <div class="faq-item__body">
+              <p>Los lunes cerramos al público para refrescar la masa madre, moler granos y preparar los empastes de la semana. Atendemos de martes a domingo de 07:00 a 19:30.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL -->
+    <section class="section final-cta" aria-labelledby="cta-titulo">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner__copy">
+            <p class="eyebrow eyebrow--light">Próxima horneada en marcha</p>
+            <h2 id="cta-titulo" class="cta-banner__title">No te quedes sin tu hogaza de la tarde</h2>
+            <p class="cta-banner__text">Aparta ahora desde la pizarra y pasa directo por el mostrador de Miraflores en el horario que prefieras.</p>
+          </div>
+          <div class="cta-banner__actions">
+            <a class="btn btn--wheat" href="#horneadas">Ir a la pizarra del día</a>
+            <a class="btn btn--outline-light" href="#inicio">Ver tandas de hoy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Masa Madre La Molino</p>
+        <p class="site-footer__desc">Panadería artesanal de fermentación lenta y bollería hojaldrada en Miraflores, Lima.</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Obrador</h3>
+        <p>Calle General Suárez 418, Miraflores, Lima</p>
+        <p>Martes a domingo · 07:00 a 19:30</p>
+      </div>
+
+      <div class="site-footer__col">
+        <h3 class="site-footer__heading">Contacto de ejemplo</h3>
+        <p>Teléfono referencial: (01) 000-0418</p>
+        <p>hola@lamolino-ejemplo.pe</p>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="container site-footer__bottom-inner">
+        <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+        <span>Masa Madre La Molino · Miraflores, Lima</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

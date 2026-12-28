@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tostaduría Alta Niebla — Café peruano de altura y barra de filtrados en San Isidro</title>
+  <meta name="description" content="Micro-tostaduría de café peruano de altura y barra de filtrados en San Isidro, Lima. Lotes de Cajamarca, Cusco y Villa Rica tostados cada semana.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w" imagesizes="(min-width: 960px) 48vw, calc(100vw - 5rem)" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="portfolio-strip" role="note">
+    <div class="container portfolio-strip__inner">
+      <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+      <span>San Isidro, Lima · Tueste semanal</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <a class="brand" href="#inicio" aria-label="Tostaduría Alta Niebla — Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="14" cy="14" r="11.5" />
+            <path d="M5 17.5C8.5 13 11.5 11.5 14 11.5C16.5 11.5 19.5 13 23 17.5" />
+            <path d="M8.5 21C11 18.2 12.6 17.2 14 17.2C15.4 17.2 17 18.2 19.5 21" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Alta Niebla</strong>
+          <small>Tostaduría &amp; Barra</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#origenes-hero">Orígenes</a>
+        <a href="#tostado">El tueste</a>
+        <a href="#pedido">Bolsas y carta</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="header-order-btn" href="#resumen-pedido" aria-label="Ver resumen de pedido">
+        <span>Pedido</span>
+        <span class="header-order-btn__count" id="header-cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="swiss-hero-grid">
+          <div class="hero-visual-col">
+            <figure class="editorial-plate" data-photo-slot="hero" aria-label="Barra de filtrados manuales y café de altura peruano">
+              <div class="plate-media">
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                    sizes="(min-width: 960px) 48vw, calc(100vw - 5rem)"
+                  >
+                  <img
+                    src="assets/img/hero-1280.jpg"
+                    srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                    sizes="(min-width: 960px) 48vw, calc(100vw - 5rem)"
+                    alt="Barista vertiendo agua caliente con tetera cuello de cisne sobre un filtrado V60 de vidrio en barra minimalista de madera clara y cerámica"
+                    width="1280"
+                    height="960"
+                    decoding="async"
+                    fetchpriority="high"
+                  >
+                </picture>
+              </div>
+              <figcaption class="plate-caption">
+                <strong>Barra de filtrados y tostado en tambor pequeño.</strong>
+                <span>Granos cosechados a mano en valles andinos y servidos en taza limpia en San Isidro.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="hero-copy-col" id="origenes-hero">
+            <div class="hero-eyebrow-row">
+              <span>Micro-tostaduría peruana</span>
+              <span>Calle Las Begonias 412, San Isidro</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              Café de altura tostado en pequeños lotes, sin prisa ni amargor quemado.
+            </h1>
+
+            <p class="hero-lead">
+              Trabajamos directo con fincas de Cajamarca, Cusco y Villa Rica. Tostamos cada lunes en tandas de doce kilos para que el grano llegue a tu mesa con dulzor natural, acidez jugosa y trazabilidad real de cosecha.
+            </p>
+
+            <div class="hero-origin-switcher" aria-label="Selector de origen peruano">
+              <div class="origin-switcher__header">
+                <span class="micro-label">Cosecha activa en barra</span>
+                <span class="origin-switcher__hint">Elige un valle para ver su perfil</span>
+              </div>
+
+              <div class="sliding-tabs sliding-tabs--three" role="tablist" aria-label="Orígenes peruanos">
+                <div class="sliding-tabs__indicator" id="hero-origin-indicator" aria-hidden="true"></div>
+                <button type="button" class="sliding-tabs__btn is-active" role="tab" aria-selected="true" aria-controls="hero-origin-panel" id="tab-origin-cajamarca" data-origin-tab="cajamarca" data-index="0">
+                  Cajamarca
+                </button>
+                <button type="button" class="sliding-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-origin-panel" id="tab-origin-cusco" data-origin-tab="cusco" data-index="1">
+                  Cusco
+                </button>
+                <button type="button" class="sliding-tabs__btn" role="tab" aria-selected="false" aria-controls="hero-origin-panel" id="tab-origin-villarrica" data-origin-tab="villarrica" data-index="2">
+                  Villa Rica
+                </button>
+              </div>
+
+              <div class="origin-dossier" id="hero-origin-panel" role="tabpanel" aria-labelledby="tab-origin-cajamarca" aria-live="polite">
+                <div class="origin-dossier__top">
+                  <div>
+                    <h2 class="origin-dossier__title" id="origin-title">Jaén — Finca El Mirador</h2>
+                    <p class="origin-dossier__sub" id="origin-sub">Cajamarca · 1 920 m s. n. m. · Caturra y Bourbon</p>
+                  </div>
+                  <span class="origin-dossier__price" id="origin-price">Desde S/ 36</span>
+                </div>
+
+                <dl class="origin-specs">
+                  <div>
+                    <dt>Proceso</dt>
+                    <dd id="origin-process">Lavado con fermentación de 36 h</dd>
+                  </div>
+                  <div>
+                    <dt>Notas en taza</dt>
+                    <dd id="origin-notes">Chancaca, mandarina madura y cacao dulce</dd>
+                  </div>
+                  <div>
+                    <dt>Ideal para</dt>
+                    <dd id="origin-brew">V60, Kalita y espresso balanceado</dd>
+                  </div>
+                </dl>
+
+                <div class="hero-actions">
+                  <button type="button" class="btn btn--primary" id="hero-select-origin-btn">
+                    Pedir este origen en bolsa
+                  </button>
+                  <a class="btn btn--ghost" href="#carta-barra">Ver carta de barra</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF -->
+    <section class="section section--bordered social-proof" aria-labelledby="social-proof-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="micro-label">02 · Quienes toman Alta Niebla</span>
+          <h2 id="social-proof-title" class="section-title">Una barra de barrio para los que prefieren saber qué hay en su taza.</h2>
+        </div>
+
+        <div class="proof-metrics-grid">
+          <div class="proof-stat">
+            <span class="proof-stat__num">86.5+</span>
+            <span class="proof-stat__label">Puntaje en mesa de catación de nuestros tres lotes fijos</span>
+          </div>
+          <div class="proof-stat">
+            <span class="proof-stat__num">48 h</span>
+            <span class="proof-stat__label">Tiempo máximo desde el tueste hasta el despacho en Lima</span>
+          </div>
+          <div class="proof-stat">
+            <span class="proof-stat__num">3 valles</span>
+            <span class="proof-stat__label">Relación directa con productores en Jaén, Quillabamba y Oxapampa</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="editorial-quote">
+            <p>“Paso antes de entrar a la oficina por un V60 de Cajamarca y cada dos semanas me llevo media kilo en grano entero. Siempre tiene fecha de tueste de esa misma semana.”</p>
+            <footer>
+              <strong>Mariana Paredes</strong>
+              <span>Arquitecta · Vecina de San Isidro</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="editorial-quote">
+            <p>“Me calibraron la molienda exacta para mi prensa francesa. Antes mi café en casa salía turbio y plano; con el lote de Cusco por fin siento la fruta y el aroma limpio.”</p>
+            <footer>
+              <strong>Rodrigo Chávez</strong>
+              <span>Cliente de bolsas de 500 g · Miraflores</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="editorial-quote">
+            <p>“No es una cafetería apurada con jarabes dulces. Te explican el origen sin poses y el cold brew de Villa Rica salva cualquier tarde de verano en Lima.”</p>
+            <footer>
+              <strong>Valeria Quiroz</strong>
+              <span>Editora independiente · Barranco</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM -->
+    <section class="section section--bordered problem-section" id="tostado" aria-labelledby="problem-title">
+      <div class="container">
+        <div class="problem-grid">
+          <div class="problem-copy">
+            <span class="micro-label">03 · El problema del café comercial</span>
+            <h2 id="problem-title" class="section-title">Casi todo el café de góndola llega viejo, sobre-tostado y molido hace meses.</h2>
+            <p class="body-text">
+              Cuando una bolsa pasa seis meses en almacén o se tuesta hasta oscurecer el grano para tapar defectos, desaparece todo lo que hizo especial a la cosecha peruana. Lo que queda en taza es humo, ceniza y la necesidad de cubrirlo con azúcar.
+            </p>
+
+            <div class="contrast-list">
+              <div class="contrast-item">
+                <h3>Sin fecha de tueste visible</h3>
+                <p>Las etiquetas comerciales solo muestran vencimiento a un año. Nosotros imprimimos el día exacto en que salió del tambor.</p>
+              </div>
+              <div class="contrast-item">
+                <h3>Molienda genérica para todo</h3>
+                <p>El mismo molido fino nunca sirve igual para una prensa francesa que para un V60. Moler al tamaño correcto evita la sobrecarga amarga.</p>
+              </div>
+              <div class="contrast-item">
+                <h3>Mezclas sin origen claro</h3>
+                <p>Cada lote de Alta Niebla corresponde a una zona, altitud y productor identificables, tostado en perfil medio-claro para respetar su carácter.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="problem-visual">
+            <figure class="editorial-plate" data-photo-slot="tostado" aria-label="Granos de café peruano recién tostados y espresso con crema espesa">
+              <div class="plate-media">
+                <picture>
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/tostado-480.avif 480w, assets/img/tostado-1280.avif 1280w, assets/img/tostado-2400.avif 2400w"
+                    sizes="(min-width: 960px) 46vw, calc(100vw - 2.5rem)"
+                  >
+                  <img
+                    src="assets/img/tostado-1280.jpg"
+                    srcset="assets/img/tostado-480.jpg 480w, assets/img/tostado-1280.jpg 1280w, assets/img/tostado-2400.jpg 2400w"
+                    sizes="(min-width: 960px) 46vw, calc(100vw - 2.5rem)"
+                    alt="Granos de café peruano recién tostados en bandeja de enfriamiento artesanal junto a una taza de espresso con crema espesa"
+                    width="1280"
+                    height="960"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+              </div>
+              <figcaption class="plate-caption">
+                <strong>Registro de tueste semanal en tambor de hierro fundido.</strong>
+                <span>Desarrollo controlado para preservar dulzor de panela y acidez limpia en cada origen.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS / ORÍGENES, SELECTOR DE MOLIENDA Y CARTA DE BARRA -->
+    <section class="section section--bordered interactive-hub" id="pedido" aria-labelledby="hub-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="micro-label">04 · Bolsas recién tostadas y barra de filtrados</span>
+          <h2 id="hub-title" class="section-title">Arma tu bolsa a medida o añade bebidas de nuestra carta.</h2>
+          <p class="section-subtitle">
+            Elige el origen, el gramaje y el punto exacto de molienda para tu cafetera. Todos los precios están en soles (S/) e incluyen IGV.
+          </p>
+        </div>
+
+        <div class="hub-layout">
+          <!-- Columna izquierda: Configurador de bolsas + Carta de barra -->
+          <div class="hub-main">
+            <!-- Bloque A: Selector de bolsas y molienda -->
+            <div class="configurator-card" aria-labelledby="bag-config-title">
+              <div class="card-header-line">
+                <h3 id="bag-config-title">Configurador de bolsas de café</h3>
+                <span class="price-tag" id="live-bag-price">S/ 36.00</span>
+              </div>
+
+              <div class="config-group">
+                <span class="field-label">1. Elige el origen peruano</span>
+                <div class="choice-grid choice-grid--three" id="bag-origin-group" role="radiogroup" aria-label="Origen del café">
+                  <button type="button" class="choice-card is-selected" role="radio" aria-checked="true" data-bag-origin="cajamarca">
+                    <strong>Cajamarca</strong>
+                    <span>Jaén · Chancaca y mandarina</span>
+                    <em>Base S/ 36 (250 g)</em>
+                  </button>
+                  <button type="button" class="choice-card" role="radio" aria-checked="false" data-bag-origin="cusco">
+                    <strong>Cusco</strong>
+                    <span>La Convención · Aguaymanto y miel</span>
+                    <em>Base S/ 40 (250 g)</em>
+                  </button>
+                  <button type="button" class="choice-card" role="radio" aria-checked="false" data-bag-origin="villarrica">
+                    <strong>Villa Rica</strong>
+                    <span>Oxapampa · Cacao y avellana</span>
+                    <em>Base S/ 34 (250 g)</em>
+                  </button>
+                </div>
+              </div>
+
+              <div class="config-two-col">
+                <div class="config-group">
+                  <span class="field-label">2. Presentación</span>
+                  <div class="choice-row" id="bag-weight-group" role="radiogroup" aria-label="Peso de la bolsa">
+                    <button type="button" class="choice-pill is-selected" role="radio" aria-checked="true" data-weight="250g">250 g</button>
+                    <button type="button" class="choice-pill" role="radio" aria-checked="false" data-weight="500g">500 g</button>
+                    <button type="button" class="choice-pill" role="radio" aria-checked="false" data-weight="1kg">1 kg</button>
+                  </div>
+                </div>
+
+                <div class="config-group">
+                  <span class="field-label">3. Cantidad de bolsas</span>
+                  <div class="qty-stepper" aria-label="Cantidad de bolsas">
+                    <button type="button" class="qty-btn" id="bag-qty-minus" aria-label="Disminuir cantidad">−</button>
+                    <span class="qty-value" id="bag-qty-value" aria-live="polite">1</span>
+                    <button type="button" class="qty-btn" id="bag-qty-plus" aria-label="Aumentar cantidad">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <span class="field-label">4. Punto de molienda</span>
+                <div class="choice-grid choice-grid--four" id="bag-grind-group" role="radiogroup" aria-label="Tipo de molienda">
+                  <button type="button" class="choice-pill is-selected" role="radio" aria-checked="true" data-grind="Grano entero">Grano entero</button>
+                  <button type="button" class="choice-pill" role="radio" aria-checked="false" data-grind="Espresso">Espresso</button>
+                  <button type="button" class="choice-pill" role="radio" aria-checked="false" data-grind="Prensa">Prensa</button>
+                  <button type="button" class="choice-pill" role="radio" aria-checked="false" data-grind="V60">V60</button>
+                </div>
+                <p class="grind-note" id="grind-guide">
+                  Grano entero: conserva los aromas intactos hasta el instante en que mueles en casa.
+                </p>
+              </div>
+
+              <div class="config-footer">
+                <div class="config-summary-line">
+                  <span id="config-selection-summary">Cajamarca · 250 g · Grano entero</span>
+                </div>
+                <button type="button" class="btn btn--primary" id="add-bag-btn">
+                  Agregar bolsa al pedido
+                </button>
+              </div>
+            </div>
+
+            <!-- Bloque B: Carta de barra filtrable -->
+            <div class="menu-card" id="carta-barra" aria-labelledby="bar-menu-title">
+              <div class="card-header-line">
+                <h3 id="bar-menu-title">Carta de barra — San Isidro</h3>
+                <span class="micro-label">Para recoger en barra</span>
+              </div>
+
+              <div class="sliding-tabs sliding-tabs--four" role="tablist" aria-label="Categorías de la carta">
+                <div class="sliding-tabs__indicator" id="menu-tab-indicator" aria-hidden="true"></div>
+                <button type="button" class="sliding-tabs__btn is-active" role="tab" aria-selected="true" data-menu-filter="todos" data-index="0">Todos</button>
+                <button type="button" class="sliding-tabs__btn" role="tab" aria-selected="false" data-menu-filter="filtrados" data-index="1">Filtrados</button>
+                <button type="button" class="sliding-tabs__btn" role="tab" aria-selected="false" data-menu-filter="espresso" data-index="2">Espresso</button>
+                <button type="button" class="sliding-tabs__btn" role="tab" aria-selected="false" data-menu-filter="frios" data-index="3">Fríos y mesa</button>
+              </div>
+
+              <div class="menu-items-grid" id="menu-items-grid" aria-live="polite">
+                <!-- Renderizado por app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Resumen de pedido y confirmación demostrativa -->
+          <aside class="order-sidebar" id="resumen-pedido" aria-labelledby="order-summary-title">
+            <div class="order-box">
+              <div class="card-header-line">
+                <h3 id="order-summary-title">Tu pedido</h3>
+                <button type="button" class="link-btn" id="clear-cart-btn" hidden>Vaciar</button>
+              </div>
+
+              <!-- Estado vacío -->
+              <div class="order-empty" id="order-empty-state">
+                <p class="order-empty__title">Todavía no has agregado bolsas ni bebidas.</p>
+                <p class="order-empty__text">
+                  Configura un lote peruano a la izquierda o suma un filtrado de la carta para calcular tu total al instante.
+                </p>
+              </div>
+
+              <!-- Lista de ítems -->
+              <ul class="order-list" id="order-items-list" aria-label="Artículos en el pedido"></ul>
+
+              <div class="order-totals" id="order-totals" hidden>
+                <div class="order-totals__row">
+                  <span>Subtotal</span>
+                  <span id="order-subtotal">S/ 0.00</span>
+                </div>
+                <div class="order-totals__row">
+                  <span>Entrega</span>
+                  <span id="order-shipping">Retiro gratis en barra</span>
+                </div>
+                <div class="order-totals__row order-totals__row--grand">
+                  <span>Total estimado</span>
+                  <strong id="order-total">S/ 0.00</strong>
+                </div>
+              </div>
+
+              <form class="order-form" id="order-form" novalidate>
+                <div class="form-field">
+                  <label for="customer-name">Nombre y apellido</label>
+                  <input type="text" id="customer-name" name="customerName" autocomplete="name" placeholder="Ej. Camila Mendoza" required>
+                </div>
+
+                <div class="form-field">
+                  <label for="delivery-mode">Modalidad</label>
+                  <select id="delivery-mode" name="deliveryMode">
+                    <option value="retiro">Retiro en barra — San Isidro (Gratis)</option>
+                    <option value="envio">Envío en Lima Metropolitana (+ S/ 10.00)</option>
+                  </select>
+                </div>
+
+                <div class="form-field" id="district-field" hidden>
+                  <label for="customer-district">Distrito de entrega</label>
+                  <input type="text" id="customer-district" name="customerDistrict" placeholder="Ej. Miraflores, San Isidro, Surco">
+                </div>
+
+                <div class="form-feedback form-feedback--error" id="order-error" role="alert" hidden></div>
+
+                <button type="submit" class="btn btn--primary btn--full" id="submit-order-btn">
+                  Confirmar pedido de muestra
+                </button>
+                <p class="form-footnote">
+                  Pedido demostrativo sin cobro real ni redirección externa.
+                </p>
+              </form>
+
+              <!-- Estado de confirmación -->
+              <div class="order-confirmation" id="order-confirmation" hidden aria-live="polite">
+                <span class="micro-label">Pedido demostrativo registrado</span>
+                <h4 id="confirmation-code">Orden AN-0000</h4>
+                <p id="confirmation-details"></p>
+                <button type="button" class="btn btn--ghost btn--full" id="new-order-btn">
+                  Armar un nuevo pedido
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="section section--bordered how-section" id="proceso" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="micro-label">05 · Cómo llega a tu taza</span>
+          <h2 id="how-title" class="section-title">Tres pasos claros desde la finca hasta tu cafetera.</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3>Tostado cada lunes</h3>
+            <p>Tostamos en tandas pequeñas según la demanda de la semana. Cada bolsa lleva su fecha exacta y el nombre del productor.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3>Molienda al momento</h3>
+            <p>Si eliges espresso, prensa francesa o V60, molemos tu bolsa minutos antes de entregarla para no perder aceites aromáticos.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3>Retiro en barra o envío</h3>
+            <p>Recoge en nuestra esquina de San Isidro —y prueba un filtrado del día— o recibe tu bolsa en Lima en menos de 48 horas.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="section section--bordered faq-section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <span class="micro-label">06 · Preguntas frecuentes</span>
+            <h2 id="faq-title" class="section-title">Dudas comunes sobre molienda, tueste y envíos.</h2>
+            <p class="body-text">
+              Si tienes una cafetera específica en casa y no sabes qué molienda elegir, en barra podemos ajustar el punto contigo.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>¿Qué molienda conviene si recién empiezo a preparar café en casa?</summary>
+              <p>Si usas prensa francesa o cafetera de goteo, pide molienda para prensa o V60 según tu equipo. Si ya cuentas con molino propio, el grano entero mantiene el aroma mucho mejor durante tres a cuatro semanas.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Conviene dejar reposar el café después del tueste?</summary>
+              <p>Sí. Para métodos filtrados como V60 o prensa francesa, el punto óptimo empieza a los 4 días del tueste. Para espresso recomendamos esperar entre 7 y 10 días para lograr una extracción pareja.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Qué diferencia hay entre Cajamarca, Cusco y Villa Rica?</summary>
+              <p>Cajamarca (Jaén) entrega un perfil balanceado de chancaca y mandarina; Cusco (La Convención) destaca por su acidez brillante tipo aguaymanto y floral; Villa Rica ofrece cuerpo sedoso con notas a cacao y avellana, ideal también con leche.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>¿Hacen entregas a oficinas o restaurantes en Lima?</summary>
+              <p>Sí, contamos con bolsas de 1 kg para barras y oficinas en San Isidro, Miraflores, Barranco y Surco, con calendario de tueste semanal.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL -->
+    <section class="section cta-section" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-box">
+          <div class="cta-box__copy">
+            <span class="micro-label micro-label--light">Visítanos o pide tu bolsa</span>
+            <h2 id="cta-title" class="cta-title">Pasa por una taza filtrada en San Isidro o lleva el tueste de esta semana a casa.</h2>
+            <p class="cta-text">
+              Atendemos de lunes a sábado desde las 7:30 a. m. en Calle Las Begonias 412, San Isidro.
+            </p>
+          </div>
+          <div class="cta-box__actions">
+            <a class="btn btn--copper" href="#pedido">Armar mi pedido de bolsas</a>
+            <a class="btn btn--outline-light" href="#inicio">Explorar orígenes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <strong class="footer-brand">Tostaduría Alta Niebla</strong>
+          <p>Micro-tostaduría de café peruano de altura y barra de filtrados manuales en San Isidro, Lima.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Horario y barra</h3>
+          <p>Lunes a viernes: 7:30 a. m. – 7:00 p. m.</p>
+          <p>Sábados: 8:30 a. m. – 5:00 p. m.</p>
+          <p>Calle Las Begonias 412, San Isidro</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contacto de ejemplo</h3>
+          <p>Teléfono: (01) 555-0148</p>
+          <p>Correo: hola@altaniebla.ejemplo</p>
+          <p>Instagram: @tostaduria.altaniebla</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+        <span>Tostaduría Alta Niebla · Lima, Perú</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

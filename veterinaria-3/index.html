@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Sol y Bigote — Veterinaria de barrio y peluquería sin jaulas</title>
+  <meta name="description" content="Clínica Sol y Bigote en Pueblo Libre: consultas preventivas, vacunas y baño con peluquería canina sin jaulas prolongadas. Reserva tu turno en soles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Rubik:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/vet-gato-480.avif 480w, assets/img/vet-gato-1280.avif 1280w, assets/img/vet-gato-2400.avif 2400w" imagesizes="(min-width: 860px) 32vw, 94vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <div class="portfolio-strip" role="note">
+    <div class="container portfolio-strip__inner">
+      <span>Muestra de portafolio · Datos, precios y teléfonos de ejemplo</span>
+      <span>Pueblo Libre · Lun–Dom 09:00 a 20:00 · <strong>(01) 555-0318</strong></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#inicio" class="brand" aria-label="Clínica Sol y Bigote, inicio">
+        <span class="brand-sun" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="5" fill="currentColor"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">
+          <strong>Sol y Bigote</strong>
+          <small>Clínica &amp; peluquería canina</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#servicios">Tarifas</a>
+        <a href="#peluqueria">Antes y después</a>
+        <a href="#proceso">Sin jaulas</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a href="#reserva-rapida" class="btn btn-terra btn-sm">Reservar turno</a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA EN MOSAICO DE 3 FOTOGRAFÍAS REALES + BLOQUE CENTRAL DE RESERVA RÁPIDA -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-intro hero-enter">
+          <span class="hero-tag">Av. La Mar 745, Pueblo Libre · Tel. (01) 555-0318</span>
+          <h1 id="hero-title">Salud al día y peluquería puntual <span>sin jaulas largas</span>.</h1>
+          <p class="hero-sub">Un espacio alegre, transparente y cercano para consultas preventivas, vacunas y baños cuidados con turnos exactos en Lima.</p>
+        </div>
+
+        <div class="mosaic-stage hero-enter hero-enter--delay">
+          <!-- Foto 1 (izquierda) -->
+          <figure class="mosaic-tile mosaic-tile--left">
+            <picture>
+              <source type="image/avif" srcset="assets/img/vet-gato-480.avif 480w, assets/img/vet-gato-1280.avif 1280w, assets/img/vet-gato-2400.avif 2400w" sizes="(min-width: 860px) 30vw, 94vw">
+              <img src="assets/img/vet-gato-1280.jpg" srcset="assets/img/vet-gato-480.jpg 480w, assets/img/vet-gato-1280.jpg 1280w, assets/img/vet-gato-2400.jpg 2400w" sizes="(min-width: 860px) 30vw, 94vw" alt="Veterinario auscultando a un gato atigrado en el consultorio" width="1152" height="864" fetchpriority="high" decoding="async">
+            </picture>
+            <figcaption>Trato cercano en cada revisión</figcaption>
+          </figure>
+
+          <!-- Bloque central de reserva rápida -->
+          <div class="booking-card" id="reserva-rapida" aria-labelledby="booking-heading">
+            <div class="booking-head">
+              <div>
+                <h2 id="booking-heading">Reserva rápida</h2>
+                <p>Elige servicio, día y turno en 30 segundos.</p>
+              </div>
+              <strong class="booking-price" id="sb-price" role="status" aria-live="polite">S/ 55</strong>
+            </div>
+
+            <div class="booking-tabs" role="tablist" aria-label="Tipo de servicio para reserva rápida">
+              <button type="button" role="tab" aria-selected="true" class="b-tab is-active" data-tab="consulta">Consulta</button>
+              <button type="button" role="tab" aria-selected="false" class="b-tab" data-tab="bano">Baño y peluquería</button>
+              <button type="button" role="tab" aria-selected="false" class="b-tab" data-tab="vacunas">Vacunas</button>
+            </div>
+
+            <form id="sb-form" novalidate>
+              <p class="tab-desc" id="sb-tab-desc">Consulta preventiva de 30 minutos con revisión física completa y plan de cuidado.</p>
+
+              <div class="picker-row">
+                <fieldset class="mini-fieldset">
+                  <legend>Día</legend>
+                  <div class="pill-group" id="sb-days">
+                    <button type="button" class="pill is-active" data-day="Hoy" aria-pressed="true">Hoy</button>
+                    <button type="button" class="pill" data-day="Mañana" aria-pressed="false">Mañana</button>
+                    <button type="button" class="pill" data-day="Fin de semana" aria-pressed="false">Sáb / Dom</button>
+                  </div>
+                </fieldset>
+
+                <fieldset class="mini-fieldset">
+                  <legend>Turno</legend>
+                  <div class="pill-group" id="sb-shifts">
+                    <button type="button" class="pill is-active" data-shift="Mañana (09:00 – 13:00)" aria-pressed="true">Mañana</button>
+                    <button type="button" class="pill" data-shift="Tarde (14:00 – 19:00)" aria-pressed="false">Tarde</button>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="field-pair">
+                <div class="field">
+                  <label for="sb-pet">Nombre de tu mascota <span aria-hidden="true">*</span></label>
+                  <input id="sb-pet" type="text" placeholder="Ej. Copito o Kiara" required aria-describedby="sb-pet-error">
+                  <p class="field-error" id="sb-pet-error" role="alert" hidden></p>
+                </div>
+                <div class="field">
+                  <label for="sb-service-detail">Servicio exacto</label>
+                  <select id="sb-service-detail">
+                    <option value="Consulta preventiva|55">Consulta preventiva (S/ 55)</option>
+                    <option value="Desparasitación|35">Desparasitación (S/ 35)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="booking-submit-row">
+                <button type="submit" class="btn btn-navy btn-block" id="sb-submit">
+                  <span class="btn-label">Confirmar reserva inmediata</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Comprobante interactivo -->
+            <div class="booking-receipt" id="sb-receipt" aria-live="polite">
+              <div class="receipt-idle" id="sb-idle">
+                <span>Completa el nombre de tu mascota para generar tu código de turno y el mensaje copiable.</span>
+              </div>
+              <div class="receipt-done" id="sb-done" hidden role="status">
+                <div class="done-head">
+                  <span class="done-badge">Turno confirmado</span>
+                  <strong class="done-code" id="sb-code">SB-0000</strong>
+                </div>
+                <p class="done-summary" id="sb-summary"></p>
+                <label class="preview-lbl" for="sb-wa">Vista previa del mensaje para WhatsApp:</label>
+                <textarea id="sb-wa" class="wa-preview" rows="3" readonly></textarea>
+                <div class="done-actions">
+                  <button type="button" class="btn btn-terra btn-sm" id="sb-copy">Copiar mensaje</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="sb-new">Nueva reserva</button>
+                  <span class="copy-msg" id="sb-copy-msg" role="status" aria-live="polite"></span>
+                </div>
+                <p class="sim-disclaimer">Simulación de portafolio: no envía mensajes a números reales.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha con 2 fotos reales -->
+          <div class="mosaic-stack">
+            <figure class="mosaic-tile">
+              <picture>
+                <source type="image/avif" srcset="assets/img/vet-perro-480.avif 480w, assets/img/vet-perro-1280.avif 1280w, assets/img/vet-perro-2400.avif 2400w" sizes="(min-width: 860px) 28vw, 48vw">
+                <img src="assets/img/vet-perro-1280.jpg" srcset="assets/img/vet-perro-480.jpg 480w, assets/img/vet-perro-1280.jpg 1280w, assets/img/vet-perro-2400.jpg 2400w" sizes="(min-width: 860px) 28vw, 48vw" alt="Veterinaria auscultando a un perro dorado sobre la mesa de consulta" width="1280" height="720" decoding="async">
+              </picture>
+              <figcaption>Recepción amplia y ventilada</figcaption>
+            </figure>
+
+            <figure class="mosaic-tile">
+              <picture>
+                <source type="image/avif" srcset="../cafeteria/assets/img/galeria-rincon-480.avif 480w, ../cafeteria/assets/img/galeria-rincon-1280.avif 1280w, ../cafeteria/assets/img/galeria-rincon-2400.avif 2400w" sizes="(min-width: 860px) 28vw, 48vw">
+                <img src="../cafeteria/assets/img/galeria-rincon-1280.jpg" srcset="../cafeteria/assets/img/galeria-rincon-480.jpg 480w, ../cafeteria/assets/img/galeria-rincon-1280.jpg 1280w, ../cafeteria/assets/img/galeria-rincon-2400.jpg 2400w" sizes="(min-width: 860px) 28vw, 48vw" alt="Rincón luminoso de espera con acabados en madera natural" width="1280" height="960" decoding="async">
+              </picture>
+              <figcaption>Sala cálida mientras esperas</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS CON PRECIOS CLAROS EN SOLES -->
+    <section class="section services-sec" id="servicios" aria-labelledby="services-title">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Tarifario transparente</p>
+            <h2 id="services-title">Precios claros en soles antes de cruzar la puerta.</h2>
+          </div>
+          <p class="sec-lead">Toca cualquier servicio para cargarlo directo en el bloque de reserva rápida.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Baño completo</h3>
+              <strong class="service-price">S/ 48</strong>
+            </div>
+            <p>Baño con agua templada, champú suave, limpieza de oídos, corte de uñas, glándulas y cepillado.</p>
+            <button type="button" class="service-pick" data-pick-tab="bano" data-pick-val="Baño completo|48">Elegir para reserva →</button>
+          </article>
+
+          <article class="service-card service-card--highlight">
+            <div class="service-top">
+              <h3>Corte de raza</h3>
+              <strong class="service-price">S/ 68</strong>
+            </div>
+            <p>Incluye baño completo, desenredado sin tirones, corte a tijera o máquina según manto y perfilado de carita.</p>
+            <button type="button" class="service-pick" data-pick-tab="bano" data-pick-val="Corte de raza|68">Elegir para reserva →</button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Consulta preventiva</h3>
+              <strong class="service-price">S/ 55</strong>
+            </div>
+            <p>Revisión médica completa de piel, oídos, dientes, corazón y peso con recomendaciones claras por escrito.</p>
+            <button type="button" class="service-pick" data-pick-tab="consulta" data-pick-val="Consulta preventiva|55">Elegir para reserva →</button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Paquete vacunas</h3>
+              <strong class="service-price">S/ 75</strong>
+            </div>
+            <p>Evaluación clínica previa, aplicación de vacuna según edad, registro en carnet y recordatorio del próximo refuerzo.</p>
+            <button type="button" class="service-pick" data-pick-tab="vacunas" data-pick-val="Paquete vacunas|75">Elegir para reserva →</button>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <h3>Desparasitación</h3>
+              <strong class="service-price">S/ 35</strong>
+            </div>
+            <p>Control interno o combinado dosificado por peso exacto en consulta, ideal cada trimestre.</p>
+            <button type="button" class="service-pick" data-pick-tab="consulta" data-pick-val="Desparasitación|35">Elegir para reserva →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARADOR VISUAL INTERACTIVO ANTES Y DESPUÉS PARA PELUQUERÍA CANINA -->
+    <section class="section compare-sec" id="peluqueria" aria-labelledby="compare-title">
+      <div class="container compare-layout">
+        <div class="compare-copy">
+          <p class="eyebrow">Peluquería canina cuidadosa</p>
+          <h2 id="compare-title">Desliza y revisa el cambio entre llegar con nudos y salir fresco.</h2>
+          <p class="sec-lead">Cuidamos la piel y el manto sin perfumes agresivos ni secadores ruidosos. Mueve el deslizador para comparar el acabado antes y después de una sesión completa.</p>
+
+          <ul class="groom-checklist">
+            <li><strong>Desenredado paciente:</strong> bálsamo hidratante que evita tirones en orejas y patas.</li>
+            <li><strong>Secado a baja sonoridad:</strong> temperatura controlada para perros nerviosos o cachorros.</li>
+            <li><strong>Perfilado higiénico limpio:</strong> despeje de almohadillas, contorno de ojos y zona sanitaria.</li>
+          </ul>
+
+          <div class="compare-presets" role="group" aria-label="Posiciones rápidas del comparador">
+            <button type="button" class="preset-btn" data-preset="15">Ver más Antes</button>
+            <button type="button" class="preset-btn is-active" data-preset="50">Mitad y mitad</button>
+            <button type="button" class="preset-btn" data-preset="85">Ver más Después</button>
+          </div>
+        </div>
+
+        <div class="compare-widget-wrap">
+          <div class="ba-stage" id="ba-stage" style="--pos: 50%;">
+            <!-- Capa base: Después del grooming -->
+            <div class="ba-layer ba-layer--after">
+              <picture>
+                <source type="image/avif" srcset="assets/img/vet-perro-480.avif 480w, assets/img/vet-perro-1280.avif 1280w, assets/img/vet-perro-2400.avif 2400w" sizes="(min-width: 860px) 48vw, 94vw">
+                <img src="assets/img/vet-perro-1280.jpg" srcset="assets/img/vet-perro-480.jpg 480w, assets/img/vet-perro-1280.jpg 1280w, assets/img/vet-perro-2400.jpg 2400w" sizes="(min-width: 860px) 48vw, 94vw" alt="Veterinaria auscultando a un perro dorado sobre la mesa de consulta" width="1280" height="720" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-badge ba-badge--after">Después del grooming · Acabado limpio y suave</span>
+            </div>
+
+            <!-- Capa recortada con clip-path GPU: Antes del baño -->
+            <div class="ba-layer ba-layer--before" id="ba-before-layer">
+              <picture>
+                <source type="image/avif" srcset="../cafeteria/assets/img/galeria-rincon-480.avif 480w, ../cafeteria/assets/img/galeria-rincon-1280.avif 1280w, ../cafeteria/assets/img/galeria-rincon-2400.avif 2400w" sizes="(min-width: 860px) 48vw, 94vw">
+                <img src="../cafeteria/assets/img/galeria-rincon-1280.jpg" srcset="../cafeteria/assets/img/galeria-rincon-480.jpg 480w, ../cafeteria/assets/img/galeria-rincon-1280.jpg 1280w, ../cafeteria/assets/img/galeria-rincon-2400.jpg 2400w" sizes="(min-width: 860px) 48vw, 94vw" alt="Rincón cálido de madera en tono suave usado como referencia visual del estado previo al baño" width="1280" height="960" loading="lazy" decoding="async">
+              </picture>
+              <span class="ba-badge ba-badge--before">Antes del baño · Pelaje sin definir</span>
+            </div>
+
+            <!-- Línea divisoria y tirador visual -->
+            <div class="ba-divider" id="ba-divider" aria-hidden="true">
+              <span class="ba-knob">⇄</span>
+            </div>
+
+            <!-- Control deslizable nativo y accesible por teclado/táctil -->
+            <label class="sr-only" for="ba-range">Comparar antes del baño y después del grooming</label>
+            <input id="ba-range" class="ba-range" type="range" min="0" max="100" value="50" aria-valuetext="50% antes y 50% después">
+          </div>
+          <p class="compare-note">Nota visual: este comparador interactivo utiliza fotografías reales de ambientes del portafolio como referencia visual.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 PASOS DE ATENCIÓN SIN JAULAS PROLONGADAS -->
+    <section class="section process-sec" id="proceso" aria-labelledby="process-title">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Cero esperas innecesarias</p>
+            <h2 id="process-title">Tres pasos para un baño o consulta sin jaulas prolongadas.</h2>
+          </div>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-card">
+            <span class="p-num">1</span>
+            <h3>Turno exacto por bloque</h3>
+            <p>Atendemos a un perro por estación. Al llegar revisamos su piel, oídos y nudos para acordar el corte contigo en 3 minutos.</p>
+          </li>
+          <li class="process-card">
+            <span class="p-num">2</span>
+            <h3>Baño tibio y secado tranquilo</h3>
+            <p>Usamos agua temperada, productos hipoalergénicos y secadores silenciosos sin encerrarlo horas esperando su turno.</p>
+          </li>
+          <li class="process-card">
+            <span class="p-num">3</span>
+            <h3>Aviso 15 minutos antes</h3>
+            <p>Te escribimos cuando estamos dando los retoques finales para que lo recojas relajado, limpio y feliz.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- OPINIONES EN CARRUSEL INTERACTIVO -->
+    <section class="section carousel-sec" id="opiniones" aria-labelledby="opiniones-title">
+      <div class="container">
+        <div class="carousel-head">
+          <div>
+            <p class="eyebrow">Voces de Pueblo Libre</p>
+            <h2 id="opiniones-title">Familias que vuelven cada mes.</h2>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="ctrl-btn" id="rev-prev" aria-label="Opinión anterior">←</button>
+            <button type="button" class="ctrl-btn" id="rev-next" aria-label="Siguiente opinión">→</button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport" aria-roledescription="carrusel" aria-label="Opiniones de tutores">
+          <div class="carousel-track" id="rev-track">
+            <blockquote class="slide-card">
+              <p class="slide-quote">“Mi poodle solía volver agotado de otras peluquerías donde pasaba toda la mañana. En Sol y Bigote entró a las 10:00 y a las 11:20 ya nos estaban avisando con un corte impecable.”</p>
+              <footer><strong>Lucía Cabrera</strong> · Tutora de Copito (poodle toy) · Corte de raza</footer>
+            </blockquote>
+
+            <blockquote class="slide-card">
+              <p class="slide-quote">“Los precios son tal cual aparecen en la página. Llevé a Kiara por su paquete de vacunas y la revisaron con tanta paciencia que ni se dio cuenta del pinchazo.”</p>
+              <footer><strong>Esteban Ríos</strong> · Tutor de Kiara (mestiza) · Paquete vacunas</footer>
+            </blockquote>
+
+            <blockquote class="slide-card">
+              <p class="slide-quote">“La desparasitación y consulta preventiva fueron rápidas y muy claras. Me ayudaron a ajustar la ración diaria de mi gato y en dos meses ya recuperó su energía.”</p>
+              <footer><strong>Milagros Huamán</strong> · Tutora de Simón (gato atigrado) · Consulta preventiva</footer>
+            </blockquote>
+
+            <blockquote class="slide-card">
+              <p class="slide-quote">“Me encanta que no usen perfumes invasivos. Otto salió con el pelaje suavísimo, las uñas bien limadas y sin estrés.”</p>
+              <footer><strong>Javier Delgado</strong> · Tutor de Otto (schnauzer) · Baño completo</footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="rev-dots" role="tablist" aria-label="Seleccionar opinión">
+          <button type="button" class="dot is-active" data-slide="0" aria-label="Ver opinión 1 de 4" aria-current="true"></button>
+          <button type="button" class="dot" data-slide="1" aria-label="Ver opinión 2 de 4" aria-current="false"></button>
+          <button type="button" class="dot" data-slide="2" aria-label="Ver opinión 3 de 4" aria-current="false"></button>
+          <button type="button" class="dot" data-slide="3" aria-label="Ver opinión 4 de 4" aria-current="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section class="section faq-sec" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-narrow">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="faq-title">Lo que más nos consultan antes de venir.</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Cuánto dura una sesión de baño completo o corte de raza?</summary>
+            <p>Entre 60 y 90 minutos según el tamaño y el estado del manto. Como trabajamos por bloque individual, tu perro no espera horas en jaula antes o después del baño.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo combinar consulta preventiva y vacunas el mismo día?</summary>
+            <p>Sí. El paquete de vacunas (S/ 75) ya incluye una evaluación física previa para confirmar que tu mascota está en condiciones óptimas de recibir su refuerzo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué pasa si mi perro tiene la piel sensible o alergias?</summary>
+            <p>Contamos con champús hipoalergénicos sin fragancias fuertes y podemos evaluar si requiere un champú dermatológico indicado por nuestro veterinario.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cómo puedo reprogramar mi turno si me surge un imprevisto?</summary>
+            <p>Solo avísanos al menos 2 horas antes llamando al (01) 555-0318 para mover tu bloque sin costo adicional.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta-sec" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <p class="cta-kicker">Pueblo Libre · Lun–Dom 09:00 a 20:00</p>
+            <h2 id="cta-title">Separa su próximo baño o control en menos de un minuto.</h2>
+            <p>Sube al bloque de reserva rápida, elige día y turno y obtén tu código al instante.</p>
+          </div>
+          <div class="cta-btns">
+            <a href="#reserva-rapida" class="btn btn-honey btn-lg">Ir a reserva rápida ↑</a>
+            <span class="cta-tel">Teléfono de ejemplo: (01) 555-0318</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong class="footer-brand">Clínica Sol y Bigote</strong>
+        <p>Av. La Mar 745, Pueblo Libre, Lima · Lun–Dom 09:00 a 20:00 · Tel. (01) 555-0318</p>
+      </div>
+      <p class="footer-note">Muestra de portafolio con datos, tarifas y testimonios ficticios. Las reservas generan una vista previa local sin enviar mensajes a números reales.</p>
+    </div>
+  </footer>
+</body>
+</html>

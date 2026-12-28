@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marisma — Barra Fría, Pesca de Anzuelo y Degustación en Barranco</title>
+  <meta name="description" content="Barra fría de pesca de anzuelo, cocina de olla y brasa, y menú degustación marino de 5 tiempos en Calle Domeyer 218, Barranco.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/tiradito-480.avif 480w, assets/img/tiradito-1280.avif 1280w, assets/img/tiradito-2400.avif 2400w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-marisma">Saltar al contenido</a>
+
+  <!-- Filtro visual de superficie de agua (solo activo en escritorio desde app.js) -->
+  <svg class="visually-hidden-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="marisma-water" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence id="water-turb" type="fractalNoise" baseFrequency="0.011 0.022" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap id="water-disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="portfolio-note-bar" role="note">
+    <div class="shell portfolio-note-inner">
+      <span>Muestra de portafolio · Datos, menús y reservas ficticias</span>
+      <span>Barranco · Calle Domeyer 218 · Mar–Dom 12:00–17:30</span>
+    </div>
+  </div>
+
+  <header class="mast">
+    <div class="shell mast-inner">
+      <a href="#inicio" class="wordmark" aria-label="Marisma inicio">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.5" fill="none" stroke="#1E4638" stroke-width="1.3"/>
+          <path d="M5.5 13.5c2.2-1.8 4.3-1.8 6.5 0s4.3 1.8 6.5 0" fill="none" stroke="#C43E2F" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7.5 9.5c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0" fill="none" stroke="#1E4638" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+        <span>Marisma</span>
+      </a>
+
+      <nav class="mast-nav" aria-label="Navegación principal">
+        <a href="#momentos">Carta por momentos</a>
+        <a href="#degustacion">Degustación</a>
+        <a href="#galeria">Galería</a>
+        <a href="#historia">El mar</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a href="#reservar" class="btn-forest">Reservar barra</a>
+    </div>
+  </header>
+
+  <main id="contenido-marisma">
+    <!-- PORTADA PANORÁMICA DE BARRA FRÍA -->
+    <section id="inicio" class="panoramic-hero" aria-labelledby="marisma-titulo">
+      <div class="shell">
+        <div class="hero-canvas" id="hero-water-zone">
+          <div class="hero-photo-frame" id="hero-water-surface">
+            <picture>
+              <source type="image/avif" srcset="assets/img/tiradito-480.avif 480w, assets/img/tiradito-1280.avif 1280w, assets/img/tiradito-2400.avif 2400w" sizes="(max-width: 767px) 100vw, 1200px">
+              <img src="assets/img/tiradito-1280.jpg" srcset="assets/img/tiradito-480.jpg 480w, assets/img/tiradito-1280.jpg 1280w, assets/img/tiradito-2400.jpg 2400w" sizes="(max-width: 767px) 100vw, 1200px" width="1152" height="864" alt="Tiradito de pescado en salsa amarilla con cebolla picada" fetchpriority="high" decoding="async">
+            </picture>
+          </div>
+
+          <!-- Tarjeta compacta de ubicación, horarios y accesos directos -->
+          <div class="hero-card">
+            <p class="location-line">Barranco · Calle Domeyer 218 · Mar–Dom 12:00–17:30</p>
+            <h1 id="marisma-titulo">Barra fría de costa, <em>pesca de anzuelo</em> y cocina pausada</h1>
+            <p class="hero-blurb">
+              Ceviches de temporada cortados frente a ti, arroces melosos de olla y un recorrido marino de cinco tiempos con respeto por las vedas.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#momentos" class="btn-forest">Ver carta completa</a>
+              <a href="#degustacion" class="btn-rocoto">Menú degustación · 5 tiempos · S/ 145</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTA POR MOMENTOS EN PESTAÑAS FLUIDAS -->
+    <section id="momentos" class="moments-section" aria-labelledby="momentos-titulo">
+      <div class="shell">
+        <div class="editorial-head">
+          <div>
+            <p class="kicker">Carta de temporada</p>
+            <h2 id="momentos-titulo">Tres momentos para recorrer el almuerzo</h2>
+          </div>
+          <p class="editorial-sub">
+            Empieza en la barra fría con pesca del día, sigue con platos de olla y brasa, o pide fuentes pensadas para compartir al centro.
+          </p>
+        </div>
+
+        <div class="moment-tabs-wrap">
+          <div class="moment-tabs" role="tablist" aria-label="Momentos de la carta" id="moment-tablist">
+            <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+            <button type="button" class="moment-tab is-active" role="tab" id="tab-barra" aria-selected="true" aria-controls="panel-barra" data-moment="barra">Barra fría</button>
+            <button type="button" class="moment-tab" role="tab" id="tab-olla" aria-selected="false" aria-controls="panel-olla" data-moment="olla">De la olla y brasa</button>
+            <button type="button" class="moment-tab" role="tab" id="tab-compartir" aria-selected="false" aria-controls="panel-compartir" data-moment="compartir">Para compartir</button>
+          </div>
+        </div>
+
+        <!-- PANEL 1: BARRA FRÍA -->
+        <div id="panel-barra" class="moment-panel is-visible" role="tabpanel" aria-labelledby="tab-barra">
+          <div class="course-grid">
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Ceviche de pesca de anzuelo</h3>
+                <span class="price">S/ 46</span>
+              </div>
+              <p>Pesca blanca seleccionada de la mañana, leche de tigre limpia con ají limo, cebolla fina, choclo tierno y camote tibio.</p>
+              <span class="course-tag">Limón norteño · Al instante</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Tiradito verde de culantro</h3>
+                <span class="price">S/ 44</span>
+              </div>
+              <p>Láminas delgadas en emulsión fría de culantro, ají verde soasado, aceite de oliva de Tacna y crocante de maíz.</p>
+              <span class="course-tag">Fresco y herbáceo</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Conchas con mantequilla de rocoto</h3>
+                <span class="price">S/ 38</span>
+              </div>
+              <p>Conchas de abanico apenas tibias con mantequilla avellanada de rocoto dulce, ralladura de limón y sal de Maras.</p>
+              <span class="course-tag">6 unidades</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Tartar de atún costero</h3>
+                <span class="price">S/ 45</span>
+              </div>
+              <p>Cortado a cuchillo sobre palta cremosa, sésamo tostado, chalaca de rabanito y salsa de soya suave con cítricos.</p>
+              <span class="course-tag">Pesca sostenible</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL 2: DE LA OLLA Y BRASA -->
+        <div id="panel-olla" class="moment-panel" role="tabpanel" aria-labelledby="tab-olla" hidden>
+          <div class="course-grid">
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Arroz meloso de mariscos</h3>
+                <span class="price">S/ 52</span>
+              </div>
+              <p>Cocido en caldo concentrado de cabezas y coral, con calamares tiernos, langostinos, conchas y gotas de limón.</p>
+              <span class="course-tag">Olla de hierro</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Pulpo al fuego lento</h3>
+                <span class="price">S/ 58</span>
+              </div>
+              <p>Tiernizado lentamente y sellado a la brasa con glaseado suave de ají panca, papas nativas doradas y hierbas de huerto.</p>
+              <span class="course-tag">Brasa suave</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Sudado norteño de cabrilla</h3>
+                <span class="price">S/ 54</span>
+              </div>
+              <p>Caldo aromático de chicha de jora, tomate maduro, cebolla en pluma gruesa, culantro y yuca amarilla sancochada.</p>
+              <span class="course-tag">Receta de costa norte</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Pescado entero al carbón</h3>
+                <span class="price">S/ 62</span>
+              </div>
+              <p>Pieza fresca del día abierta a la mariposa sobre carbón vivo, servida con salsa criolla y vegetales asados.</p>
+              <span class="course-tag">Ideal para 1 o 2 personas</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- PANEL 3: PARA COMPARTIR -->
+        <div id="panel-compartir" class="moment-panel" role="tabpanel" aria-labelledby="tab-compartir" hidden>
+          <div class="course-grid">
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Fuente Marisma para 3</h3>
+                <span class="price">S/ 138</span>
+              </div>
+              <p>Ceviche de pesca de anzuelo, arroz meloso de mariscos y chicharrón ligero de calamar con salsas al centro.</p>
+              <span class="course-tag">Para mesa de 3</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Trío de ceviches de temporada</h3>
+                <span class="price">S/ 96</span>
+              </div>
+              <p>Recorrido frío con clásico de ají limo, verde de culantro y cremosa leche de tigre al rocoto ahumado.</p>
+              <span class="course-tag">Tres sabores en mesa</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Degustación 5 tiempos</h3>
+                <span class="price">S/ 145</span>
+              </div>
+              <p>Secuencia de barra fría, conchas tibias, arroz meloso, pesca al carbón y postre cítrico de la casa por persona.</p>
+              <span class="course-tag">Solo con reserva previa</span>
+            </article>
+
+            <article class="course-item">
+              <div class="course-top">
+                <h3>Jarra de chilcano de hierbaluisa</h3>
+                <span class="price">S/ 48</span>
+              </div>
+              <p>Pisco acholado infusionado con hierbaluisa fresca, limón recién exprimido y ginger ale artesanal para cuatro vasos.</p>
+              <span class="course-tag">1 litro · Barra</span>
+            </article>
+          </div>
+        </div>
+
+        <!-- DESTACADO DE MENÚ DEGUSTACIÓN -->
+        <aside id="degustacion" class="tasting-callout" aria-labelledby="degustacion-titulo">
+          <div>
+            <p class="kicker kicker-light">Experiencia en barra · S/ 145 por persona</p>
+            <h3 id="degustacion-titulo">Menú degustación marino de 5 tiempos</h3>
+            <p>Un recorrido sereno de hora y media frente a nuestra barra fría: leche de tigre de bienvenida, tiradito de culantro, conchas en mantequilla de rocoto, arroz meloso de olla y pesca al carbón.</p>
+          </div>
+          <button type="button" class="btn-stone" id="btn-preselect-degustacion">Reservar degustación</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- GALERÍA AMPLIA DE PLATOS Y SALÓN -->
+    <section id="galeria" class="gallery-section" aria-labelledby="galeria-titulo">
+      <div class="shell">
+        <div class="editorial-head">
+          <div>
+            <p class="kicker">Mesa, barra y luz de Barranco</p>
+            <h2 id="galeria-titulo">Galería de platos y espacios</h2>
+          </div>
+          <p class="editorial-sub">Cerámica hecha a mano, ingredientes de estación y una casona tranquila a pocas cuadras del malecón.</p>
+        </div>
+
+        <div class="editorial-gallery">
+          <figure class="gal-item gal-wide">
+            <picture>
+              <source type="image/avif" srcset="../restaurante/assets/img/plato-marino-480.avif 480w, ../restaurante/assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 58vw">
+              <img src="../restaurante/assets/img/plato-marino-1280.jpg" srcset="../restaurante/assets/img/plato-marino-480.jpg 480w, ../restaurante/assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 58vw" width="1280" height="960" alt="Pulpo al fuego lento con papas nativas doradas y hierbas frescas" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Pulpo al fuego lento terminado sobre carbón suave</figcaption>
+          </figure>
+
+          <figure class="gal-item">
+            <picture>
+              <source type="image/avif" srcset="../cafeteria/assets/img/galeria-rincon-480.avif 480w, ../cafeteria/assets/img/galeria-rincon-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 38vw">
+              <img src="../cafeteria/assets/img/galeria-rincon-1280.jpg" srcset="../cafeteria/assets/img/galeria-rincon-480.jpg 480w, ../cafeteria/assets/img/galeria-rincon-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 38vw" width="1280" height="960" alt="Rincón luminoso del salón de Marisma con mesas de madera y luz natural" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Salón de madera y luz natural en Calle Domeyer</figcaption>
+          </figure>
+
+          <figure class="gal-item">
+            <picture>
+              <source type="image/avif" srcset="../bodega/assets/img/prod-frescos-480.avif 480w, ../bodega/assets/img/prod-frescos-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 32vw">
+              <img src="../bodega/assets/img/prod-frescos-1280.jpg" srcset="../bodega/assets/img/prod-frescos-480.jpg 480w, ../bodega/assets/img/prod-frescos-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 32vw" width="1280" height="960" alt="Paltas maduras, limones y hojas verdes de estación seleccionados para barra fría" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Cítricos, paltas y hierbas frescas del día</figcaption>
+          </figure>
+
+          <figure class="gal-item">
+            <picture>
+              <source type="image/avif" srcset="../bodega/assets/img/prod-bebidas-480.avif 480w, ../bodega/assets/img/prod-bebidas-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 32vw">
+              <img src="../bodega/assets/img/prod-bebidas-1280.jpg" srcset="../bodega/assets/img/prod-bebidas-480.jpg 480w, ../bodega/assets/img/prod-bebidas-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 32vw" width="1280" height="960" alt="Chilcanos helados y bebidas cítricas con hierbabuena en Marisma" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Chilcanos de hierbaluisa y bebidas cítricas frías</figcaption>
+          </figure>
+
+          <figure class="gal-item">
+            <picture>
+              <source type="image/avif" srcset="assets/img/tiradito-480.avif 480w, assets/img/tiradito-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 32vw">
+              <img src="assets/img/tiradito-1280.jpg" srcset="assets/img/tiradito-480.jpg 480w, assets/img/tiradito-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 32vw" width="1152" height="864" alt="Tiradito de pescado en salsa amarilla con cebolla picada" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>Ceviche de pesca de anzuelo, plato insignia</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS GASTRONÓMICAS -->
+    <section class="critics-section" aria-labelledby="resenas-marisma-titulo">
+      <div class="shell">
+        <div class="editorial-head">
+          <div>
+            <p class="kicker">Voces de comensales</p>
+            <h2 id="resenas-marisma-titulo">Quienes eligieron sentarse en la barra</h2>
+          </div>
+        </div>
+
+        <div class="critics-grid">
+          <blockquote class="critic-card">
+            <p>“El tiradito verde de culantro tiene un balance impecable entre acidez y aroma. Sentarse en la barra y ver cada corte sin apuro hace la diferencia.”</p>
+            <footer><strong>Andrea Belaunde</strong> · Menú degustación</footer>
+          </blockquote>
+          <blockquote class="critic-card">
+            <p>“Pedimos las conchas con mantequilla de rocoto y el arroz meloso de mariscos. Cocina sobria, producto fresquísimo y un salón muy tranquilo.”</p>
+            <footer><strong>Sebastián Torres</strong> · Mesa de salón</footer>
+          </blockquote>
+          <blockquote class="critic-card">
+            <p>“Fuimos tres amigos por la Fuente Marisma y la jarra de chilcano de hierbaluisa. Todo llegó a temperatura exacta y con explicación clara de la pesca del día.”</p>
+            <footer><strong>Lucía Vargas</strong> · Almuerzo de sábado</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIA DEL MAR Y CÓMO VIVIR LA BARRA -->
+    <section id="historia" class="story-section" aria-labelledby="historia-titulo">
+      <div class="shell story-grid">
+        <div class="story-copy">
+          <p class="kicker">Nuestra filosofía</p>
+          <h2 id="historia-titulo">Cocinar lo que el mar entrega hoy, sin forzar la carta</h2>
+          <p>
+            En muchas mesas el menú jamás cambia aunque el mar esté movido o una especie esté en veda. En Marisma trabajamos directo con pescadores de anzuelo de Pucusana y Chorrillos: si no llega en condiciones óptimas, simplemente no sale ese día.
+          </p>
+          <p>
+            Cada plato busca claridad en el sabor: caldos limpios, rocoto balanceado, hierbas frescas y tiempos medidos para que almuerces sin bullicio.
+          </p>
+        </div>
+
+        <ol class="ritual-steps" aria-label="Cómo vivir la barra y la degustación">
+          <li>
+            <span>I</span>
+            <div>
+              <h3>Elige barra fría o salón</h3>
+              <p>La barra tiene 10 asientos frente al cocinero; el salón ofrece mesas tranquilas para dos a seis personas.</p>
+            </div>
+          </li>
+          <li>
+            <span>II</span>
+            <div>
+              <h3>Indica si deseas el menú de 5 tiempos</h3>
+              <p>Al reservar puedes pedir carta abierta o separar el recorrido de degustación con tus preferencias o alergias.</p>
+            </div>
+          </li>
+          <li>
+            <span>III</span>
+            <div>
+              <h3>Llega con calma a Barranco</h3>
+              <p>Tu mesa o lugar en barra queda confirmado con un código único para recibirte en Calle Domeyer 218.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="faq-marisma" aria-labelledby="faq-marisma-titulo">
+      <div class="shell faq-split">
+        <div>
+          <p class="kicker">Información útil</p>
+          <h2 id="faq-marisma-titulo">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-stack">
+          <details open>
+            <summary>¿Es obligatorio reservar para el menú degustación de 5 tiempos?</summary>
+            <p>Sí, recomendamos reservar al menos el mismo día antes de las 11:00 a.m. para separar los cortes de barra fría y el pase de cocina.</p>
+          </details>
+          <details>
+            <summary>¿Adaptan platos para personas alérgicas a mariscos o gluten?</summary>
+            <p>Sí. Podemos ajustar el menú degustación usando solo pesca blanca de anzuelo y reemplazar salsas con gluten sin perder el equilibrio del recorrido.</p>
+          </details>
+          <details>
+            <summary>¿Se puede pedir solo a la carta en la barra fría?</summary>
+            <p>Por supuesto. Tanto en barra como en salón puedes pedir libremente de los tres momentos de nuestra carta.</p>
+          </details>
+          <details>
+            <summary>¿Tienen estacionamiento cerca de Calle Domeyer?</summary>
+            <p>Hay playas de estacionamiento público a media cuadra sobre la avenida Grau y espacio para bicicletas junto a la puerta.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESERVA INTERACTIVA DE BARRA / MESA -->
+    <section id="reservar" class="booking-section" aria-labelledby="reservar-titulo">
+      <div class="shell booking-grid">
+        <div class="booking-aside">
+          <p class="kicker kicker-light">Reserva directa</p>
+          <h2 id="reservar-titulo">Separa tu asiento en barra o mesa de salón</h2>
+          <p>Atendemos almuerzos de martes a domingo de 12:00 a 17:30 en Calle Domeyer 218, Barranco. Teléfono referencial: (01) 555-0193.</p>
+          <dl class="booking-details">
+            <div>
+              <dt>Turnos de barra</dt>
+              <dd>12:30 p.m. · 02:00 p.m. · 03:30 p.m.</dd>
+            </div>
+            <div>
+              <dt>Degustación 5 tiempos</dt>
+              <dd>S/ 145 por persona (opcional)</dd>
+            </div>
+            <div>
+              <dt>Tolerancia</dt>
+              <dd>15 minutos desde la hora separada</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="booking-card">
+          <form id="marisma-form" novalidate>
+            <div class="m-field">
+              <label for="mr-experiencia">Experiencia</label>
+              <select id="mr-experiencia" name="experiencia">
+                <option value="Barra fría frente al cocinero (Carta abierta)">Barra fría frente al cocinero (Carta abierta)</option>
+                <option value="Mesa en salón (Carta abierta)">Mesa en salón (Carta abierta)</option>
+                <option value="Menú degustación marino 5 tiempos (S/ 145 p/p)">Menú degustación marino 5 tiempos (S/ 145 p/p)</option>
+              </select>
+            </div>
+
+            <div class="m-row-2">
+              <div class="m-field">
+                <label for="mr-turno">Turno de almuerzo</label>
+                <select id="mr-turno" name="turno">
+                  <option value="12:30 p.m.">12:30 p.m.</option>
+                  <option value="02:00 p.m.">02:00 p.m.</option>
+                  <option value="03:30 p.m.">03:30 p.m.</option>
+                </select>
+              </div>
+
+              <div class="m-field">
+                <label for="mr-personas">Personas</label>
+                <select id="mr-personas" name="personas">
+                  <option value="1 persona">1 persona</option>
+                  <option value="2 personas" selected>2 personas</option>
+                  <option value="3 personas">3 personas</option>
+                  <option value="4 personas">4 personas</option>
+                  <option value="5 a 6 personas">5 a 6 personas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="m-field">
+              <label for="mr-nombre">Nombre completo</label>
+              <input id="mr-nombre" name="nombre" type="text" placeholder="Ej. Martín Aramburú" autocomplete="name" required aria-describedby="mr-error">
+              <span id="mr-error" class="m-error" role="alert" hidden></span>
+            </div>
+
+            <div class="m-field">
+              <label for="mr-nota">Alergias o preferencia (opcional)</label>
+              <input id="mr-nota" name="nota" type="text" placeholder="Ej. Sin mariscos, mesa junto a ventana">
+            </div>
+
+            <button type="submit" class="btn-forest btn-block" id="mr-submit">Confirmar reserva de ejemplo</button>
+          </form>
+
+          <div id="mr-receipt" class="m-receipt" role="status" aria-live="polite" hidden>
+            <div class="m-receipt-head">
+              <span>Reserva registrada</span>
+              <strong id="mr-code">MR-0000</strong>
+            </div>
+            <p id="mr-summary"></p>
+            <label for="mr-preview" class="m-preview-label">Mensaje listo para WhatsApp:</label>
+            <textarea id="mr-preview" class="m-preview" rows="5" readonly></textarea>
+            <div class="m-receipt-actions">
+              <button type="button" class="btn-rocoto" id="mr-copy">Copiar mensaje</button>
+              <button type="button" class="btn-outline-dark" id="mr-again">Modificar reserva</button>
+            </div>
+            <p id="mr-copy-msg" class="m-copy-msg" aria-live="polite"></p>
+            <p class="m-sim-note">Simulación de portafolio: no envía mensajes a números reales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="marisma-footer">
+    <div class="shell footer-flex">
+      <div>
+        <strong>Marisma</strong>
+        <p>Calle Domeyer 218, Barranco, Lima · Mar–Dom 12:00–17:30 · (01) 555-0193</p>
+      </div>
+      <p class="footer-meta">Muestra de portafolio con datos, precios y reservas de ejemplo. Ningún botón envía mensajes a números reales.</p>
+    </div>
+  </footer>
+</body>
+</html>

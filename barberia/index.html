@@ -1,351 +1,530 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navaja &amp; Cedro — Barbería Clásica y Grooming (Ejemplo de Portafolio)</title>
-  <meta name="description" content="Barbería masculina de precisión: corte clásico, perfilado de barba con toalla caliente y reserva de turno por barbero. Proyecto de ejemplo.">
+  <title>Barbería Monteoro — Corte Clásico, Fade y Barba en Miraflores</title>
+  <meta name="description" content="Barbería Monteoro en Av. Larco 420, Miraflores. Cortes clásicos, fade de precisión, barba con toalla caliente y reserva de turno por barbero sin filas.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" imagesizes="(min-width: 960px) 74vw, 94vw" fetchpriority="high">
-  <script src="displacement.js" defer></script>
-  <style>
-    :root {
-      --bg: #0e0e0e;
-      --panel: #161513;
-      --line: rgba(197, 155, 95, 0.22);
-      --brass: #c59b5f;
-      --bone: #f2efe9;
-      --muted: #a69e92;
-      --font-disp: "Unbounded", system-ui, sans-serif;
-      --font-sans: "Work Sans", system-ui, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--bone);
-      line-height: 1.6; overflow-x: clip;
-    }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
-
-    /* Arquitectura única: barra lateral fija en escritorio + columna editorial derecha */
-    .shell { display: grid; grid-template-columns: 1fr; min-height: 100svh; }
-    .rail {
-      background: #0a0a09; border-bottom: 1px solid var(--line);
-      padding: 1.15rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-      position: sticky; top: 0; z-index: 60;
-    }
-    .rail-brand { font-family: var(--font-disp); font-size: 1.05rem; font-weight: 800; letter-spacing: 0.03em; color: var(--brass); }
-    .rail-sub { display: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.1em; }
-    .rail-nav { display: none; flex-direction: column; gap: 0.85rem; font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-    .rail-nav a:hover { color: var(--brass); }
-    .rail-cta {
-      padding: 0.55rem 0.95rem; background: var(--brass); color: #0e0e0e;
-      font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-    }
-    .rail-cta:hover { background: #d9b074; }
-    .rail-meta { display: none; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1rem; }
-
-    .stage { padding: clamp(1.5rem, 4vw, 3.5rem) clamp(1.1rem, 4vw, 3.5rem); max-width: 1040px; }
-    .kicker { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass); margin: 0 0 0.75rem; }
-    h1 {
-      margin: 0 0 1rem; font-family: var(--font-disp); font-size: clamp(1.95rem, 5.2vw, 3.6rem);
-      font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; text-transform: none;
-    }
-    .lead { margin: 0 0 1.75rem; color: var(--muted); max-width: 56ch; font-size: 1.04rem; }
-
-    /* Animaciones GPU de entrada y scroll (inspiradas en react-bits / awesome-ui-interactions) */
-    @keyframes riseIn {
-      from { opacity: 0; transform: translate3d(0, 26px, 0); }
-      to { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-    .hero-anim { animation: riseIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both; }
-    .hero-anim-2 { animation-delay: 0.1s; }
-    .hero-anim-3 { animation-delay: 0.2s; }
-    .hero-anim-4 { animation-delay: 0.28s; }
-    [data-anim] { opacity: 0; transform: translate3d(0, 24px, 0); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
-    [data-anim].is-in { opacity: 1; transform: translate3d(0, 0, 0); }
-    .svc-row { transition: background-color 200ms ease, border-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .svc-row:hover { border-color: var(--brass); transform: translate3d(6px, 0, 0); }
-    .barber-card { transition: border-color 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .barber-card:hover { border-color: var(--brass); transform: translate3d(0, -4px, 0); }
-    .submit-btn, .rail-cta { position: relative; overflow: hidden; }
-    .submit-btn::after, .rail-cta::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,0.32) 50%, transparent 70%);
-      transform: translate3d(-110%, 0, 0); transition: transform 0.6s ease;
-    }
-    .submit-btn:hover::after, .rail-cta:hover::after { transform: translate3d(110%, 0, 0); }
-
-    .media-frame {
-      position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line);
-      background: var(--panel); margin-bottom: 3rem;
-    }
-    .media-frame picture, .media-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-
-    .section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--line); }
-    .sec-title { margin: 0 0 1.5rem; font-family: var(--font-disp); font-size: clamp(1.65rem, 3.8vw, 2.5rem); font-weight: 700; line-height: 1.05; }
-
-    .service-list { display: flex; flex-direction: column; }
-    .svc-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
-      padding: 1.1rem 0; border-bottom: 1px solid rgba(242, 239, 233, 0.12);
-    }
-    .svc-name { font-family: var(--font-disp); font-size: 1.15rem; font-weight: 700; display: block; }
-    .svc-desc { font-size: 0.88rem; color: var(--muted); }
-    .svc-right { display: inline-flex; align-items: center; gap: 0.9rem; }
-    .svc-price { font-family: var(--font-mono); color: var(--brass); font-weight: 700; font-size: 0.95rem; }
-    .svc-btn {
-      padding: 0.42rem 0.8rem; border: 1px solid var(--brass); color: var(--brass);
-      font-family: var(--font-mono); font-size: 0.74rem; text-transform: uppercase;
-    }
-    .svc-btn:hover { background: var(--brass); color: #0e0e0e; }
-
-    .barbers-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.5rem; }
-    .barber-card { padding: 1.25rem; background: var(--panel); border: 1px solid var(--line); }
-    .barber-card strong { font-family: var(--font-disp); font-size: 1.1rem; display: block; }
-    .barber-card span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--brass); display: block; margin-bottom: 0.45rem; }
-    .barber-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-
-    .craft-split { display: grid; grid-template-columns: 1fr; gap: 1.5rem; align-items: center; }
-    .craft-media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); }
-    .craft-media picture, .craft-media img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Panel interactivo de cita */
-    .booking-box { background: var(--panel); border: 1px solid var(--brass); padding: clamp(1.25rem, 3vw, 2rem); }
-    .b-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.25rem; }
-    .field { display: flex; flex-direction: column; gap: 0.35rem; }
-    .field label { font-family: var(--font-mono); font-size: 0.74rem; color: var(--brass); text-transform: uppercase; }
-    .field input, .field select {
-      min-height: 44px; padding: 0.55rem 0.8rem; background: #0e0e0e; border: 1px solid var(--line);
-      color: var(--bone); font: inherit;
-    }
-    .slots { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .slot {
-      min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line);
-      font-family: var(--font-mono); font-size: 0.8rem; color: var(--bone);
-    }
-    .slot.active { background: var(--brass); color: #0e0e0e; border-color: var(--brass); font-weight: 700; }
-    .submit-btn {
-      width: 100%; min-height: 48px; background: var(--brass); color: #0e0e0e;
-      font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;
-      transition: background-color 180ms ease, opacity 180ms ease;
-    }
-    .submit-btn:hover { background: #d9b074; }
-    .submit-btn:disabled { opacity: 0.6; cursor: wait; }
-    .confirm-box { margin-top: 1rem; padding: 1rem; border: 1px dashed var(--brass); background: #0e0e0e; font-size: 0.9rem; }
-    .confirm-box[hidden] { display: none; }
-    .wa-link { display: inline-block; margin-top: 0.65rem; padding: 0.55rem 1rem; background: var(--brass); color: #0e0e0e; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; }
-
-    footer { padding-top: 2rem; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted); }
-
-    @media (max-width: 420px) {
-      .rail { padding: 0.9rem 1rem; }
-      .rail-brand { font-size: 1.05rem; }
-      .rail-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 0.5rem 0.75rem; font-size: 0.72rem; }
-      .svc-btn, .slot { min-height: 44px; display: inline-flex; align-items: center; }
-      .svc-right { width: 100%; justify-content: space-between; }
-    }
-    @media (min-width: 720px) {
-      .barbers-grid { grid-template-columns: repeat(3, 1fr); }
-      .craft-split { grid-template-columns: 0.9fr 1.1fr; }
-      .b-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .shell { grid-template-columns: 260px 1fr; }
-      .rail {
-        height: 100svh; flex-direction: column; align-items: stretch; justify-content: space-between;
-        border-bottom: 0; border-right: 1px solid var(--line); padding: 2rem 1.5rem;
-      }
-      .rail-sub, .rail-nav, .rail-meta { display: flex; }
-      .rail-meta { flex-direction: column; gap: 0.25rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/servicio-barberia-480.avif 480w, assets/img/servicio-barberia-1280.avif 1280w, assets/img/servicio-barberia-2400.avif 2400w" imagesizes="(min-width: 860px) 48vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="shell">
-    <aside class="rail" aria-label="Navegación principal">
-      <div>
-        <a href="#inicio" class="rail-brand">NAVAJA &amp; CEDRO</a>
-        <span class="rail-sub">MIRAFLORES · EST. 2019</span>
-      </div>
-      <nav class="rail-nav">
-        <a href="#servicios">Servicios</a>
-        <a href="#barberos">Barberos</a>
-        <a href="#agenda">Reservar cita</a>
-      </nav>
-      <div>
-        <a href="#agenda" class="rail-cta" style="display:block;text-align:center">Reservar silla</a>
-        <div class="rail-meta">
-          <span>MAR–DOM · 10:00–21:00</span>
-          <span>AV. LARCO 420 (EJEMPLO)</span>
-        </div>
-      </div>
-    </aside>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-    <main class="stage" id="inicio">
-      <p class="kicker hero-anim">Miraflores · Sillón privado y navaja</p>
-      <h1 class="hero-anim hero-anim-2">Corte exacto. Silla lista a tu hora.</h1>
-      <p class="lead hero-anim hero-anim-3">
-        Elige barbero, servicio y turno en menos de un minuto. Llegas a tu hora exacta, sin filas de fin de semana ni cortes apurados.
-      </p>
-
-      <div class="media-frame displacement-stage hero-anim hero-anim-4" data-displacement-depth="assets/displacement/hero-barberia-depth.png" data-displacement-max="24">
-        <picture>
-          <source type="image/avif" srcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 960px) 74vw, 94vw">
-          <img src="assets/img/hero-barberia-1280.jpg" srcset="assets/img/hero-barberia-480.jpg 480w, assets/img/hero-barberia-1280.jpg 1280w, assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 960px) 74vw, 94vw" alt="Interior de la barbería Navaja y Cedro con sillones de cuero negro, detalles de latón y luz cálida" width="1280" height="720" fetchpriority="high" decoding="async">
-        </picture>
-      </div>
-
-      <section class="section" id="servicios" data-anim>
-        <p class="kicker">Tarifario en soles (ejemplo)</p>
-        <h2 class="sec-title">Carta de corte y barba</h2>
-        <div class="service-list">
-          <div class="svc-row">
-            <div><span class="svc-name">Corte Clásico o Fade</span><span class="svc-desc">Tijera y máquina, lavado rápido y peinado · 40 min</span></div>
-            <div class="svc-right"><span class="svc-price">S/ 35</span><button type="button" class="svc-btn" data-pick-svc="Corte Clásico o Fade (S/ 35)">Elegir</button></div>
-          </div>
-          <div class="svc-row">
-            <div><span class="svc-name">Barba &amp; Toalla Caliente</span><span class="svc-desc">Perfilado a navaja, espuma tibia y aceite de cedro · 25 min</span></div>
-            <div class="svc-right"><span class="svc-price">S/ 25</span><button type="button" class="svc-btn" data-pick-svc="Barba & Toalla Caliente (S/ 25)">Elegir</button></div>
-          </div>
-          <div class="svc-row">
-            <div><span class="svc-name">Ritual Completo (Corte + Barba)</span><span class="svc-desc">Sesión integral de corte, perfilado y masaje capilar · 65 min</span></div>
-            <div class="svc-right"><span class="svc-price">S/ 55</span><button type="button" class="svc-btn" data-pick-svc="Ritual Completo (S/ 55)">Elegir</button></div>
-          </div>
-          <div class="svc-row">
-            <div><span class="svc-name">Perfilado Express</span><span class="svc-desc">Contorno de nuca, patillas y cejas · 15 min</span></div>
-            <div class="svc-right"><span class="svc-price">S/ 20</span><button type="button" class="svc-btn" data-pick-svc="Perfilado Express (S/ 20)">Elegir</button></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="barberos" data-anim>
-        <div class="craft-split">
-          <div class="craft-media displacement-stage" data-displacement-depth="assets/displacement/servicio-barberia-depth.png" data-displacement-max="24">
-            <picture>
-              <source type="image/avif" srcset="assets/img/servicio-barberia-480.avif 480w, assets/img/servicio-barberia-1280.avif 1280w, assets/img/servicio-barberia-2400.avif 2400w" sizes="(min-width: 720px) 38vw, 94vw">
-              <img src="assets/img/servicio-barberia-1280.jpg" srcset="assets/img/servicio-barberia-480.jpg 480w, assets/img/servicio-barberia-1280.jpg 1280w, assets/img/servicio-barberia-2400.jpg 2400w" sizes="(min-width: 720px) 38vw, 94vw" alt="Barbero perfilando una barba con tijera y peine bajo luz cálida" width="1280" height="960" loading="lazy" decoding="async">
-            </picture>
-          </div>
-          <div>
-            <p class="kicker">Equipo residente (ejemplo)</p>
-            <h2 class="sec-title">Conoce a quién te atiende</h2>
-            <p class="lead" style="margin-bottom:0">Trabajamos con turnos espaciados para revisar remolinos, crecimiento de barba y acabados sin apuros.</p>
-          </div>
-        </div>
-        <div class="barbers-grid">
-          <div class="barber-card"><strong>Mateo Ríos</strong><span>Master Barber · Fade &amp; Navaja</span><p>Especialista en degradados limpios y perfilado clásico.</p></div>
-          <div class="barber-card"><strong>Renzo Tapia</strong><span>Barbero Senior · Tijera</span><p>Enfocado en cortes ejecutivos y cabello largo con textura.</p></div>
-          <div class="barber-card"><strong>Sebastián Cruz</strong><span>Grooming &amp; Barba</span><p>Diseño de barba cerrada, toalla caliente y cuidado facial.</p></div>
-        </div>
-      </section>
-
-      <section class="section" id="agenda">
-        <p class="kicker">Agenda directa · Simulación de ejemplo</p>
-        <h2 class="sec-title">Separa tu horario de hoy</h2>
-        <div class="booking-box">
-          <form id="barber-form">
-            <div class="b-grid">
-              <div class="field">
-                <label for="b-svc">Servicio</label>
-                <select id="b-svc">
-                  <option>Corte Clásico o Fade (S/ 35)</option>
-                  <option>Barba &amp; Toalla Caliente (S/ 25)</option>
-                  <option>Ritual Completo (S/ 55)</option>
-                  <option>Perfilado Express (S/ 20)</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="b-barber">Barbero</label>
-                <select id="b-barber">
-                  <option>Mateo Ríos</option>
-                  <option>Renzo Tapia</option>
-                  <option>Sebastián Cruz</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="b-name">Tu nombre</label>
-                <input id="b-name" type="text" placeholder="Ej. Diego Morales" required>
-              </div>
-              <div class="field">
-                <label>Horario hoy</label>
-                <div class="slots" role="group" aria-label="Horarios disponibles">
-                  <button type="button" class="slot active" data-slot="11:00">11:00</button>
-                  <button type="button" class="slot" data-slot="13:30">13:30</button>
-                  <button type="button" class="slot" data-slot="16:00">16:00</button>
-                  <button type="button" class="slot" data-slot="18:30">18:30</button>
-                  <button type="button" class="slot" data-slot="20:00">20:00</button>
-                </div>
-              </div>
-            </div>
-            <button type="submit" class="submit-btn">Confirmar cita (ejemplo) →</button>
-          </form>
-          <div class="confirm-box" id="b-confirm" role="status" aria-live="polite" hidden></div>
-        </div>
-      </section>
-
-      <footer>
-        © 2026 NAVAJA &amp; CEDRO · MUESTRA DE PORTAFOLIO · PRECIOS, BARBEROS Y DIRECCIÓN DE EJEMPLO.
-      </footer>
-    </main>
+  <div class="portfolio-strip" role="note">
+    <div class="container portfolio-strip-inner">
+      <span>Muestra de portafolio · Datos, precios y turnos de ejemplo</span>
+      <span>Miraflores, Lima</span>
+    </div>
   </div>
 
-  <script>
-    (() => {
-      const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-      let chosenSlot = "11:00";
-      const svcSelect = document.getElementById("b-svc");
-      const barberSelect = document.getElementById("b-barber");
-      const nameInput = document.getElementById("b-name");
-      const confirmBox = document.getElementById("b-confirm");
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Barbería Monteoro, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6.5 19.5L19.5 6.5M6.5 6.5L13 13M19.5 19.5L15 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <circle cx="8" cy="18" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Barbería Monteoro</span>
+          <span class="brand-sub">Oficio de sillón · Miraflores</span>
+        </span>
+      </a>
 
-      document.querySelectorAll("[data-pick-svc]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          svcSelect.value = btn.dataset.pickSvc;
-          document.getElementById("agenda").scrollIntoView({ behavior: "smooth" });
-        });
-      });
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#pizarra">Tarifas</a>
+        <a href="#equipo">Barberos</a>
+        <a href="#como-funciona">Tu cita</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
 
-      document.querySelectorAll(".slot").forEach((s) => {
-        s.addEventListener("click", () => {
-          chosenSlot = s.dataset.slot;
-          document.querySelectorAll(".slot").forEach((x) => x.classList.toggle("active", x === s));
-        });
-      });
+      <a class="btn btn-brass header-cta" href="#agenda">Reservar turno</a>
+    </div>
+  </header>
 
-      const barberForm = document.getElementById("barber-form");
-      barberForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const submitBtn = barberForm.querySelector('button[type="submit"]');
-        if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
-        const code = `NC-${Math.floor(1000 + Math.random() * 9000)}`;
-        const who = (nameInput.value || "Cliente").trim();
-        const msg = `Hola Navaja & Cedro (ejemplo), soy ${who}. Reservo ${svcSelect.value} con ${barberSelect.value} a las ${chosenSlot}. Ticket: ${code}.`;
-        confirmBox.innerHTML = `<strong>Cita reservada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(svcSelect.value)} con ${escapeHtml(barberSelect.value)} (${escapeHtml(chosenSlot)}).<br><a class="wa-link" href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp →</a>`;
-        confirmBox.hidden = false;
-        setTimeout(() => {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }
-        }, 250);
-      });
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-        }, { threshold: 0.12 });
-        document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
-      } else {
-        document.querySelectorAll("[data-anim]").forEach((el) => el.classList.add("is-in"));
-      }
-    })();
-  </script>
+  <main id="contenido-principal">
+    <!-- PORTADA ASIMÉTRICA DIVIDIDA -->
+    <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-media-col">
+          <div class="curtain-frame">
+            <picture>
+              <source type="image/avif" srcset="assets/img/servicio-barberia-480.avif 480w, assets/img/servicio-barberia-1280.avif 1280w, assets/img/servicio-barberia-2400.avif 2400w" sizes="(min-width: 860px) 48vw, 100vw">
+              <img src="assets/img/servicio-barberia-1280.jpg" srcset="assets/img/servicio-barberia-480.jpg 480w, assets/img/servicio-barberia-1280.jpg 1280w, assets/img/servicio-barberia-2400.jpg 2400w" sizes="(min-width: 860px) 48vw, 100vw" width="1280" height="960" fetchpriority="high" decoding="async" alt="Barbero de Monteoro perfilando una barba con tijera y peine de precisión">
+            </picture>
+            <div class="media-stamp">
+              <span>Sillón 01 · Corte &amp; Navaja</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-copy-col">
+          <div class="hero-copy-inner">
+            <p class="eyebrow">Av. Larco 420, Miraflores · Mar–Dom 10:00–21:00</p>
+            <h1 id="hero-title">Corte firme, navaja tibia y hora respetada.</h1>
+            <p class="hero-lead">
+              En Barbería Monteoro trabajamos con agenda por sillón para dedicarle el tiempo completo a tu degradado, tu barba y tu acabado, sin filas ni apuros.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-brass btn-lg" href="#agenda">Reservar turno hoy</a>
+              <a class="btn btn-outline-light btn-lg" href="#pizarra">Ver pizarra de precios</a>
+            </div>
+
+            <dl class="hero-facts" aria-label="Información rápida del local">
+              <div class="hero-fact">
+                <dt>Horario hoy</dt>
+                <dd>Mar–Dom · 10:00 a 21:00</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Dirección</dt>
+                <dd>Av. Larco 420, Miraflores</dd>
+              </div>
+              <div class="hero-fact">
+                <dt>Desde</dt>
+                <dd>S/ 20 perfilado · S/ 35 corte</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESPALDO Y RESEÑAS -->
+    <section class="section section-bone" aria-labelledby="resenas-title">
+      <div class="container">
+        <div class="proof-header">
+          <div>
+            <p class="kicker">Lo que comentan quienes vuelven cada mes</p>
+            <h2 id="resenas-title" class="section-title">Puntualidad de taller y mano consistente</h2>
+          </div>
+          <div class="rating-plate" aria-label="Calificación promedio 4.9 de 5 basada en 280 visitas registradas">
+            <span class="rating-score">4.9</span>
+            <div class="rating-meta">
+              <span class="rating-stars" aria-hidden="true">★★★★★</span>
+              <span>280 visitas frecuentes al mes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">“Reservé a las 18:30 con Mateo y a las 18:31 ya estaba en el sillón. El fade bajó limpio y el contorno duró impecable dos semanas.”</p>
+            <footer class="review-author">
+              <strong>Diego Santamaría</strong>
+              <span>Cliente habitual · Corte Clásico o Fade</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“La toalla caliente con eucalipto antes de la navaja marca la diferencia. Salgo sin irritación y con la barba simétrica desde el primer pase.”</p>
+            <footer class="review-author">
+              <strong>Carlos Benavides</strong>
+              <span>Miraflores · Barba &amp; Toalla Caliente</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">“Renzo corta a tijera con paciencia y escucha cómo crece el cabello. Se nota cuando el barbero no tiene a diez personas esperando atrás.”</p>
+            <footer class="review-author">
+              <strong>Martín Lozada</strong>
+              <span>San Isidro · Ritual Completo</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ SIN FILAS NI CORTES APURADOS -->
+    <section class="section section-dark" aria-labelledby="problema-title">
+      <div class="container">
+        <div class="split-editorial">
+          <div class="split-left">
+            <p class="kicker kicker-brass">Por qué nació Monteoro</p>
+            <h2 id="problema-title" class="section-title">Sin filas eternas ni cortes hechos a la carrera</h2>
+            <p class="body-muted">
+              Llegas con una hora justa antes de una reunión y terminas esperando cuarenta minutos mirando el reloj. Luego el barbero acelera la máquina para atender al siguiente. Cambiamos esa rutina desde el primer día.
+            </p>
+          </div>
+
+          <div class="contrast-board">
+            <div class="contrast-col contrast-avoid">
+              <h3>Lo que dejamos fuera</h3>
+              <ul>
+                <li>Sillas llenas sin hora confirmada ni orden claro.</li>
+                <li>Cortes de doce minutos que pierden forma al primer lavado.</li>
+                <li>Cuchillas reutilizadas o navajas sin preparación de piel.</li>
+              </ul>
+            </div>
+            <div class="contrast-col contrast-keep">
+              <h3>Cómo trabajamos aquí</h3>
+              <ul>
+                <li>Bloques cerrados de 40 a 65 minutos exclusivos para ti.</li>
+                <li>Revisión de caída natural, remolinos y proporción antes de cortar.</li>
+                <li>Instrumental esterilizado, toalla tibia y acabado con productos neutros.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIZARRA DE SERVICIOS POR PESTAÑAS -->
+    <section id="pizarra" class="section section-bone" aria-labelledby="pizarra-title">
+      <div class="container">
+        <div class="board-head">
+          <div>
+            <p class="kicker">Pizarra de servicios</p>
+            <h2 id="pizarra-title" class="section-title">Tarifas claras antes de sentarte</h2>
+          </div>
+
+          <div class="tabs-bar" role="tablist" aria-label="Filtrar servicios por categoría">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="todos">Todos (4)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cortes">Cortes</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="barba">Barba y Ritual</button>
+          </div>
+        </div>
+
+        <div id="pizarra-panel" class="board-panel" role="tabpanel" aria-live="polite">
+          <ul id="service-board-list" class="service-rows">
+            <!-- Renderizado por app.js y contenido inicial accesible -->
+            <li class="service-row" data-category="cortes">
+              <div class="service-info">
+                <div class="service-top">
+                  <h3>Corte Clásico o Fade</h3>
+                  <span class="service-duration">40 min</span>
+                </div>
+                <p>Diagnóstico rápido, corte a tijera o degradado a máquina, perfilado a navaja y lavado ligero.</p>
+              </div>
+              <div class="service-action">
+                <span class="service-price">S/ 35</span>
+                <button type="button" class="btn btn-leather btn-select-service" data-service="Corte Clásico o Fade">Elegir</button>
+              </div>
+            </li>
+
+            <li class="service-row" data-category="barba">
+              <div class="service-info">
+                <div class="service-top">
+                  <h3>Barba &amp; Toalla Caliente</h3>
+                  <span class="service-duration">25 min</span>
+                </div>
+                <p>Vapor aromático, espuma densa, perfilado geométrico a navaja y bálsamo hidratante frío.</p>
+              </div>
+              <div class="service-action">
+                <span class="service-price">S/ 25</span>
+                <button type="button" class="btn btn-leather btn-select-service" data-service="Barba & Toalla Caliente">Elegir</button>
+              </div>
+            </li>
+
+            <li class="service-row" data-category="barba">
+              <div class="service-info">
+                <div class="service-top">
+                  <h3>Ritual Completo (Corte + Barba)</h3>
+                  <span class="service-duration">65 min</span>
+                </div>
+                <p>Sesión integral de corte clásico o fade junto con barba a toalla caliente, lavado y peinado.</p>
+              </div>
+              <div class="service-action">
+                <span class="service-price">S/ 55</span>
+                <button type="button" class="btn btn-leather btn-select-service" data-service="Ritual Completo (Corte + Barba)">Elegir</button>
+              </div>
+            </li>
+
+            <li class="service-row" data-category="barba">
+              <div class="service-info">
+                <div class="service-top">
+                  <h3>Perfilado Express</h3>
+                  <span class="service-duration">15 min</span>
+                </div>
+                <p>Limpieza de patillas, nuca y línea superior de mejillas para mantener tu corte entre visitas.</p>
+              </div>
+              <div class="service-action">
+                <span class="service-price">S/ 20</span>
+                <button type="button" class="btn btn-leather btn-select-service" data-service="Perfilado Express">Elegir</button>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO DE BARBEROS Y OFICIO -->
+    <section id="equipo" class="section section-dark" aria-labelledby="equipo-title">
+      <div class="container">
+        <div class="team-intro">
+          <div>
+            <p class="kicker kicker-brass">Nuestro oficio y equipo</p>
+            <h2 id="equipo-title" class="section-title">Tres barberos con firma propia</h2>
+          </div>
+          <p class="body-muted team-lead">
+            Sillones de cuero curtido, iluminación neutra para ver cada línea del degradado y música a volumen de conversación. Elige con quién quieres atenderte.
+          </p>
+        </div>
+
+        <figure class="salon-banner">
+          <picture>
+            <source type="image/avif" srcset="assets/img/hero-barberia-480.avif 480w, assets/img/hero-barberia-1280.avif 1280w, assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 1120px) 1080px, 94vw">
+            <img src="assets/img/hero-barberia-1280.jpg" srcset="assets/img/hero-barberia-480.jpg 480w, assets/img/hero-barberia-1280.jpg 1280w, assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 1120px) 1080px, 94vw" width="1280" height="720" loading="lazy" decoding="async" alt="Interior clásico de Barbería Monteoro con sillones de cuero, estaciones de madera y espejos enmarcados en latón">
+          </picture>
+          <figcaption>Estación principal · Av. Larco 420, Miraflores</figcaption>
+        </figure>
+
+        <div class="barbers-grid">
+          <article class="barber-card">
+            <div class="barber-num">01</div>
+            <h3>Mateo Ríos</h3>
+            <p class="barber-role">Master Barber · Fade &amp; Navaja</p>
+            <p class="barber-bio">Especialista en degradados altos y medios con transiciones limpias y contornos marcados a navaja.</p>
+            <button type="button" class="btn btn-outline-brass btn-select-barber" data-barber="Mateo Ríos">Elegir a Mateo</button>
+          </article>
+
+          <article class="barber-card">
+            <div class="barber-num">02</div>
+            <h3>Renzo Tapia</h3>
+            <p class="barber-role">Barbero Senior · Tijera</p>
+            <p class="barber-bio">Dominio de cortes clásicos ejecutivos, cabellos largos con movimiento y control de remolinos difíciles.</p>
+            <button type="button" class="btn btn-outline-brass btn-select-barber" data-barber="Renzo Tapia">Elegir a Renzo</button>
+          </article>
+
+          <article class="barber-card">
+            <div class="barber-num">03</div>
+            <h3>Sebastián Cruz</h3>
+            <p class="barber-role">Grooming &amp; Barba</p>
+            <p class="barber-bio">Diseño de barba según estructura facial, ritual de toallas calientes y cuidado de piel sensible.</p>
+            <button type="button" class="btn btn-outline-brass btn-select-barber" data-barber="Sebastián Cruz">Elegir a Sebastián</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA TU CITA -->
+    <section id="como-funciona" class="section section-bone" aria-labelledby="pasos-title">
+      <div class="container">
+        <p class="kicker">Sin trámites ni esperas</p>
+        <h2 id="pasos-title" class="section-title">Cómo funciona tu cita en tres pasos</h2>
+
+        <ol class="steps-grid">
+          <li class="step-item">
+            <span class="step-index">01</span>
+            <h3>Escoge servicio y barbero</h3>
+            <p>Selecciona tu corte o ritual en la pizarra y elige el sillón de tu preferencia o el primero disponible.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-index">02</span>
+            <h3>Bloquea tu hora de hoy</h3>
+            <p>Elige una franja horaria, escribe tu nombre y obtén tu código de ticket al instante sin pagos adelantados.</p>
+          </li>
+          <li class="step-item">
+            <span class="step-index">03</span>
+            <h3>Llega directo al sillón</h3>
+            <p>Te esperamos cinco minutos antes con agua fría o café pasado. Pagas al terminar con efectivo, Yape, Plin o tarjeta.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- AGENDA INTERACTIVA -->
+    <section id="agenda" class="section section-dark" aria-labelledby="agenda-title">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-form-wrap">
+            <p class="kicker kicker-brass">Agenda del día</p>
+            <h2 id="agenda-title" class="section-title">Reserva tu sillón hoy</h2>
+            <p class="body-muted">
+              Completa tus datos y genera tu comprobante de turno con mensaje listo para copiar.
+            </p>
+
+            <form id="booking-form" class="booking-form" novalidate>
+              <div class="field">
+                <label for="service-select">Servicio</label>
+                <select id="service-select" name="service">
+                  <option value="Corte Clásico o Fade">Corte Clásico o Fade — S/ 35 (40 min)</option>
+                  <option value="Barba & Toalla Caliente">Barba &amp; Toalla Caliente — S/ 25 (25 min)</option>
+                  <option value="Ritual Completo (Corte + Barba)">Ritual Completo (Corte + Barba) — S/ 55 (65 min)</option>
+                  <option value="Perfilado Express">Perfilado Express — S/ 20 (15 min)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="barber-select">Barbero</label>
+                <select id="barber-select" name="barber">
+                  <option value="Mateo Ríos">Mateo Ríos (Fade &amp; Navaja)</option>
+                  <option value="Renzo Tapia">Renzo Tapia (Tijera)</option>
+                  <option value="Sebastián Cruz">Sebastián Cruz (Grooming &amp; Barba)</option>
+                  <option value="Primer barbero disponible">Primer barbero disponible</option>
+                </select>
+              </div>
+
+              <fieldset class="field slots-fieldset">
+                <legend>Horario disponible hoy</legend>
+                <div class="slots-grid" role="group" aria-label="Horarios de hoy">
+                  <button type="button" class="slot-btn is-selected" data-time="11:00" aria-pressed="true">11:00</button>
+                  <button type="button" class="slot-btn" data-time="13:30" aria-pressed="false">13:30</button>
+                  <button type="button" class="slot-btn" data-time="16:00" aria-pressed="false">16:00</button>
+                  <button type="button" class="slot-btn" data-time="18:30" aria-pressed="false">18:30</button>
+                  <button type="button" class="slot-btn" data-time="20:00" aria-pressed="false">20:00</button>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="client-name">Tu nombre completo</label>
+                <input id="client-name" name="clientName" type="text" autocomplete="name" placeholder="Ej. Rodrigo Mendoza" aria-describedby="name-error" required>
+                <p id="name-error" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="client-note">Indicación opcional</label>
+                <input id="client-note" name="clientNote" type="text" placeholder="Ej. Degradado medio, barba corta natural">
+              </div>
+
+              <button id="booking-submit" type="submit" class="btn btn-brass btn-lg btn-block">
+                Confirmar reserva de turno
+              </button>
+            </form>
+          </div>
+
+          <aside class="booking-ticket-col" aria-live="polite">
+            <div id="ticket-empty" class="ticket-box ticket-empty">
+              <p class="ticket-label">Vista previa del comprobante</p>
+              <h3>Aún no has confirmado tu turno</h3>
+              <p>Elige tu servicio, barbero y horario de hoy. Al confirmar verás aquí tu código de reserva <strong>MO-xxxx</strong> y el texto listo para copiar.</p>
+              <dl class="preview-summary">
+                <div>
+                  <dt>Servicio elegido</dt>
+                  <dd id="preview-service">Corte Clásico o Fade · S/ 35</dd>
+                </div>
+                <div>
+                  <dt>Barbero</dt>
+                  <dd id="preview-barber">Mateo Ríos</dd>
+                </div>
+                <div>
+                  <dt>Hora hoy</dt>
+                  <dd id="preview-time">11:00</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div id="ticket-confirmed" class="ticket-box ticket-confirmed" role="status" hidden>
+              <div class="ticket-top">
+                <div>
+                  <p class="ticket-label">Turno confirmado</p>
+                  <h3 id="ticket-code" class="ticket-code">MO-4821</h3>
+                </div>
+                <span class="ticket-badge">Reservado</span>
+              </div>
+
+              <dl class="ticket-details">
+                <div>
+                  <dt>Cliente</dt>
+                  <dd id="ticket-client">—</dd>
+                </div>
+                <div>
+                  <dt>Servicio</dt>
+                  <dd id="ticket-service">—</dd>
+                </div>
+                <div>
+                  <dt>Barbero</dt>
+                  <dd id="ticket-barber">—</dd>
+                </div>
+                <div>
+                  <dt>Horario</dt>
+                  <dd id="ticket-time">—</dd>
+                </div>
+                <div>
+                  <dt>Tarifa estimada</dt>
+                  <dd id="ticket-price">—</dd>
+                </div>
+                <div>
+                  <dt>Local</dt>
+                  <dd>Av. Larco 420, Miraflores</dd>
+                </div>
+              </dl>
+
+              <div class="wa-preview">
+                <p class="wa-label">Mensaje listo para WhatsApp</p>
+                <pre id="wa-message-text" class="wa-text"></pre>
+                <div class="wa-actions">
+                  <button id="copy-message-btn" type="button" class="btn btn-brass">Copiar mensaje</button>
+                  <button id="reset-booking-btn" type="button" class="btn btn-outline-light">Nueva reserva</button>
+                </div>
+                <p id="copy-feedback" class="copy-feedback" role="status" aria-live="polite"></p>
+                <p class="simulation-note">Simulación de portafolio: no envía mensajes a números reales.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section section-bone" aria-labelledby="faq-title">
+      <div class="container faq-container">
+        <p class="kicker">Dudas frecuentes</p>
+        <h2 id="faq-title" class="section-title">Antes de visitarnos</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Necesito pagar un adelanto para separar mi turno?</summary>
+            <p>No. Tu hora queda separada solo con tu nombre. Abonas al terminar el servicio en el local con efectivo, Yape, Plin o tarjeta de débito y crédito.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuánta tolerancia tienen si llego unos minutos tarde?</summary>
+            <p>Guardamos tu sillón hasta 10 minutos después de la hora agendada. Si surge un imprevisto en el tráfico de Miraflores, puedes reprogramar para el siguiente bloque libre.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué incluye exactamente la Barba &amp; Toalla Caliente?</summary>
+            <p>Incluye recorte de volumen con máquina y tijera, dos pasadas de toalla caliente con esencia de eucalipto, espuma de afeitar, perfilado a navaja y bálsamo calmante.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Atienden sin cita previa?</summary>
+            <p>Si tenemos un sillón libre en ese momento te atendemos con gusto, pero recomendamos reservar aquí para garantizar tu horario y barbero sin esperas.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuentan con estacionamiento cerca del local?</summary>
+            <p>Sí, hay una playa de estacionamiento pública a media cuadra sobre la Av. Larco y espacio para bicicletas dentro del ingreso del edificio.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section section-cta" aria-labelledby="cta-final-title">
+      <div class="container cta-final-inner">
+        <div>
+          <p class="kicker kicker-brass">Tu sillón te espera</p>
+          <h2 id="cta-final-title" class="section-title">Asegura tu corte de esta semana hoy mismo</h2>
+        </div>
+        <a class="btn btn-brass btn-lg" href="#agenda">Ir a la agenda</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">Barbería Monteoro</p>
+        <p class="footer-copy">Corte clásico, fade y barbería tradicional por cita en Miraflores.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Visítanos</p>
+        <p class="footer-copy">Av. Larco 420, Miraflores, Lima<br>Mar–Dom · 10:00 a 21:00<br>Tel. (01) 555-0142</p>
+      </div>
+      <div>
+        <p class="footer-heading">Aviso de portafolio</p>
+        <p class="footer-copy">Sitio de muestra de portafolio. Nombres, precios, reseñas y reservas corresponden a un negocio ficticio.</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

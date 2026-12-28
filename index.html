@@ -1,55 +1,805 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-PE">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portafolio Web — Portafolio (9 Proyectos)</title>
+  <title>Portafolio Web por Rubro — 30 Sitios de Muestra</title>
+  <meta name="description" content="Catálogo de 30 sitios web demostrativos organizados en 10 rubros de negocio (3 propuestas por rubro): barberías, veterinarias, cevicherías, constructoras, clínicas dentales, cafeterías, microfinancieras, bodegas, gimnasios y panaderías.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: "Inter", system-ui, sans-serif; background: #f5f5f2; color: #141414; padding: clamp(1.5rem, 4vw, 3rem) 1.25rem; }
-    .wrap { max-width: 1140px; margin: 0 auto; }
-    .eyebrow { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #666; margin: 0 0 0.4rem; }
-    h1 { margin: 0 0 0.5rem; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -0.025em; }
-    .lead { margin: 0 0 2rem; color: #525252; max-width: 64ch; }
-    h2 { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; color: #525252; margin: 2rem 0 1rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.15rem; }
-    .card {
-      background: #fff; border: 1px solid #e3e3de; border-radius: 14px; padding: 1.25rem;
-      display: flex; flex-direction: column; gap: 0.55rem; text-decoration: none; color: inherit;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-soft: #eeeae1;
+      --ink: #171715;
+      --muted: #55534c;
+      --line: #ded9ce;
+      --accent: #183a37;
+      --accent-soft: #e4efed;
+      --highlight: #b4532a;
+      --radius: 16px;
+      --shadow: 0 14px 32px -22px rgba(23, 23, 21, 0.28);
     }
-    .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -18px rgba(0,0,0,0.22); }
-    .dot { width: 100%; height: 6px; border-radius: 999px; margin-bottom: 0.35rem; }
-    .card strong { font-size: 1.12rem; }
-    .card span { font-size: 0.85rem; color: #5c5c5c; flex: 1; }
-    .card small { font-size: 0.76rem; font-weight: 600; color: #141414; margin-top: 0.35rem; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2.5px solid var(--highlight); outline-offset: 3px; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      padding: 0.75rem 1rem;
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; border-radius: 8px; }
+
+    .notice-bar {
+      background: var(--ink);
+      color: #ece9e1;
+      font-size: 0.82rem;
+      padding: 0.55rem 1.25rem;
+      text-align: center;
+    }
+
+    .wrap {
+      width: min(100% - 2rem, 1180px);
+      margin-inline: auto;
+    }
+
+    .hero {
+      padding: clamp(2.25rem, 5vw, 4rem) 0 1.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-top {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--highlight);
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(2rem, 4.8vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 66ch;
+      font-size: 1.02rem;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      min-width: 132px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.05;
+      color: var(--accent);
+    }
+
+    .stat-pill span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .filter-shell {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem 0;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      padding-bottom: 0.15rem;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+    }
+
+    .filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .filter-chip.is-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .catalog-status {
+      margin: 1.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .rubro-section {
+      padding: 2rem 0 0.5rem;
+    }
+
+    .rubro-section[hidden] { display: none; }
+
+    .rubro-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .rubro-head h2 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+      color: var(--ink);
+    }
+
+    .rubro-count {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+
+    .card:hover {
+      transform: translate3d(0, -3px, 0);
+      box-shadow: var(--shadow);
+      border-color: #c7c0b0;
+    }
+
+    .swatch {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .card-tag {
+      flex: 0 0 auto;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .card-tag--new {
+      background: #fbece5;
+      color: #9e3d19;
+    }
+
+    .card-desc {
+      margin: 0;
+      font-size: 0.91rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.65rem;
+      margin-top: 0.25rem;
+      border-top: 1px dashed var(--line);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .site-footer {
+      margin-top: 3.25rem;
+      padding: 2rem 0 2.75rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .hero-top { grid-template-columns: 1.3fr auto; }
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <p class="eyebrow">Portafolio · Portafolio Frontend</p>
-    <h1>9 Sitios Web por Rubro</h1>
-    <p class="lead">Cada proyecto tiene identidad visual, tipografía, arquitectura y herramienta interactiva propia, con imágenes AVIF/JPG responsivas y WebGL displacement.</p>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo de sitios</a>
 
-    <h2>5 Nuevos Negocios</h2>
-    <div class="grid">
-      <a class="card" href="barberia/index.html"><div class="dot" style="background:linear-gradient(90deg,#0e0e0e,#c59b5f)"></div><strong>Navaja &amp; Cedro · Barbería</strong><span>Barra lateral fija oscura, latón, Syne + Space Mono y reserva por barbero.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="clinica-dental/index.html"><div class="dot" style="background:linear-gradient(90deg,#0e4d58,#2a9d8f)"></div><strong>Sonrisa Clara · Clínica Dental</strong><span>Diseño nórdico limpio, Instrument Serif + DM Sans y explorador de tratamientos.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="veterinaria/index.html"><div class="dot" style="background:linear-gradient(90deg,#2d6a4f,#d95b3c)"></div><strong>Patitas al Día · Veterinaria</strong><span>Bento cálido, Fredoka + Work Sans y cotizador de baño/cita por tamaño.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="gimnasio/index.html"><div class="dot" style="background:linear-gradient(90deg,#09090b,#c8ff00)"></div><strong>Pulso 24 · Gimnasio Funcional</strong><span>Brutalismo deportivo, Anton + Chakra Petch, horario filtrable y pase gratis.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="restaurante/index.html"><div class="dot" style="background:linear-gradient(90deg,#0b253a,#c84b31)"></div><strong>Brasa Marina · Cevichería</strong><span>Editorial costero peruano, Bodoni Moda + Sora, carta por tiempos y reserva.</span><small>Abrir sitio →</small></a>
-    </div>
+  <div class="notice-bar" role="note">
+    Catálogo demostrativo · Todas las marcas, precios, direcciones, teléfonos y reseñas son de ejemplo.
+  </div>
 
-    <h2>4 Proyectos Previos</h2>
-    <div class="grid">
-      <a class="card" href="cafeteria/index.html"><div class="dot" style="background:linear-gradient(90deg,#2b1a12,#b34b2f)"></div><strong>Bruma &amp; Grano · Cafetería</strong><span>Marrones café y terracota + plano SVG interactivo para agendar mesas.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="microfinanciera/index.html"><div class="dot" style="background:linear-gradient(90deg,#0c0d0f,#f5b800)"></div><strong>SolFirme · Microfinanciera</strong><span>Amarillo y negro, préstamos semanales (máx. 20%) y equipo de 8 asesores.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="bodega/index.html"><div class="dot" style="background:linear-gradient(90deg,#194d33,#c2561f)"></div><strong>La Esquina Fresca · Bodega</strong><span>Verde mercado y crema + canasta interactiva de pedido rápido en soles.</span><small>Abrir sitio →</small></a>
-      <a class="card" href="panaderia/index.html"><div class="dot" style="background:linear-gradient(90deg,#1f1c19,#8b5a2b)"></div><strong>Horno de Trigo · Panadería</strong><span>Boulangerie luminosa (Italiana + Lato) + pedido por soles al mostrador.</span><small>Abrir sitio →</small></a>
+  <header class="hero">
+    <div class="wrap hero-top">
+      <div>
+        <p class="eyebrow">Portafolio de páginas web para negocios</p>
+        <h1>30 Sitios Web Organizados por Rubro</h1>
+        <p class="lead">
+          Explora 3 estilos distintos por cada rubro, pensados para dueños de negocio: cada sitio tiene identidad propia, precios claros en soles y una herramienta útil para recibir citas, pedidos o cotizaciones desde celular y computadora.
+        </p>
+      </div>
+      <div class="stats-row" aria-label="Resumen del portafolio">
+        <div class="stat-pill">
+          <strong>30</strong>
+          <span>Sitios de muestra</span>
+        </div>
+        <div class="stat-pill">
+          <strong>10</strong>
+          <span>Rubros de negocio</span>
+        </div>
+      </div>
     </div>
+  </header>
+
+  <nav class="filter-shell" aria-label="Filtrar proyectos por rubro">
+    <div class="wrap">
+      <div class="filter-bar" role="tablist" aria-label="Rubros disponibles">
+        <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-rubro="todos">Todos (30)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="barberia">Barbería (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="veterinaria">Veterinaria (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="cevicheria">Cevichería (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="constructora">Constructora (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="clinica-dental">Clínica dental (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="cafeteria">Cafetería (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="microfinanciera">Microfinanciera (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="bodega">Bodega (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="gimnasio">Gimnasio (3)</button>
+        <button type="button" class="filter-chip" role="tab" aria-selected="false" data-rubro="panaderia">Panadería (3)</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="catalogo" class="wrap">
+    <p class="catalog-status" id="catalog-status" aria-live="polite">Mostrando los 30 proyectos en 10 rubros.</p>
+
+    <!-- 1. BARBERÍA -->
+    <section class="rubro-section" data-rubro-group="barberia" aria-labelledby="rubro-barberia">
+      <div class="rubro-head">
+        <h2 id="rubro-barberia">Barbería</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="barberia/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#18181b 0%,#9a5b2f 55%,#c89b54 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Barbería Monteoro</h3>
+            <span class="card-tag card-tag--new">Renovada</span>
+          </div>
+          <p class="card-desc">Portada dividida con foto editorial, pizarra de cortes y barba por pestañas, equipo de barberos y reserva directa de turno por horario.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="barberia-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#141413 0%,#1f3a33 55%,#b89352 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Casa Tijera</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Diseño luminoso estilo revista con barra rápida de cita en portada, vista intercambiable entre paquetes y galería del salón, y fichas de barberos.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="barberia-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#0e1116 0%,#1d4ed8 65%,#cbd5e1 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Filo Urbano</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Portada en bloques con horarios libres de hoy a primera vista, cinta pausable de servicios, tarifas filtrables, galería deslizable y turno rápido.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. VETERINARIA -->
+    <section class="rubro-section" data-rubro-group="veterinaria" aria-labelledby="rubro-veterinaria">
+      <div class="rubro-head">
+        <h2 id="rubro-veterinaria">Veterinaria</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="veterinaria/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#234e43 0%,#d96b4f 65%,#eae2d3 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Veterinaria Alborada</h3>
+            <span class="card-tag card-tag--new">Renovada</span>
+          </div>
+          <p class="card-desc">Portada fotográfica con tarjeta de triaje rápido y teléfono visible, selector por tipo de mascota y cotizador en soles para baño, consulta y vacunas.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="veterinaria-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#133c4b 0%,#d48a3b 65%,#d9ece7 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Hospital Veterinario Nido Verde</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Propuesta de atención 24 horas con recorrido guiado de consulta, tabla comparativa de planes preventivos, tres sedes y pre-registro de urgencias.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="veterinaria-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1b2a4a 0%,#c85a32 60%,#eab308 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Clínica Sol y Bigote</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Portada en mosaico con reserva inmediata en el centro, comparador deslizable de peluquería canina, precios claros y carrusel de opiniones.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. CEVICHERÍA -->
+    <section class="rubro-section" data-rubro-group="cevicheria" aria-labelledby="rubro-cevicheria">
+      <div class="rubro-head">
+        <h2 id="rubro-cevicheria">Cevichería y Cocina Marina</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="restaurante/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#102438 0%,#b83b2a 60%,#c79348 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Brasa Marina</h3>
+            <span class="card-tag card-tag--new">Renovada</span>
+          </div>
+          <p class="card-desc">Portada con fotos y precios de platos estrella desde el primer vistazo, carta visual filtrable con visor ampliado y reserva de mesa o recojo.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="cevicheria-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1446a0 0%,#e5a91a 65%,#f3efe6 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Caleta Sur</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Pantalla dividida con pizarra interactiva de pesca del día, cartas de doble vista, combos familiares y resumen de pedido rápido en soles.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="cevicheria-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1e4638 0%,#c43e2f 60%,#f4f1ea 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Marisma</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Portada panorámica de barra fría con efecto sutil de agua, carta dividida por momentos, menú degustación de cinco tiempos y reserva de barra.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. CONSTRUCTORA -->
+    <section class="rubro-section" data-rubro-group="constructora" aria-labelledby="rubro-constructora">
+      <div class="rubro-head">
+        <h2 id="rubro-constructora">Constructora</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="constructora/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#161614 0%,#d4844a 65%,#e7e3da 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Vértice Constructora</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Sitio corporativo de arquitectura e ingeniería a precio cerrado con obras filtrables por categoría, fichas técnicas y estimador de presupuesto.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="constructora-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1e242b 0%,#d95d24 65%,#eceae4 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Cimiento Andino Obras</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Estilo plano técnico para remodelaciones y casas llave en mano con línea de tiempo de obra, estimador por m² en soles y visita técnica.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="constructora-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#141413 0%,#8c6a43 60%,#f5f2eb 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Atelier Piedra &amp; Luz</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Portada de galería arquitectónica para reformas y proyectos boutique con portafolio filtrable, ficha detallada por obra y agenda de reunión.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. CLÍNICA DENTAL -->
+    <section class="rubro-section" data-rubro-group="clinica-dental" aria-labelledby="rubro-dental">
+      <div class="rubro-head">
+        <h2 id="rubro-dental">Clínica Dental</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="clinica-dental/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#0e4d58 0%,#2a9d8f 70%,#dbe6ea 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Sonrisa Clara</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Diseño sereno y luminoso con explorador de tratamientos odontológicos, tarifas referenciales en soles y agenda rápida de evaluación.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="clinica-dental-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1d3557 0%,#457b9d 55%,#e07a5f 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Centro Dental Alba</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Clínica familiar y odontopediatría con orientador de consulta por necesidad, acordeón claro de tratamientos en soles y reserva de evaluación.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="clinica-dental-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#161b22 0%,#0f766e 60%,#b89758 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">OdontoNorte Especialistas</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Implantología y rehabilitación oral con selector de fases clínicas, calculadora de cuotas sin interés en soles y pre-reserva de consulta.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 6. CAFETERÍA -->
+    <section class="rubro-section" data-rubro-group="cafeteria" aria-labelledby="rubro-cafeteria">
+      <div class="rubro-head">
+        <h2 id="rubro-cafeteria">Cafetería</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="cafeteria/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#2b1a12 0%,#b34b2f 65%,#efe7dc 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Bruma &amp; Grano</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Cafetería de especialidad cálida con menú destacado filtrable, galería ampliable y plano interactivo para elegir y agendar tu mesa.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="cafeteria-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#231914 0%,#a85832 60%,#f4efe6 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Tostaduría Alta Niebla</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Micro-tostaduría de estilo editorial con selector de orígenes peruanos, configurador de bolsas y molienda en soles y carta de barra.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="cafeteria-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#253b2f 0%,#d46a43 60%,#fbf8f1 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Café Patio Sur</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Cafetería de jardín y brunch todo el día con cinta pausable de temporada, carta filtrable y reserva eligiendo terraza, barra o mesa con enchufe.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7. MICROFINANCIERA -->
+    <section class="rubro-section" data-rubro-group="microfinanciera" aria-labelledby="rubro-microfinanciera">
+      <div class="rubro-head">
+        <h2 id="rubro-microfinanciera">Microfinanciera</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="microfinanciera/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#0c0d0f 0%,#f5b800 70%,#f4f2ec 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">SolFirme Microfinanzas</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Préstamos semanales con simulador de cuotas en soles, planes claros por monto y directorio de ocho asesores para trato directo.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="microfinanciera-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#102a43 0%,#15803d 65%,#fef3c7 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">CrediPuente Emprendedor</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Créditos para capital de trabajo con simulador directo en portada (cuota diaria, semanal o mensual en soles) y pre-evaluación en línea.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="microfinanciera-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1b4332 0%,#b45309 65%,#fbf9f5 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Cooperativa Raíz Sol</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Cooperativa cercana de crédito y ahorro con doble simulador en soles (préstamo y plazo fijo), comparativa visual y solicitud de asesoría.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. BODEGA -->
+    <section class="rubro-section" data-rubro-group="bodega" aria-labelledby="rubro-bodega">
+      <div class="rubro-head">
+        <h2 id="rubro-bodega">Bodega de Barrio</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="bodega/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#194d33 0%,#c2561f 65%,#faf7f0 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">La Esquina Fresca</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Productos frescos, pan del día y abarrotes con precios claros en soles y canasta rápida para recoger sin colas o pedir a domicilio.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="bodega-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1c1917 0%,#c83e2b 55%,#2c5e3b 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Despensa Don Mateo</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Estilo boleta de mercado con buscador de ofertas, reparto en bicicleta, lista filtrable por categoría y cálculo automático de ahorro en soles.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="bodega-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#0f1b2d 0%,#f4c430 65%,#e8f4f0 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Mercado Vecino 7/24</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Minimarket nocturno con aviso de horario extendido, armador de combos exprés (desayuno, almuerzo, noche) y resumen inmediato en soles.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 9. GIMNASIO -->
+    <section class="rubro-section" data-rubro-group="gimnasio" aria-labelledby="rubro-gimnasio">
+      <div class="rubro-head">
+        <h2 id="rubro-gimnasio">Gimnasio</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="gimnasio/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#09090b 0%,#c8ff00 75%,#27272a 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Pulso 24</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Gimnasio de entrenamiento funcional con horario filtrable por clase, membresías claras en soles y solicitud inmediata de pase de prueba.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="gimnasio-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#121316 0%,#e11d48 65%,#f4f4f5 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Club Fuerza Brava</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Gimnasio de musculación y fuerza con panel de aforo por horario, selector de objetivo que recomienda el plan ideal y pase de prueba.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="gimnasio-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#3b594f 0%,#c47d6a 60%,#f6f2ec 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Estudio Aire &amp; Centro</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Estudio luminoso de pilates reformer, yoga y movilidad con horario filtrable por disciplina y turno, cupos en vivo y reserva de mat.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 10. PANADERÍA -->
+    <section class="rubro-section" data-rubro-group="panaderia" aria-labelledby="rubro-panaderia">
+      <div class="rubro-head">
+        <h2 id="rubro-panaderia">Panadería</h2>
+        <span class="rubro-count">3 propuestas</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="panaderia/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#1f1c19 0%,#8b5a2b 65%,#f7f3ec 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Horno de Trigo</h3>
+            <span class="card-tag">Base</span>
+          </div>
+          <p class="card-desc">Panadería de barrio solo para llevar: vitrina por pestañas para armar tu bolsa pidiendo panes por soles y avisar directo al mostrador.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="panaderia-2/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#4a2c1d 0%,#c68b3a 60%,#f7f1e5 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Masa Madre La Molino</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Panadería artesanal con pizarra de horneadas del día, fichas de fermentación y bolsa de reserva en soles por horario de recojo.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+
+        <a class="card" href="panaderia-3/index.html">
+          <div class="swatch" style="background:linear-gradient(90deg,#5c3317 0%,#c93b3b 60%,#fffbf2 100%)"></div>
+          <div class="card-top">
+            <h3 class="card-title">Pan &amp; Canela Express</h3>
+            <span class="card-tag card-tag--new">Nueva</span>
+          </div>
+          <p class="card-desc">Panadería de barrio con empanadas, tortas y desayunos por pestañas según la hora del día, combos en soles y pedido rápido para llevar.</p>
+          <div class="card-footer"><span>Abrir sitio de muestra</span><span aria-hidden="true">→</span></div>
+        </a>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span><strong>Portafolio Web por Rubro</strong> · 30 ejemplos listos para adaptar a tu negocio.</span>
+      <span>Todos los datos, precios y teléfonos mostrados son demostrativos.</span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const chips = Array.from(document.querySelectorAll('[data-rubro]'));
+      const groups = Array.from(document.querySelectorAll('[data-rubro-group]'));
+      const status = document.getElementById('catalog-status');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const selected = chip.dataset.rubro;
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.classList.toggle('is-active', active);
+            c.setAttribute('aria-selected', String(active));
+          });
+
+          let visibleCards = 0;
+          let visibleGroups = 0;
+          groups.forEach((section) => {
+            const show = selected === 'todos' || section.dataset.rubroGroup === selected;
+            section.hidden = !show;
+            if (show) {
+              visibleGroups += 1;
+              visibleCards += section.querySelectorAll('.card').length;
+            }
+          });
+
+          if (status) {
+            status.textContent = selected === 'todos'
+              ? `Mostrando los ${visibleCards} proyectos en ${visibleGroups} rubros.`
+              : `Mostrando ${visibleCards} ${visibleCards === 1 ? 'proyecto' : 'proyectos'} en el rubro seleccionado.`;
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

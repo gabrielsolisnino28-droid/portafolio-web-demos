@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filo Urbano — Barbería Contemporánea y Turnos Express en Surco</title>
+  <meta name="description" content="Filo Urbano en Av. Primavera 812, Surco. Skin fade urbano, tijera texturizada, barba precisión y turnos confirmados en segundos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/corte-480.avif 480w, assets/img/corte-1280.avif 1280w, assets/img/corte-2400.avif 2400w" imagesizes="(min-width: 960px) 44vw, 94vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-bar" role="note">
+    <div class="shell demo-bar-inner">
+      <span>Muestra de portafolio · Tarifas, turnos y reseñas de ejemplo</span>
+      <span>Av. Primavera 812, Surco · Lun–Sáb 11:00–21:00</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="logo" href="#inicio" aria-label="Filo Urbano, inicio">
+        <span class="logo-box" aria-hidden="true">FU</span>
+        <span class="logo-name">Filo Urbano</span>
+      </a>
+
+      <nav class="topnav" aria-label="Navegación principal">
+        <a href="#tarifas">Tarifas</a>
+        <a href="#galeria">Estudio</a>
+        <a href="#equipo">Barberos</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="btn btn-cobalt topbar-btn" href="#reserva-express">Turno express</a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- PORTADA MODULAR EN BLOQUES ARQUITECTÓNICOS -->
+    <section id="inicio" class="hero-section" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="modular-hero">
+          <!-- Bloque 1: Titular y acceso a precios -->
+          <div class="tile tile-primary">
+            <p class="tile-tag">Surco · Barbería de precisión</p>
+            <h1 id="hero-title">Corte limpio. Turno exacto. Cero esperas.</h1>
+            <p class="tile-lead">
+              Degradados al milímetro, tijera texturizada y perfilado de barba con horarios en vivo para entrar directo al sillón.
+            </p>
+            <div class="tile-actions">
+              <a class="btn btn-cobalt btn-lg" href="#tarifas">Ver precios</a>
+              <a class="btn btn-dark-outline btn-lg" href="#reserva-express">Reservar ahora</a>
+            </div>
+          </div>
+
+          <!-- Bloque 2: Fotografía nítida de corte -->
+          <div class="tile tile-photo">
+            <picture>
+              <source type="image/avif" srcset="assets/img/corte-480.avif 480w, assets/img/corte-1280.avif 1280w, assets/img/corte-2400.avif 2400w" sizes="(min-width: 960px) 44vw, 94vw">
+              <img src="assets/img/corte-1280.jpg" srcset="assets/img/corte-480.jpg 480w, assets/img/corte-1280.jpg 1280w, assets/img/corte-2400.jpg 2400w" sizes="(min-width: 960px) 44vw, 94vw" width="864" height="1152" fetchpriority="high" decoding="async" alt="Barbero cortando el cabello de un cliente frente al espejo">
+            </picture>
+          </div>
+
+          <!-- Bloque 3: Disponibilidad de hoy con 4 horarios rápidos clicables -->
+          <div class="tile tile-slots">
+            <div class="slots-head">
+              <span class="live-dot" aria-hidden="true"></span>
+              <h2>Disponibilidad de hoy</h2>
+            </div>
+            <p class="slots-sub">Toca una hora para preseleccionar tu turno express:</p>
+            <div class="quick-slots" role="group" aria-label="Horarios rápidos disponibles hoy">
+              <button type="button" class="hero-slot-btn" data-quick-time="12:00">12:00</button>
+              <button type="button" class="hero-slot-btn" data-quick-time="14:30">14:30</button>
+              <button type="button" class="hero-slot-btn" data-quick-time="17:00">17:00</button>
+              <button type="button" class="hero-slot-btn" data-quick-time="19:30">19:30</button>
+            </div>
+          </div>
+
+          <!-- Bloque 4: Valoración de muestra -->
+          <div class="tile tile-rating">
+            <p class="rating-label">Valoración de clientes</p>
+            <p class="rating-big">4.9 ★ · 310 turnos este mes</p>
+            <p class="rating-note">Espera promedio en sillón: menos de 5 minutos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CINTA CONTINUA DE SERVICIOS PAUSABLE -->
+    <section class="ribbon-section" aria-label="Resumen de servicios y precios">
+      <div class="ribbon-controls-wrap shell">
+        <span class="ribbon-caption">Servicios destacados</span>
+        <button type="button" id="ribbon-toggle-btn" class="ribbon-toggle" aria-pressed="false">
+          Pausar cinta
+        </button>
+      </div>
+      <div id="service-ribbon" class="ribbon-viewport" tabindex="0" aria-label="Cinta de servicios, pasa el cursor o presiona el botón para pausar">
+        <div class="ribbon-track">
+          <div class="ribbon-group">
+            <span>Skin Fade Urbano · <strong>S/ 38</strong></span>
+            <span>Tijera Texturizada · <strong>S/ 42</strong></span>
+            <span>Barba Precisión · <strong>S/ 28</strong></span>
+            <span>Combo Filo Completo · <strong>S/ 60</strong></span>
+            <span>Cejas y Contorno · <strong>S/ 18</strong></span>
+            <span>Av. Primavera 812 · <strong>Surco</strong></span>
+          </div>
+          <div class="ribbon-group" aria-hidden="true">
+            <span>Skin Fade Urbano · <strong>S/ 38</strong></span>
+            <span>Tijera Texturizada · <strong>S/ 42</strong></span>
+            <span>Barba Precisión · <strong>S/ 28</strong></span>
+            <span>Combo Filo Completo · <strong>S/ 60</strong></span>
+            <span>Cejas y Contorno · <strong>S/ 18</strong></span>
+            <span>Av. Primavera 812 · <strong>Surco</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS DIRECTAS -->
+    <section class="block-section" aria-labelledby="resenas-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Opiniones directas</p>
+            <h2 id="resenas-title">Gente que prioriza puntualidad y buen degradado</h2>
+          </div>
+          <p class="head-note">Sin turnos dobles ni sorpresas en el precio al pagar.</p>
+        </div>
+
+        <div class="reviews-row">
+          <article class="review-box">
+            <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>“Andrés clavó el skin fade exactamente como lo pedí. En 35 minutos ya estaba listo y sin esperar un minuto en recepción.”</p>
+            <footer><strong>Joaquín Salazar</strong> · Skin Fade Urbano</footer>
+          </article>
+
+          <article class="review-box">
+            <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>“Reservé el bloque de las 17:00 saliendo de la oficina en Surco. Tijera texturizada súper prolija, fácil de peinar cada mañana.”</p>
+            <footer><strong>Diego Villanueva</strong> · Tijera Texturizada</footer>
+          </article>
+
+          <article class="review-box">
+            <div class="review-stars" aria-label="5 de 5 estrellas">★★★★★</div>
+            <p>“El Combo Filo Completo vale cada sol. Bruno perfiló la barba con líneas limpias sin raspar y dejó el contorno impecable.”</p>
+            <footer><strong>Franco Mendoza</strong> · Combo Filo Completo</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ FILO URBANO -->
+    <section class="block-section section-obsidian" aria-labelledby="problema-title">
+      <div class="shell">
+        <div class="problem-grid">
+          <div>
+            <p class="eyebrow eyebrow-silver">El problema que resolvemos</p>
+            <h2 id="problema-title">Basta de perder dos horas de tu tarde por un corte de treinta minutos</h2>
+          </div>
+          <div class="problem-points">
+            <div class="point-card">
+              <span class="point-code">01</span>
+              <h3>Horario real, no estimado</h3>
+              <p>Cada servicio tiene una duración exacta de 15 a 60 minutos bloqueada en agenda.</p>
+            </div>
+            <div class="point-card">
+              <span class="point-code">02</span>
+              <h3>Luz blanca de precisión</h3>
+              <p>Estaciones diseñadas para revisar cada sombra del fade y cada línea de la barba sin errores.</p>
+            </div>
+            <div class="point-card">
+              <span class="point-code">03</span>
+              <h3>Precio cerrado desde el inicio</h3>
+              <p>Lo que ves en las franjas de tarifas es exactamente lo que pagas al salir.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRANJAS COMPACTAS DE PRECIOS CON FILTRO RÁPIDO + ESTADO VACÍO -->
+    <section id="tarifas" class="block-section" aria-labelledby="tarifas-title">
+      <div class="shell">
+        <div class="prices-header">
+          <div>
+            <p class="eyebrow">Lista de tarifas</p>
+            <h2 id="tarifas-title">Franjas compactas de precios</h2>
+          </div>
+
+          <div class="filter-toolbar">
+            <div class="filter-pills" role="group" aria-label="Filtrar tarifas por categoría">
+              <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todos</button>
+              <button type="button" class="filter-btn" data-filter="corte" aria-pressed="false">Corte</button>
+              <button type="button" class="filter-btn" data-filter="barba" aria-pressed="false">Barba</button>
+              <button type="button" class="filter-btn" data-filter="combos" aria-pressed="false">Combos</button>
+            </div>
+
+            <label class="search-wrap" for="service-search">
+              <span class="sr-only">Buscar servicio por palabra clave</span>
+              <input id="service-search" type="search" placeholder="Buscar ej. fade, cejas...">
+            </label>
+          </div>
+        </div>
+
+        <ul id="price-strips-list" class="price-strips" aria-live="polite">
+          <!-- Renderizado dinámico con contenido inicial accesible -->
+          <li class="price-strip">
+            <div class="strip-main">
+              <span class="strip-cat">Corte</span>
+              <h3>Skin Fade Urbano</h3>
+              <p>Degradado rasurado limpio, conexión superior a tijera y acabado con polvo texturizador.</p>
+            </div>
+            <div class="strip-meta">
+              <span class="strip-time">35 min</span>
+              <span class="strip-cost">S/ 38</span>
+              <button type="button" class="btn btn-cobalt strip-choose" data-service="Skin Fade Urbano">Elegir</button>
+            </div>
+          </li>
+        </ul>
+
+        <div id="price-empty-state" class="empty-filter-box" role="status" hidden>
+          <h3>Ningún servicio coincide con tu búsqueda</h3>
+          <p>Prueba otra palabra o muestra todas las categorías disponibles en Filo Urbano.</p>
+          <button type="button" id="reset-filters-btn" class="btn btn-dark-outline">Mostrar todos los servicios</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERÍA HORIZONTAL DESLIZABLE AL TACTO -->
+    <section id="galeria" class="block-section section-white" aria-labelledby="galeria-title">
+      <div class="shell">
+        <div class="gallery-bar">
+          <div>
+            <p class="eyebrow">Estudio y acabados</p>
+            <h2 id="galeria-title">Desliza para recorrer el espacio</h2>
+          </div>
+
+          <div class="gallery-controls">
+            <span id="gallery-counter" class="gallery-counter" aria-live="polite">1 / 4</span>
+            <button type="button" id="gallery-prev" class="btn-icon" aria-label="Fotografía anterior">←</button>
+            <button type="button" id="gallery-next" class="btn-icon" aria-label="Fotografía siguiente">→</button>
+          </div>
+        </div>
+
+        <div id="gallery-track" class="snap-gallery" tabindex="0" aria-label="Galería horizontal deslizable de Filo Urbano">
+          <figure class="snap-slide">
+            <picture>
+              <source type="image/avif" srcset="assets/img/corte-480.avif 480w, assets/img/corte-1280.avif 1280w, assets/img/corte-2400.avif 2400w" sizes="(min-width: 860px) 520px, 86vw">
+              <img src="assets/img/corte-1280.jpg" srcset="assets/img/corte-480.jpg 480w, assets/img/corte-1280.jpg 1280w, assets/img/corte-2400.jpg 2400w" sizes="(min-width: 860px) 520px, 86vw" width="864" height="1152" loading="lazy" decoding="async" alt="Barbero cortando el cabello de un cliente frente al espejo">
+            </picture>
+            <figcaption>
+              <strong>01 · Barba Precisión</strong>
+              <span>Simetría de mejillas y contornos limpios sin irritar la piel.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="snap-slide">
+            <picture>
+              <source type="image/avif" srcset="../barberia/assets/img/hero-barberia-480.avif 480w, ../barberia/assets/img/hero-barberia-1280.avif 1280w, ../barberia/assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 860px) 520px, 86vw">
+              <img src="../barberia/assets/img/hero-barberia-1280.jpg" srcset="../barberia/assets/img/hero-barberia-480.jpg 480w, ../barberia/assets/img/hero-barberia-1280.jpg 1280w, ../barberia/assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 860px) 520px, 86vw" width="1280" height="720" loading="lazy" decoding="async" alt="Estaciones de trabajo y sillones preparados en el estudio de Filo Urbano">
+            </picture>
+            <figcaption>
+              <strong>02 · Estaciones de sillón</strong>
+              <span>Espacio amplio, herramientas esterilizadas y luz neutra en cada puesto.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="snap-slide">
+            <picture>
+              <source type="image/avif" srcset="../microfinanciera/assets/img/hero-microfinanciera-480.avif 480w, ../microfinanciera/assets/img/hero-microfinanciera-1280.avif 1280w, ../microfinanciera/assets/img/hero-microfinanciera-2400.avif 2400w" sizes="(min-width: 860px) 520px, 86vw">
+              <img src="../microfinanciera/assets/img/hero-microfinanciera-1280.jpg" srcset="../microfinanciera/assets/img/hero-microfinanciera-480.jpg 480w, ../microfinanciera/assets/img/hero-microfinanciera-1280.jpg 1280w, ../microfinanciera/assets/img/hero-microfinanciera-2400.jpg 2400w" sizes="(min-width: 860px) 520px, 86vw" width="1280" height="720" loading="lazy" decoding="async" alt="Resultado de corte urbano prolijo con laterales limpios y barba corta">
+            </picture>
+            <figcaption>
+              <strong>03 · Acabado urbano limpio</strong>
+              <span>Textura ligera en la parte superior y laterales ordenados para toda la semana.</span>
+            </figcaption>
+          </figure>
+
+          <figure class="snap-slide">
+            <picture>
+              <source type="image/avif" srcset="../barberia/assets/img/hero-barberia-480.avif 480w, ../barberia/assets/img/hero-barberia-1280.avif 1280w, ../barberia/assets/img/hero-barberia-2400.avif 2400w" sizes="(min-width: 860px) 520px, 86vw">
+              <img class="crop-right" src="../barberia/assets/img/hero-barberia-1280.jpg" srcset="../barberia/assets/img/hero-barberia-480.jpg 480w, ../barberia/assets/img/hero-barberia-1280.jpg 1280w, ../barberia/assets/img/hero-barberia-2400.jpg 2400w" sizes="(min-width: 860px) 520px, 86vw" width="1280" height="720" loading="lazy" decoding="async" alt="Detalle lateral de los sillones y zona de atención en Av. Primavera 812">
+            </picture>
+            <figcaption>
+              <strong>04 · Zona de espera breve</strong>
+              <span>Av. Primavera 812, Surco · Café frío de cortesía mientras terminan de desinfectar tu sillón.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUIPO DE BARBEROS -->
+    <section id="equipo" class="block-section" aria-labelledby="equipo-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Barberos del estudio</p>
+            <h2 id="equipo-title">Elige a tu especialista</h2>
+          </div>
+        </div>
+
+        <div class="crew-grid">
+          <article class="crew-card">
+            <span class="crew-badge">Puesto 01</span>
+            <h3>Andrés Soto</h3>
+            <p class="crew-role">Skin Fade &amp; Degradados Limpios</p>
+            <p class="crew-bio">Precisión en degradados al ras, taper fade y líneas limpias que mantienen contraste nítido.</p>
+            <button type="button" class="btn btn-dark-outline btn-pick-crew" data-barber="Andrés Soto">Reservar con Andrés</button>
+          </article>
+
+          <article class="crew-card">
+            <span class="crew-badge">Puesto 02</span>
+            <h3>Kevin Quispe</h3>
+            <p class="crew-role">Tijera Texturizada &amp; Crop</p>
+            <p class="crew-bio">Cortes modernos con movimiento natural, control de volumen y acabados sin sensación pesada.</p>
+            <button type="button" class="btn btn-dark-outline btn-pick-crew" data-barber="Kevin Quispe">Reservar con Kevin</button>
+          </article>
+
+          <article class="crew-card">
+            <span class="crew-badge">Puesto 03</span>
+            <h3>Bruno Delgado</h3>
+            <p class="crew-role">Barba Precisión &amp; Contorno</p>
+            <p class="crew-bio">Alineado geométrico, perfilado de cejas con navaja y cuidado rápido para pieles sensibles.</p>
+            <button type="button" class="btn btn-dark-outline btn-pick-crew" data-barber="Bruno Delgado">Reservar con Bruno</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 PASOS SIN ESPERA -->
+    <section class="block-section section-white" aria-labelledby="pasos-title">
+      <div class="shell">
+        <p class="eyebrow">Flujo ágil</p>
+        <h2 id="pasos-title">Tres pasos sin espera</h2>
+
+        <ol class="steps-row">
+          <li>
+            <span class="step-num">01</span>
+            <h3>Selecciona servicio y hora</h3>
+            <p>Toca uno de los bloques de hoy en portada o elige tu servicio desde la lista de tarifas.</p>
+          </li>
+          <li>
+            <span class="step-num">02</span>
+            <h3>Emite tu código express</h3>
+            <p>Ingresa tu nombre y obtén al instante tu ticket <strong>FU-xxxx</strong> listo para copiar.</p>
+          </li>
+          <li>
+            <span class="step-num">03</span>
+            <h3>Entra directo a tu puesto</h3>
+            <p>Llegas cinco minutos antes, pasas directo al sillón y pagas al terminar con Yape, Plin, tarjeta o efectivo.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- RESERVA EXPRESS INTERACTIVA -->
+    <section id="reserva-express" class="block-section section-obsidian" aria-labelledby="reserva-title">
+      <div class="shell">
+        <div class="express-grid">
+          <div>
+            <p class="eyebrow eyebrow-silver">Reserva express</p>
+            <h2 id="reserva-title">Bloquea tu horario en segundos</h2>
+            <p class="express-lead">
+              Tu turno queda registrado al instante con resumen y texto listo para WhatsApp.
+            </p>
+
+            <form id="express-form" class="express-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="exp-service">Servicio</label>
+                  <select id="exp-service" name="service">
+                    <option value="Skin Fade Urbano">Skin Fade Urbano — S/ 38 (35 min)</option>
+                    <option value="Tijera Texturizada">Tijera Texturizada — S/ 42 (45 min)</option>
+                    <option value="Barba Precisión">Barba Precisión — S/ 28 (25 min)</option>
+                    <option value="Combo Filo Completo">Combo Filo Completo — S/ 60 (60 min)</option>
+                    <option value="Cejas y Contorno">Cejas y Contorno — S/ 18 (15 min)</option>
+                  </select>
+                </div>
+
+                <div class="form-field">
+                  <label for="exp-barber">Barbero</label>
+                  <select id="exp-barber" name="barber">
+                    <option value="Andrés Soto">Andrés Soto</option>
+                    <option value="Kevin Quispe">Kevin Quispe</option>
+                    <option value="Bruno Delgado">Bruno Delgado</option>
+                    <option value="Primer puesto libre">Primer puesto libre</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="form-field slot-fieldset">
+                <legend>Horario hoy</legend>
+                <div class="exp-slots" role="group" aria-label="Seleccionar horario para hoy">
+                  <button type="button" class="exp-slot-btn is-active" data-time="12:00" aria-pressed="true">12:00</button>
+                  <button type="button" class="exp-slot-btn" data-time="14:30" aria-pressed="false">14:30</button>
+                  <button type="button" class="exp-slot-btn" data-time="17:00" aria-pressed="false">17:00</button>
+                  <button type="button" class="exp-slot-btn" data-time="19:30" aria-pressed="false">19:30</button>
+                  <button type="button" class="exp-slot-btn" data-time="20:30" aria-pressed="false">20:30</button>
+                </div>
+              </fieldset>
+
+              <div class="form-field">
+                <label for="exp-name">Tu nombre</label>
+                <input id="exp-name" type="text" autocomplete="name" placeholder="Ej. Luis Fernando Chávez" aria-describedby="exp-name-error" required>
+                <p id="exp-name-error" class="form-error" role="alert" hidden></p>
+              </div>
+
+              <button id="exp-submit" type="submit" class="btn btn-cobalt btn-lg btn-block">
+                Confirmar turno express
+              </button>
+            </form>
+          </div>
+
+          <aside class="express-receipt-col" aria-live="polite">
+            <div id="exp-empty" class="receipt-card receipt-card-empty">
+              <p class="receipt-kicker">Resumen de turno</p>
+              <h3>Listo para generar tu código</h3>
+              <p>Selecciona tu horario y escribe tu nombre para obtener el ticket <strong>FU-xxxx</strong> y copiar tu mensaje.</p>
+              <dl class="mini-dl">
+                <div><dt>Servicio</dt><dd id="live-svc">Skin Fade Urbano · S/ 38</dd></div>
+                <div><dt>Barbero</dt><dd id="live-barber">Andrés Soto</dd></div>
+                <div><dt>Hora hoy</dt><dd id="live-time">12:00</dd></div>
+              </dl>
+            </div>
+
+            <div id="exp-confirmed" class="receipt-card receipt-card-done" role="status" hidden>
+              <div class="done-head">
+                <div>
+                  <p class="receipt-kicker">Turno confirmado</p>
+                  <h3 id="done-code">FU-5182</h3>
+                </div>
+                <span class="done-pill">Activo</span>
+              </div>
+
+              <dl class="mini-dl">
+                <div><dt>Cliente</dt><dd id="done-client">—</dd></div>
+                <div><dt>Servicio</dt><dd id="done-service">—</dd></div>
+                <div><dt>Barbero</dt><dd id="done-barber">—</dd></div>
+                <div><dt>Horario</dt><dd id="done-time">—</dd></div>
+                <div><dt>Total</dt><dd id="done-price">—</dd></div>
+                <div><dt>Estudio</dt><dd>Av. Primavera 812, Surco</dd></div>
+              </dl>
+
+              <div class="done-wa">
+                <p class="wa-title">Mensaje listo para WhatsApp</p>
+                <pre id="done-wa-text" class="wa-box"></pre>
+                <div class="wa-btns">
+                  <button type="button" id="exp-copy-btn" class="btn btn-cobalt">Copiar mensaje</button>
+                  <button type="button" id="exp-reset-btn" class="btn btn-light-outline">Nuevo turno</button>
+                </div>
+                <p id="exp-copy-status" class="copy-msg" role="status" aria-live="polite"></p>
+                <p class="sim-note">Simulación de portafolio: no envía mensajes a números reales.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="block-section" aria-labelledby="faq-title">
+      <div class="shell faq-box">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2 id="faq-title">Respuestas rápidas</h2>
+
+        <div class="faq-stack">
+          <details open>
+            <summary>¿Debo pagar algo por adelantado para reservar?</summary>
+            <p>No. Reservas solo con tu nombre y pagas en el estudio al finalizar con Yape, Plin, tarjeta o efectivo.</p>
+          </details>
+          <details>
+            <summary>¿Qué diferencia hay entre Skin Fade Urbano y Tijera Texturizada?</summary>
+            <p>El Skin Fade Urbano trabaja degradado al ras en los laterales con máquina y navaja; la Tijera Texturizada se realiza principalmente a tijera para conservar largo y movimiento natural.</p>
+          </details>
+          <details>
+            <summary>¿Atienden los domingos o feriados?</summary>
+            <p>Nuestro horario regular es de lunes a sábado de 11:00 a 21:00. En feriados publicamos disponibilidad especial en esta misma página.</p>
+          </details>
+          <details>
+            <summary>¿Puedo agregar Cejas y Contorno a mi corte el mismo día?</summary>
+            <p>Sí, puedes solicitarlo al llegar o reservar directamente el servicio adicional si solo necesitas mantenimiento rápido de 15 minutos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-band" aria-labelledby="cta-final-title">
+      <div class="shell final-band-inner">
+        <div>
+          <p class="final-kicker">Turnos abiertos hoy en Surco</p>
+          <h2 id="cta-final-title">Reserva tu sillón en menos de un minuto</h2>
+        </div>
+        <a class="btn btn-white btn-lg" href="#reserva-express">Separar horario</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <div>
+        <p class="footer-brand">Filo Urbano</p>
+        <p class="footer-text">Estudio de barbería contemporánea y turnos puntuales en Surco.</p>
+      </div>
+      <div>
+        <p class="footer-label">Ubicación y contacto</p>
+        <p class="footer-text">Av. Primavera 812, Santiago de Surco, Lima<br>Lun–Sáb · 11:00 a 21:00<br>Tel. (01) 555-0193</p>
+      </div>
+      <div>
+        <p class="footer-label">Aviso de muestra</p>
+        <p class="footer-text">Muestra de portafolio. Negocio, precios, reseñas y reservas son datos de ejemplo ficticios.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

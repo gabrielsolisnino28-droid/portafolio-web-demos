@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro Dental Alba · Odontología familiar en Magdalena del Mar</title>
+  <meta name="description" content="Odontología familiar, ortodoncia invisible y odontopediatría en Magdalena del Mar, Lima. Orientador de tratamientos con tarifas referenciales en soles y agenda de evaluación.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" href="assets/img/hero-1280.avif" imagesrcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w" imagesizes="(max-width: 900px) 100vw, 540px" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="portfolio-bar" role="note">
+    <div class="container portfolio-bar__inner">
+      <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Centro Dental Alba, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect x="2" y="2" width="28" height="28" rx="9" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M11 11.5C11 9.5 13.2 8.5 16 10C18.8 8.5 21 9.5 21 11.5C21 15 19.8 18.2 18.8 22C18.5 23 17.4 23 17.1 22L16 18.5L14.9 22C14.6 23 13.5 23 13.2 22C12.2 18.2 11 15 11 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <circle cx="24" cy="8" r="2.2" fill="#E07A5F"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>Centro Dental Alba</strong>
+          <small>Magdalena del Mar · Lima</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#orientador">Orientador</a>
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#especialistas">Especialistas</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm" href="#agendar">Agendar evaluación</a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Odontología familiar · Magdalena del Mar</p>
+          <h1>Cuidado dental sereno para grandes y chicos, con precios claros desde el inicio.</h1>
+          <p class="hero__lead">
+            Atendemos odontología preventiva, ortodoncia invisible y odontopediatría en un consultorio luminoso a dos cuadras de la Plaza Túpac Amaru. Sin apuros y explicándote cada paso antes de empezar.
+          </p>
+
+          <div class="hero-quick" aria-labelledby="hero-quick-label">
+            <p id="hero-quick-label" class="hero-quick__label">¿Qué motivo te trae hoy? Elige uno para orientarte:</p>
+            <div class="chip-group" role="group" aria-label="Selector rápido de motivo de consulta">
+              <button type="button" class="chip is-active" data-need-trigger="limpieza" aria-pressed="true">Limpieza</button>
+              <button type="button" class="chip" data-need-trigger="ortodoncia" aria-pressed="false">Ortodoncia</button>
+              <button type="button" class="chip" data-need-trigger="blanqueamiento" aria-pressed="false">Blanqueamiento</button>
+              <button type="button" class="chip" data-need-trigger="odontopediatria" aria-pressed="false">Odontopediatría</button>
+              <button type="button" class="chip" data-need-trigger="urgencia" aria-pressed="false">Urgencia</button>
+            </div>
+
+            <div class="hero-quick__summary" aria-live="polite">
+              <div>
+                <span class="hero-quick__title" id="hero-preview-title">Limpieza dental con ultrasonido</span>
+                <span class="hero-quick__meta" id="hero-preview-meta">Desde S/ 140 · Duración aproximada 45 min</span>
+              </div>
+              <a class="btn btn--coral" href="#orientador" id="hero-orient-cta">Ver detalle y tarifa</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="hero__visual">
+          <div class="visual-frame visual-frame--hero" data-photo-slot="hero">
+            <div class="visual-frame__badge">Luz natural · Consultorio 01</div>
+            <picture class="visual-frame__picture">
+              <source
+                type="image/avif"
+                srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                sizes="(max-width: 900px) 100vw, 540px">
+              <source
+                type="image/jpeg"
+                srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                sizes="(max-width: 900px) 100vw, 540px">
+              <img
+                class="visual-frame__art"
+                src="assets/img/hero-1280.jpg"
+                alt="Consultorio dental moderno y luminoso en Centro Dental Alba con sillón odontológico azul suave, luz natural por ventanal y mobiliario en madera clara"
+                width="1280"
+                height="960"
+                decoding="async"
+                fetchpriority="high">
+            </picture>
+            <div class="visual-frame__footer">
+              <span>Evaluación con cámara intraoral</span>
+              <span>Magdalena del Mar</span>
+            </div>
+          </div>
+          <figcaption class="visual-caption">
+            Espacio pensado para bajar la tensión desde que llegas: agenda puntual, sala tranquila y explicación visual en pantalla.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF -->
+    <section class="proof" aria-label="Confianza de pacientes">
+      <div class="container">
+        <div class="proof-strip">
+          <div class="proof-metric">
+            <strong>4.9 / 5</strong>
+            <span>Valoración de familias en Magdalena y Pueblo Libre</span>
+          </div>
+          <div class="proof-metric">
+            <strong>2 salas</strong>
+            <span>Consultorios propios con esterilización en autoclave</span>
+          </div>
+          <div class="proof-metric">
+            <strong>15 min</strong>
+            <span>Margen entre citas para atender sin correr</span>
+          </div>
+          <div class="proof-metric">
+            <strong>Lun – Sáb</strong>
+            <span>Horarios después del colegio y la oficina</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="quote-card">
+            <p class="quote-card__text">
+              “Llevé a mi hijo de 6 años con bastante miedo y salió pidiendo volver. La doctora le mostró cada instrumento antes de usarlo y nunca lo apuró.”
+            </p>
+            <footer class="quote-card__author">
+              <strong>Mariana G.</strong> · Mamá de Mateo, Magdalena del Mar
+            </footer>
+          </article>
+
+          <article class="quote-card">
+            <p class="quote-card__text">
+              “Me dieron el presupuesto de mis alineadores transparente desde el primer día, dividido por etapas. Cero cobros inesperados en los controles.”
+            </p>
+            <footer class="quote-card__author">
+              <strong>Carlos V.</strong> · Ortodoncia invisible, San Miguel
+            </footer>
+          </article>
+
+          <article class="quote-card">
+            <p class="quote-card__text">
+              “Fui por una sensibilidad que arrastraba meses. En la misma evaluación me mostraron la foto del diente y resolvimos la curación esa semana.”
+            </p>
+            <footer class="quote-card__author">
+              <strong>Lucía R.</strong> · Limpieza y restauración, Pueblo Libre
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM -->
+    <section class="problem">
+      <div class="container problem__grid">
+        <figure class="problem__visual">
+          <div class="visual-frame visual-frame--atencion" data-photo-slot="atencion" role="img" aria-label="Ilustración serena del enfoque de atención cercana en Centro Dental Alba con tonos azul pizarra, celeste clínico y coral cálido">
+            <div class="visual-frame__badge visual-frame__badge--light">Atención sin apuros</div>
+            <svg class="visual-frame__art" viewBox="0 0 640 480" fill="none" aria-hidden="true">
+              <rect width="640" height="480" fill="#1D3557"/>
+              <circle cx="136" cy="112" r="144" fill="#457B9D" fill-opacity="0.34"/>
+              <circle cx="536" cy="390" r="154" fill="#E07A5F" fill-opacity="0.24"/>
+              <rect x="74" y="96" width="290" height="288" rx="24" fill="#FAFCFC"/>
+              <rect x="104" y="132" width="124" height="12" rx="6" fill="#E07A5F"/>
+              <rect x="104" y="162" width="224" height="12" rx="6" fill="#1D3557"/>
+              <rect x="104" y="184" width="184" height="10" rx="5" fill="#457B9D" fill-opacity="0.5"/>
+              <line x1="104" y1="224" x2="334" y2="224" stroke="#DCE6EC" stroke-width="2"/>
+              <circle cx="122" cy="260" r="14" fill="#EDF4F7"/>
+              <path d="M116 260L120 264L128 256" stroke="#1D3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="150" y="255" width="146" height="10" rx="5" fill="#1D3557" fill-opacity="0.78"/>
+              <circle cx="122" cy="304" r="14" fill="#EDF4F7"/>
+              <path d="M116 304L120 308L128 300" stroke="#1D3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="150" y="299" width="168" height="10" rx="5" fill="#1D3557" fill-opacity="0.78"/>
+              <circle cx="122" cy="348" r="14" fill="#EDF4F7"/>
+              <path d="M116 348L120 352L128 344" stroke="#1D3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="150" y="343" width="128" height="10" rx="5" fill="#1D3557" fill-opacity="0.78"/>
+              <rect x="404" y="142" width="164" height="202" rx="82" fill="#457B9D"/>
+              <circle cx="486" cy="214" r="28" stroke="#FAFCFC" stroke-width="3.5"/>
+              <path d="M444 294C452 268 468 256 486 256C504 256 520 268 528 294" stroke="#FAFCFC" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            <div class="visual-frame__footer visual-frame__footer--dark">
+              <span>Plan escrito por etapas</span>
+              <span>Niños y adultos</span>
+            </div>
+          </div>
+          <figcaption class="visual-caption">
+            Cada plan de tratamiento se entrega por escrito con alternativas y tiempos reales para que decidas sin presión.
+          </figcaption>
+        </figure>
+
+        <div class="problem__copy">
+          <p class="eyebrow">Por qué muchas familias postergan el dentista</p>
+          <h2>Ir al consultorio no debería sentirse como una carrera ni un misterio en la cuenta.</h2>
+          <p class="section-lead">
+            Cuando el trato es apurado o nadie explica qué se va a hacer, tanto adultos como niños terminan dejando pasar sus controles hasta que aparece el dolor.
+          </p>
+
+          <ul class="problem-list">
+            <li>
+              <h3>Presupuestos confusos a mitad del camino</h3>
+              <p>Antes de tocar una sola pieza, recibes un detalle en soles con prioridades: qué conviene atender ahora y qué puede esperar.</p>
+            </li>
+            <li>
+              <h3>Consultas tensas para los más pequeños</h3>
+              <p>En odontopediatría trabajamos con adaptación gradual, lenguaje amable y sesiones cortas para construir confianza desde la primera visita.</p>
+            </li>
+            <li>
+              <h3>Esperas largas y horarios rígidos</h3>
+              <p>Respetamos tu hora reservada y abrimos hasta las 7:00 p. m. entre semana y sábados por la mañana para que no falten al colegio ni al trabajo.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS: ORIENTADOR INTERACTIVO + ACORDEÓN DE TRATAMIENTOS + ESPECIALISTAS -->
+    <section id="orientador" class="orientador">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Orientador interactivo</p>
+          <h2>Encuentra tu tratamiento y tarifa referencial en soles</h2>
+          <p class="section-lead">
+            Selecciona lo que necesitas hoy para revisar qué incluye la cita, cuánto dura y un rango referencial antes de agendar.
+          </p>
+        </div>
+
+        <div class="orientador-shell">
+          <div class="orientador-controls" role="tablist" aria-label="Necesidades dentales">
+            <button type="button" class="tab-btn is-active" role="tab" id="tab-limpieza" aria-selected="true" aria-controls="orientador-panel" data-need="limpieza">
+              <span class="tab-btn__name">Limpieza</span>
+              <span class="tab-btn__price">S/ 140</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-ortodoncia" aria-selected="false" aria-controls="orientador-panel" data-need="ortodoncia">
+              <span class="tab-btn__name">Ortodoncia</span>
+              <span class="tab-btn__price">Desde S/ 190/mes</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-blanqueamiento" aria-selected="false" aria-controls="orientador-panel" data-need="blanqueamiento">
+              <span class="tab-btn__name">Blanqueamiento</span>
+              <span class="tab-btn__price">S/ 380</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-odontopediatria" aria-selected="false" aria-controls="orientador-panel" data-need="odontopediatria">
+              <span class="tab-btn__name">Odontopediatría</span>
+              <span class="tab-btn__price">S/ 110</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-urgencia" aria-selected="false" aria-controls="orientador-panel" data-need="urgencia">
+              <span class="tab-btn__name">Urgencia</span>
+              <span class="tab-btn__price">S/ 90</span>
+            </button>
+          </div>
+
+          <div class="orientador-panel" id="orientador-panel" role="tabpanel" aria-labelledby="tab-limpieza" aria-live="polite">
+            <!-- Estado cargando breve -->
+            <div class="orientador-skeleton" id="orientador-loading" hidden aria-hidden="true">
+              <div class="skeleton-line skeleton-line--sm"></div>
+              <div class="skeleton-line skeleton-line--lg"></div>
+              <div class="skeleton-line skeleton-line--md"></div>
+              <div class="skeleton-line skeleton-line--md"></div>
+            </div>
+
+            <!-- Estado vacío -->
+            <div class="orientador-empty" id="orientador-empty" hidden>
+              <h3>Elige una necesidad para ver tu orientación</h3>
+              <p>Selecciona cualquiera de los cinco motivos de arriba para consultar qué incluye la cita, duración estimada y tarifa referencial en soles.</p>
+              <button type="button" class="btn btn--secondary" id="orientador-reset-btn">Mostrar Limpieza dental</button>
+            </div>
+
+            <!-- Estado con contenido -->
+            <div class="orientador-content" id="orientador-content">
+              <div class="orientador-content__top">
+                <div>
+                  <span class="tag" id="need-tag">Prevención · Adultos y jóvenes</span>
+                  <h3 id="need-title">Limpieza dental con ultrasonido y pulido</h3>
+                </div>
+                <div class="price-box">
+                  <span class="price-box__label">Tarifa referencial</span>
+                  <strong class="price-box__amount" id="need-price">S/ 140</strong>
+                  <span class="price-box__note" id="need-duration">Sesión única · 45 min</span>
+                </div>
+              </div>
+
+              <p class="orientador-content__desc" id="need-desc">
+                Ideal si pasaron más de seis meses desde tu último control, notas sarro en la base de los dientes o quieres empezar un plan preventivo sin molestias.
+              </p>
+
+              <div class="orientador-columns">
+                <div>
+                  <h4>Qué incluye esta visita</h4>
+                  <ul class="check-list" id="need-includes">
+                    <li>Evaluación clínica completa con fotos intraorales.</li>
+                    <li>Destartraje ultrasónico suave para retirar sarro y placa.</li>
+                    <li>Pulido con pasta profiláctica y aplicación de flúor según necesidad.</li>
+                  </ul>
+                </div>
+                <div class="orientador-tip">
+                  <h4>Recomendación del equipo</h4>
+                  <p id="need-advice">Si sientes sensibilidad al agua fría, avísanos al llegar para regular la temperatura y potencia del ultrasonido.</p>
+                  <div class="orientador-actions">
+                    <button type="button" class="btn btn--primary" id="need-select-booking">Agendar esta evaluación</button>
+                    <button type="button" class="btn btn--ghost" id="need-clear-btn">Limpiar selección</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACORDEÓN FLUIDO DE TRATAMIENTOS -->
+    <section id="tratamientos" class="treatments">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="eyebrow">Especialidades del consultorio</p>
+            <h2>Tratamientos explicados sin rodeos</h2>
+          </div>
+          <p class="section-lead">
+            Haz clic en cada tratamiento para ver cómo trabajamos, para quién está indicado y qué esperar en tu primera cita.
+          </p>
+        </div>
+
+        <div class="accordion" data-accordion>
+          <article class="accordion-item is-open">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="acc-panel-1" id="acc-btn-1">
+                <span class="accordion-trigger__num">01</span>
+                <span class="accordion-trigger__title">Odontología preventiva y limpiezas sin dolor</span>
+                <span class="accordion-trigger__meta">Desde S/ 140</span>
+                <span class="accordion-trigger__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-collapse" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+              <div class="accordion-collapse__inner">
+                <p>Trabajamos con ultrasonido calibrado, radiografía digital cuando hace falta y fotografías en pantalla para que veas exactamente el estado de tus encías y piezas. Recomendamos control cada 6 meses.</p>
+                <div class="accordion-tags">
+                  <span>Destartraje ultrasónico</span>
+                  <span>Curaciones estéticas con resina</span>
+                  <span>Control periodontal</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-2" id="acc-btn-2">
+                <span class="accordion-trigger__num">02</span>
+                <span class="accordion-trigger__title">Ortodoncia invisible y brackets estéticos</span>
+                <span class="accordion-trigger__meta">Cuotas desde S/ 190</span>
+                <span class="accordion-trigger__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-collapse" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2">
+              <div class="accordion-collapse__inner">
+                <p>Planificamos tu alineación con escaneo digital para proyectar la duración real antes de comenzar. Atendemos adolescentes y adultos con alineadores transparentes removibles o brackets cerámicos de perfil bajo.</p>
+                <div class="accordion-tags">
+                  <span>Alineadores transparentes</span>
+                  <span>Brackets cerámicos</span>
+                  <span>Contención incluida al cierre</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-3" id="acc-btn-3">
+                <span class="accordion-trigger__num">03</span>
+                <span class="accordion-trigger__title">Blanqueamiento dental controlado</span>
+                <span class="accordion-trigger__meta">S/ 380 sesión clínica</span>
+                <span class="accordion-trigger__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-collapse" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3">
+              <div class="accordion-collapse__inner">
+                <p>Evaluamos el grosor del esmalte y la sensibilidad antes de aplicar el gel aclarador. Buscamos un tono natural y luminoso, protegiendo las encías y entregando pautas claras para mantener el resultado.</p>
+                <div class="accordion-tags">
+                  <span>Protección gingival</span>
+                  <span>Desensibilizante incluido</span>
+                  <span>Opción combinada en casa</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-4" id="acc-btn-4">
+                <span class="accordion-trigger__num">04</span>
+                <span class="accordion-trigger__title">Odontopediatría respetuosa (1 a 14 años)</span>
+                <span class="accordion-trigger__meta">Consulta S/ 110</span>
+                <span class="accordion-trigger__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-collapse" id="acc-panel-4" role="region" aria-labelledby="acc-btn-4">
+              <div class="accordion-collapse__inner">
+                <p>Primera visita orientada a generar confianza. Enseñamos cepillado práctico para padres e hijos, aplicamos sellantes preventivos y acompañamos el recambio dental desde la infancia.</p>
+                <div class="accordion-tags">
+                  <span>Adaptación gradual</span>
+                  <span>Sellantes y flúor barniz</span>
+                  <span>Seguimiento de mordida</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="accordion-item">
+            <h3 class="accordion-heading">
+              <button type="button" class="accordion-trigger" aria-expanded="false" aria-controls="acc-panel-5" id="acc-btn-5">
+                <span class="accordion-trigger__num">05</span>
+                <span class="accordion-trigger__title">Atención de urgencias en el mismo día</span>
+                <span class="accordion-trigger__meta">Evaluación S/ 90</span>
+                <span class="accordion-trigger__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-collapse" id="acc-panel-5" role="region" aria-labelledby="acc-btn-5">
+              <div class="accordion-collapse__inner">
+                <p>Reservamos espacios diarios para dolor agudo, fracturas dentales, curaciones caídas o inflamación. Priorizamos aliviar el malestar en la primera cita y definir el tratamiento definitivo con calma.</p>
+                <div class="accordion-tags">
+                  <span>Alivio el mismo día</span>
+                  <span>Radiografía periapical</span>
+                  <span>Restauración temporal o definitiva</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPECIALISTAS -->
+    <section id="especialistas" class="specialists">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Equipo clínico</p>
+          <h2>Especialistas que te llaman por tu nombre</h2>
+          <p class="section-lead">
+            En Centro Dental Alba te atiende siempre el mismo profesional a lo largo de tu tratamiento.
+          </p>
+        </div>
+
+        <div class="specialists-grid">
+          <article class="specialist-card">
+            <div class="specialist-card__avatar" aria-hidden="true">
+              <span>CP</span>
+            </div>
+            <p class="specialist-card__role">Odontopediatría · COP de ejemplo 41820</p>
+            <h3>Dra. Camila Paredes</h3>
+            <p class="specialist-card__bio">
+              Especialista en atención infantil y manejo de ansiedad dental. Acompaña controles desde el primer diente hasta la adolescencia.
+            </p>
+            <p class="specialist-card__schedule">Atiende martes, jueves y sábados</p>
+          </article>
+
+          <article class="specialist-card">
+            <div class="specialist-card__avatar specialist-card__avatar--sky" aria-hidden="true">
+              <span>RS</span>
+            </div>
+            <p class="specialist-card__role">Ortodoncia · COP de ejemplo 38415</p>
+            <h3>Dr. Rodrigo Salcedo</h3>
+            <p class="specialist-card__bio">
+              Enfocado en ortodoncia invisible con alineadores y corrección de mordida en jóvenes y adultos con planificación digital.
+            </p>
+            <p class="specialist-card__schedule">Atiende lunes, miércoles y viernes</p>
+          </article>
+
+          <article class="specialist-card">
+            <div class="specialist-card__avatar specialist-card__avatar--coral" aria-hidden="true">
+              <span>VQ</span>
+            </div>
+            <p class="specialist-card__role">Estética y Rehabilitación · COP de ejemplo 35904</p>
+            <h3>Dra. Valeria Quiroz</h3>
+            <p class="specialist-card__bio">
+              Dedica su consulta a restauraciones conservadoras, blanqueamiento seguro y rehabilitación funcional con acabado natural.
+            </p>
+            <p class="specialist-card__schedule">Atiende de lunes a viernes</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section class="steps">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2>Tu primera visita en tres pasos claros</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">01</span>
+            <h3>Eliges motivo y turno</h3>
+            <p>Nos indicas si vienes por prevención, ortodoncia, atención infantil o urgencia y el bloque horario que mejor te calza.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">02</span>
+            <h3>Evaluación visual en pantalla</h3>
+            <p>Revisamos tus dientes con calma, te mostramos imágenes claras y respondemos tus dudas sin términos enredados.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">03</span>
+            <h3>Plan escrito en soles</h3>
+            <p>Te llevas el presupuesto por etapas y decides cuándo avanzar, con recordatorios amables antes de cada cita.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="preguntas" class="faq">
+      <div class="container faq__grid">
+        <div class="faq__intro">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2>Dudas comunes antes de reservar</h2>
+          <p class="section-lead">
+            Si tienes otra consulta puntual, puedes escribirla en la nota de la agenda de evaluación más abajo.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Desde qué edad atienden a niños en odontopediatría?</summary>
+            <div class="faq-item__body">
+              <p>Atendemos desde el primer año de vida o apenas erupciona el primer diente. Las primeras visitas son cortas, lúdicas y enfocadas en prevención y guía de cepillado para mamá y papá.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Los precios mostrados en el orientador son definitivos?</summary>
+            <div class="faq-item__body">
+              <p>Son tarifas referenciales de ejemplo para que tengas una idea honesta antes de acudir. En la evaluación clínica confirmamos el monto exacto por escrito según lo que realmente necesites.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuánto dura una limpieza dental completa?</summary>
+            <div class="faq-item__body">
+              <p>Entre 40 y 50 minutos. Incluye revisión general, retiro de sarro con ultrasonido, pulido suave y recomendaciones personalizadas de higiene.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Atienden los sábados y después de las 6:00 p. m.?</summary>
+            <div class="faq-item__body">
+              <p>Sí. De lunes a viernes atendemos de 9:00 a. m. a 7:00 p. m. en horario corrido, y los sábados de 9:00 a. m. a 1:30 p. m.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué hago si tengo dolor de muela hoy mismo?</summary>
+            <div class="faq-item__body">
+              <p>Selecciona la opción <strong>Urgencia</strong> en la agenda rápida. Reservamos cupos diarios para aliviar dolor agudo, fracturas o curaciones desprendidas el mismo día.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL + AGENDA RÁPIDA DE EVALUACIÓN -->
+    <section id="agendar" class="booking">
+      <div class="container booking__grid">
+        <div class="booking__info">
+          <p class="eyebrow eyebrow--light">Agenda rápida de evaluación</p>
+          <h2>Reserva tu visita de ejemplo en menos de un minuto</h2>
+          <p class="booking__lead">
+            Completa tus datos referenciales y elige el bloque horario que prefieras. Recibirás una confirmación inmediata en pantalla para probar el flujo completo.
+          </p>
+
+          <div class="booking-summary-card" id="booking-live-card" aria-live="polite">
+            <p class="booking-summary-card__kicker">Resumen de tu solicitud</p>
+            <div id="booking-summary-empty">
+              <p class="booking-summary-card__empty">Aún no has completado tu nombre. Selecciona tu motivo y horario para previsualizar tu cita de ejemplo.</p>
+            </div>
+            <dl class="booking-summary-list" id="booking-summary-filled" hidden>
+              <div>
+                <dt>Paciente</dt>
+                <dd id="summary-name">—</dd>
+              </div>
+              <div>
+                <dt>Motivo</dt>
+                <dd id="summary-need">Limpieza dental (S/ 140)</dd>
+              </div>
+              <div>
+                <dt>Turno</dt>
+                <dd id="summary-slot">Mañana (9:00 – 13:00)</dd>
+              </div>
+            </dl>
+          </div>
+
+          <p class="booking__address">
+            <strong>Ubicación referencial:</strong> Jr. Leoncio Prado 418, Magdalena del Mar, Lima · Teléfono de ejemplo: (01) 000-0418
+          </p>
+        </div>
+
+        <div class="booking__form-wrap">
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="form-field">
+              <label for="patient-name">Nombre y apellido</label>
+              <input type="text" id="patient-name" name="name" autocomplete="name" placeholder="Ej. Andrea Mendoza" required>
+              <p class="field-error" id="error-name" role="alert"></p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="patient-need">Motivo de consulta</label>
+                <select id="patient-need" name="need" required>
+                  <option value="">Elige un motivo...</option>
+                  <option value="limpieza" selected>Limpieza dental (S/ 140)</option>
+                  <option value="ortodoncia">Ortodoncia (desde S/ 190/mes)</option>
+                  <option value="blanqueamiento">Blanqueamiento (S/ 380)</option>
+                  <option value="odontopediatria">Odontopediatría (S/ 110)</option>
+                  <option value="urgencia">Urgencia dental (S/ 90)</option>
+                </select>
+                <p class="field-error" id="error-need" role="alert"></p>
+              </div>
+
+              <div class="form-field">
+                <label for="patient-slot">Turno preferido</label>
+                <select id="patient-slot" name="slot" required>
+                  <option value="Mañana (9:00 – 13:00)">Mañana (9:00 – 13:00)</option>
+                  <option value="Tarde (14:30 – 19:00)">Tarde (14:30 – 19:00)</option>
+                  <option value="Sábado (9:00 – 13:30)">Sábado (9:00 – 13:30)</option>
+                </select>
+                <p class="field-error" id="error-slot" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="patient-phone">Teléfono de contacto (ejemplo)</label>
+              <input type="tel" id="patient-phone" name="phone" inputmode="tel" placeholder="Ej. 900 000 123" required>
+              <p class="field-hint">Solo para validar el formulario de muestra. No se envía a ningún número externo.</p>
+              <p class="field-error" id="error-phone" role="alert"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="patient-note">Nota opcional <span class="label-opt">(edad del niño, sensibilidad o consulta)</span></label>
+              <textarea id="patient-note" name="note" rows="3" placeholder="Ej. Primera visita de mi hija de 7 años, preferimos horario después de las 4:00 p. m."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--coral btn--full" id="booking-submit">
+                <span class="btn__label">Confirmar evaluación de ejemplo</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="btn btn--ghost btn--full" id="booking-clear">Limpiar formulario</button>
+            </div>
+
+            <div class="form-status" id="booking-status" role="status" aria-live="polite" hidden></div>
+          </form>
+
+          <div class="booking-success" id="booking-success" hidden tabindex="-1" aria-live="polite">
+            <div class="booking-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none">
+                <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="booking-success__code" id="success-code">Solicitud de ejemplo #ALBA-204</p>
+            <h3>¡Listo! Recibimos tu solicitud referencial</h3>
+            <p id="success-text"></p>
+            <div class="booking-success__details" id="success-details"></div>
+            <button type="button" class="btn btn--primary" id="booking-new">Agendar otra consulta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <strong class="footer__brand">Centro Dental Alba</strong>
+        <p class="footer__desc">Odontología familiar, ortodoncia invisible y odontopediatría en Magdalena del Mar, Lima.</p>
+      </div>
+      <div>
+        <p class="footer__heading">Horario referencial</p>
+        <p class="footer__text">Lunes a viernes: 9:00 – 19:00</p>
+        <p class="footer__text">Sábados: 9:00 – 13:30</p>
+      </div>
+      <div>
+        <p class="footer__heading">Contacto de ejemplo</p>
+        <p class="footer__text">Jr. Leoncio Prado 418, Magdalena del Mar</p>
+        <p class="footer__text">Tel. (01) 000-0418 · hola@centrodentalalba.pe</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+        <a href="#inicio">Volver arriba</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

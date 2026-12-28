@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caleta Sur — Cevichería Costera y Combos Familiares en Chorrillos</title>
+  <meta name="description" content="Pizarra de pesca del día, carta marinera de barra fría, sudados y combos familiares para mesa o recojo en Chorrillos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/arroz-mariscos-480.avif 480w, assets/img/arroz-mariscos-1280.avif 1280w, assets/img/arroz-mariscos-2400.avif 2400w" imagesizes="(max-width: 860px) 100vw, 52vw" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-caleta">Ir al contenido principal</a>
+
+  <div class="sample-strip" role="note">
+    <div class="wrap sample-strip-inner">
+      <span>Muestra de portafolio · Carta, precios y pedidos de ejemplo</span>
+      <span>Malecón Grau 612, Chorrillos · Mar–Dom 11:30 a 17:30</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="#inicio" class="logo" aria-label="Caleta Sur inicio">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+          <rect x="2" y="2" width="26" height="26" rx="4" fill="#1446A0"/>
+          <path d="M7 18c2.6-3.2 5.4-3.2 8 0s5.4 3.2 8 0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="20.5" cy="9.5" r="2.8" fill="#E5A91A"/>
+        </svg>
+        <span class="logo-text">CALETA SUR</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones principales">
+        <a href="#carta-marinera">Carta marinera</a>
+        <a href="#platos-caleta">Platos en doble vista</a>
+        <a href="#combos">Combos familiares</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+
+      <a href="#pedido-panel" class="btn-yellow topbar-cta">
+        Mi pedido <span class="badge-count" id="nav-order-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-caleta">
+    <!-- PORTADA COSTERA EN PANTALLA DIVIDIDA -->
+    <section id="inicio" class="split-hero" aria-labelledby="caleta-titulo">
+      <div class="split-photo">
+        <picture>
+          <source type="image/avif" srcset="assets/img/arroz-mariscos-480.avif 480w, assets/img/arroz-mariscos-1280.avif 1280w, assets/img/arroz-mariscos-2400.avif 2400w" sizes="(max-width: 860px) 100vw, 52vw">
+          <img src="assets/img/arroz-mariscos-1280.jpg" srcset="assets/img/arroz-mariscos-480.jpg 480w, assets/img/arroz-mariscos-1280.jpg 1280w, assets/img/arroz-mariscos-2400.jpg 2400w" sizes="(max-width: 860px) 100vw, 52vw" width="1152" height="864" alt="Arroz con mariscos servido en plato de cerámica con limón" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="photo-tag">
+          <span>Muelle de pescadores · Chorrillos</span>
+          <strong>Limón de hoy y pesca sin congelar</strong>
+        </div>
+      </div>
+
+      <!-- PIZARRA INTERACTIVA PESCA DEL DÍA -->
+      <div class="catch-board">
+        <div class="board-header">
+          <p class="board-kicker">Pizarra actualizada · 08:30 a.m.</p>
+          <h1 id="caleta-titulo">PESCA DEL DÍA EN CALETA SUR</h1>
+          <p class="board-sub">Toca cualquier destacado fresco de hoy para ver su preparación, acompañamientos y sumarlo a tu mesa o pedido.</p>
+        </div>
+
+        <div class="catch-tabs" role="tablist" aria-label="Destacados frescos de hoy">
+          <button type="button" class="catch-tab is-active" role="tab" aria-selected="true" data-catch="lenguado">
+            <span>Ceviche de Lenguado</span>
+            <strong>S/ 48</strong>
+          </button>
+          <button type="button" class="catch-tab" role="tab" aria-selected="false" data-catch="chita">
+            <span>Chita a la Plancha</span>
+            <strong>S/ 56</strong>
+          </button>
+          <button type="button" class="catch-tab" role="tab" aria-selected="false" data-catch="corvina">
+            <span>Ceviche de Corvina</span>
+            <strong>S/ 44</strong>
+          </button>
+          <button type="button" class="catch-tab" role="tab" aria-selected="false" data-catch="conchas">
+            <span>Tiradito de Conchas</span>
+            <strong>S/ 46</strong>
+          </button>
+        </div>
+
+        <div class="catch-detail" id="catch-detail" role="tabpanel" aria-live="polite">
+          <div class="catch-detail-top">
+            <div>
+              <span class="catch-badge" id="catch-badge">Pesca de anzuelo · 240 g</span>
+              <h2 id="catch-title">Ceviche de Lenguado</h2>
+            </div>
+            <span class="catch-price" id="catch-price">S/ 48</span>
+          </div>
+          <p id="catch-desc">Filete blanco y delicado de lenguado fresco, cortado en cubos medianos con leche de tigre clásica de ají limo, cebolla crujiente y limón piurano.</p>
+          <p class="catch-sides"><strong>Sale con:</strong> <span id="catch-sides">Camote glaseado en naranja, choclo serrano desgranado y cancha chulpi recién tostada.</span></p>
+          <div class="catch-actions">
+            <button type="button" class="btn-yellow" id="catch-add-btn" data-add-item="ceviche-lenguado" data-item-name="Ceviche de Lenguado" data-item-price="48">+ Sumar al pedido</button>
+            <a href="#combos" class="btn-board-ghost">Ver combos familiares</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS COSTERAS -->
+    <section class="proof-strip" aria-labelledby="resenas-titulo">
+      <div class="wrap">
+        <div class="section-bar">
+          <div>
+            <p class="kicker">Mesa llena desde el mediodía</p>
+            <h2 id="resenas-titulo">LO QUE DICEN EN EL MALECÓN</h2>
+          </div>
+          <p class="rating-summary"><strong>4.8 ★</strong> en más de 420 mesas de fin de semana</p>
+        </div>
+
+        <div class="reviews-row">
+          <blockquote class="coastal-quote">
+            <p>“La pizarra nunca falla: pedimos la chita a la plancha y el ceviche de corvina. Todo llega fresco y con el ají limo al punto exacto.”</p>
+            <footer><strong>Jorge L. Navarro</strong> · Almuerzo en familia</footer>
+          </blockquote>
+          <blockquote class="coastal-quote">
+            <p>“La Ronda Caleta para 4 nos salvó el cumpleaños de mi papá. Bien servida, yucas crocantes y la leche de tigre aparte para que no se sobrecocine.”</p>
+            <footer><strong>Milagros Pinedo</strong> · Recojo en caleta</footer>
+          </blockquote>
+          <blockquote class="coastal-quote">
+            <p>“Ambiente luminoso con vista al mar y atención sin rodeos. Se nota que el pescado es de la misma mañana.”</p>
+            <footer><strong>Diego Alcántara</strong> · Mesa en salón</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATOS CON INCLINACIÓN SUTIL Y SEGUNDA FOTO AL PASAR O TOCAR -->
+    <section id="platos-caleta" class="flip-gallery" aria-labelledby="doble-titulo">
+      <div class="wrap">
+        <div class="section-bar">
+          <div>
+            <p class="kicker">De la barra a la mesa</p>
+            <h2 id="doble-titulo">NUESTRA COCINA EN DOBLE VISTA</h2>
+          </div>
+          <p class="section-note">Pasa el cursor o toca el botón en cada tarjeta para alternar entre el plato servido y el detalle de insumos o salón.</p>
+        </div>
+
+        <div class="tilt-grid">
+          <article class="tilt-card tilt-left" data-tilt-card>
+            <div class="tilt-media">
+              <div class="photo-layer photo-front">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arroz-mariscos-480.avif 480w, assets/img/arroz-mariscos-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="assets/img/arroz-mariscos-1280.jpg" srcset="assets/img/arroz-mariscos-480.jpg 480w, assets/img/arroz-mariscos-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1152" height="864" alt="Arroz con mariscos servido en plato de cerámica con limón" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="photo-layer photo-back" aria-hidden="true">
+                <picture>
+                  <source type="image/avif" srcset="../bodega/assets/img/prod-frescos-480.avif 480w, ../bodega/assets/img/prod-frescos-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="../bodega/assets/img/prod-frescos-1280.jpg" srcset="../bodega/assets/img/prod-frescos-480.jpg 480w, ../bodega/assets/img/prod-frescos-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1280" height="960" alt="Limones frescos, palta y vegetales seleccionados cada mañana" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <button type="button" class="swap-pill" data-swap-btn aria-pressed="false">Ver insumos</button>
+            </div>
+            <div class="tilt-body">
+              <div class="tilt-head">
+                <h3>Ceviche Mixto de Caleta</h3>
+                <span>S/ 46</span>
+              </div>
+              <p>Pesca blanca, pulpo suave y calamar en jugo de limón fresco con camote glaseado.</p>
+            </div>
+          </article>
+
+          <article class="tilt-card tilt-right" data-tilt-card>
+            <div class="tilt-media">
+              <div class="photo-layer photo-front">
+                <picture>
+                  <source type="image/avif" srcset="../restaurante/assets/img/plato-marino-480.avif 480w, ../restaurante/assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="../restaurante/assets/img/plato-marino-1280.jpg" srcset="../restaurante/assets/img/plato-marino-480.jpg 480w, ../restaurante/assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1280" height="960" alt="Pulpo a la Parrilla Costera con papas doradas y salsa verde" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="photo-layer photo-back" aria-hidden="true">
+                <picture>
+                  <source type="image/avif" srcset="assets/img/arroz-mariscos-480.avif 480w, assets/img/arroz-mariscos-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="assets/img/arroz-mariscos-1280.jpg" srcset="assets/img/arroz-mariscos-480.jpg 480w, assets/img/arroz-mariscos-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1152" height="864" alt="Arroz con mariscos servido en plato de cerámica con limón" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <button type="button" class="swap-pill" data-swap-btn aria-pressed="false">Ver acompañamiento</button>
+            </div>
+            <div class="tilt-body">
+              <div class="tilt-head">
+                <h3>Pulpo a la Parrilla</h3>
+                <span>S/ 54</span>
+              </div>
+              <p>Dorado en plancha de hierro con mantequilla de ajo, ají panca y papas crocantes.</p>
+            </div>
+          </article>
+
+          <article class="tilt-card tilt-left" data-tilt-card>
+            <div class="tilt-media">
+              <div class="photo-layer photo-front">
+                <picture>
+                  <source type="image/avif" srcset="../bodega/assets/img/prod-bebidas-480.avif 480w, ../bodega/assets/img/prod-bebidas-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="../bodega/assets/img/prod-bebidas-1280.jpg" srcset="../bodega/assets/img/prod-bebidas-480.jpg 480w, ../bodega/assets/img/prod-bebidas-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1280" height="960" alt="Bebidas heladas de maracuyá y limón con hierbabuena" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="photo-layer photo-back" aria-hidden="true">
+                <picture>
+                  <source type="image/avif" srcset="../cafeteria/assets/img/galeria-rincon-480.avif 480w, ../cafeteria/assets/img/galeria-rincon-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="../cafeteria/assets/img/galeria-rincon-1280.jpg" srcset="../cafeteria/assets/img/galeria-rincon-480.jpg 480w, ../cafeteria/assets/img/galeria-rincon-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1280" height="960" alt="Mesa luminosa de madera junto a la ventana en Caleta Sur" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <button type="button" class="swap-pill" data-swap-btn aria-pressed="false">Ver salón</button>
+            </div>
+            <div class="tilt-body">
+              <div class="tilt-head">
+                <h3>Jarras Cítricas de Barra</h3>
+                <span>S/ 22</span>
+              </div>
+              <p>Maracuyá helado, limonada con hierbabuena o chilcanos para refrescar la tarde.</p>
+            </div>
+          </article>
+
+          <article class="tilt-card tilt-right" data-tilt-card>
+            <div class="tilt-media">
+              <div class="photo-layer photo-front">
+                <picture>
+                  <source type="image/avif" srcset="../cafeteria/assets/img/galeria-rincon-480.avif 480w, ../cafeteria/assets/img/galeria-rincon-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="../cafeteria/assets/img/galeria-rincon-1280.jpg" srcset="../cafeteria/assets/img/galeria-rincon-480.jpg 480w, ../cafeteria/assets/img/galeria-rincon-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1280" height="960" alt="Salón luminoso de madera natural listo para almuerzos familiares" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <div class="photo-layer photo-back" aria-hidden="true">
+                <picture>
+                  <source type="image/avif" srcset="../restaurante/assets/img/plato-marino-480.avif 480w, ../restaurante/assets/img/plato-marino-1280.avif 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw">
+                  <img src="../restaurante/assets/img/plato-marino-1280.jpg" srcset="../restaurante/assets/img/plato-marino-480.jpg 480w, ../restaurante/assets/img/plato-marino-1280.jpg 1280w" sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw" width="1280" height="960" alt="Plato marino caliente recién salido de cocina" loading="lazy" decoding="async">
+                </picture>
+              </div>
+              <button type="button" class="swap-pill" data-swap-btn aria-pressed="false">Ver plato</button>
+            </div>
+            <div class="tilt-body">
+              <div class="tilt-head">
+                <h3>Salón Costero Familiar</h3>
+                <span>Mesas 2–10</span>
+              </div>
+              <p>Espacio ventilado con luz natural, mesas amplias para compartir fuentes al centro.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARTA MARINERA EN DOS COLUMNAS -->
+    <section id="carta-marinera" class="mariner-menu" aria-labelledby="carta-caleta-titulo">
+      <div class="wrap">
+        <div class="section-bar">
+          <div>
+            <p class="kicker">Carta clásica de puerto</p>
+            <h2 id="carta-caleta-titulo">DOS COLUMNAS DE SABOR MARINO</h2>
+          </div>
+          <p class="section-note">Pulsa <strong>+ Sumar</strong> en cualquier plato para armar tu pedido al instante.</p>
+        </div>
+
+        <div class="two-col-sheet">
+          <!-- COLUMNA IZQUIERDA -->
+          <div class="menu-col">
+            <h3 class="col-heading">Barra Fría y Ceviches</h3>
+            <ul class="sheet-list">
+              <li>
+                <div class="item-info">
+                  <strong>Ceviche de Corvina Fresca</strong>
+                  <span>Limón piurano, ají limo, cebolla roja, camote y choclo</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 44</em>
+                  <button type="button" class="btn-mini" data-add-item="ceviche-corvina" data-item-name="Ceviche de Corvina Fresca" data-item-price="44">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Ceviche Mixto de Caleta</strong>
+                  <span>Pesca del día, pulpo, calamar y leche de tigre clásica</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 46</em>
+                  <button type="button" class="btn-mini" data-add-item="ceviche-mixto" data-item-name="Ceviche Mixto de Caleta" data-item-price="46">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Tiradito de Conchas Negras y Blancas</strong>
+                  <span>Crema ligera de ají amarillo, limón y chalaquita fresca</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 46</em>
+                  <button type="button" class="btn-mini" data-add-item="tiradito-conchas" data-item-name="Tiradito de Conchas" data-item-price="46">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Leche de Tigre Caletera</strong>
+                  <span>Con trozos de pescado, chicharrón de pota y cancha</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 24</em>
+                  <button type="button" class="btn-mini" data-add-item="leche-caletera" data-item-name="Leche de Tigre Caletera" data-item-price="24">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Causa de Pulpa de Cangrejo</strong>
+                  <span>Papa amarilla, palta fresca y mayonesa casera de limón</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 36</em>
+                  <button type="button" class="btn-mini" data-add-item="causa-cangrejo" data-item-name="Causa de Pulpa de Cangrejo" data-item-price="36">+ Sumar</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- COLUMNA DERECHA -->
+          <div class="menu-col">
+            <h3 class="col-heading">Frituras, Sudados y Bebidas</h3>
+            <ul class="sheet-list">
+              <li>
+                <div class="item-info">
+                  <strong>Chita Entera a la Plancha</strong>
+                  <span>Acompañada de yucas doradas, arroz con choclo y sarsa</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 56</em>
+                  <button type="button" class="btn-mini" data-add-item="chita-plancha" data-item-name="Chita Entera a la Plancha" data-item-price="56">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Sudado Norteño de Cabrilla</strong>
+                  <span>Chicha de jora, tomate, cebolla en gajos y yuca sancochada</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 48</em>
+                  <button type="button" class="btn-mini" data-add-item="sudado-cabrilla" data-item-name="Sudado Norteño de Cabrilla" data-item-price="48">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Jalea Crocante de Mariscos</strong>
+                  <span>Pescado, calamar y langostinos con tártara y sarsa criolla</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 49</em>
+                  <button type="button" class="btn-mini" data-add-item="jalea-crocante" data-item-name="Jalea Crocante de Mariscos" data-item-price="49">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Arroz con Mariscos de Puerto</strong>
+                  <span>Salteado en fondo de coral, arvejitas, pimiento y culantro</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 45</em>
+                  <button type="button" class="btn-mini" data-add-item="arroz-puerto" data-item-name="Arroz con Mariscos de Puerto" data-item-price="45">+ Sumar</button>
+                </div>
+              </li>
+              <li>
+                <div class="item-info">
+                  <strong>Jarra de Maracuyá o Chicha Morada (1 L)</strong>
+                  <span>Preparada en casa cada mañana, bien helada</span>
+                </div>
+                <div class="item-end">
+                  <em>S/ 20</em>
+                  <button type="button" class="btn-mini" data-add-item="jarra-casa" data-item-name="Jarra de Maracuyá o Chicha 1 L" data-item-price="20">+ Sumar</button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMBOS FAMILIARES Y PANEL DE PEDIDO -->
+    <section id="combos" class="combos-section" aria-labelledby="combos-titulo">
+      <div class="wrap">
+        <div class="section-bar">
+          <div>
+            <p class="kicker">Para compartir sin complicaciones</p>
+            <h2 id="combos-titulo">COMBOS FAMILIARES Y TU PEDIDO</h2>
+          </div>
+          <p class="section-note">Ideales para mesas grandes o almuerzos de fin de semana en casa.</p>
+        </div>
+
+        <div class="combos-grid">
+          <article class="combo-card">
+            <div class="combo-top">
+              <span class="combo-people">Para 2 personas</span>
+              <h3>DÚO MARINO</h3>
+              <p class="combo-price">S/ 89</p>
+            </div>
+            <ul>
+              <li>1 Ceviche clásico de pesca del día</li>
+              <li>1 Chicharrón de pota y pescado con yucas</li>
+              <li>2 Vasos grandes de chicha morada</li>
+            </ul>
+            <button type="button" class="btn-cobalt" data-add-item="combo-duo" data-item-name="Dúo Marino (2 pers.)" data-item-price="89">+ Sumar al pedido</button>
+          </article>
+
+          <article class="combo-card combo-featured">
+            <div class="combo-top">
+              <span class="combo-people">El más pedido · 4 personas</span>
+              <h3>RONDA CALETA PARA 4</h3>
+              <p class="combo-price">S/ 168</p>
+            </div>
+            <ul>
+              <li>1 Fuente de ceviche mixto de caleta</li>
+              <li>1 Fuente de arroz con mariscos de puerto</li>
+              <li>1 Jalea familiar con tártara y sarsa</li>
+              <li>1 Jarra de limonada con hierbabuena (1 L)</li>
+            </ul>
+            <button type="button" class="btn-yellow" data-add-item="combo-ronda-4" data-item-name="Ronda Caleta para 4" data-item-price="168">+ Sumar al pedido</button>
+          </article>
+
+          <article class="combo-card">
+            <div class="combo-top">
+              <span class="combo-people">Reunión completa · 6 personas</span>
+              <h3>BANQUETE FAMILIAR PARA 6</h3>
+              <p class="combo-price">S/ 245</p>
+            </div>
+            <ul>
+              <li>2 Fuentes de ceviche (clásico y mixto)</li>
+              <li>1 Chita entera a la plancha + Arroz con mariscos</li>
+              <li>1 Causa de pulpa de cangrejo al centro</li>
+              <li>2 Jarras de chicha morada o maracuyá</li>
+            </ul>
+            <button type="button" class="btn-cobalt" data-add-item="combo-banquete-6" data-item-name="Banquete Familiar para 6" data-item-price="245">+ Sumar al pedido</button>
+          </article>
+        </div>
+
+        <!-- PANEL DE PEDIDO INTERACTIVO -->
+        <div id="pedido-panel" class="order-panel" aria-labelledby="pedido-titulo">
+          <div class="order-items-col">
+            <div class="order-head">
+              <h3 id="pedido-titulo">RESUMEN DE TU PEDIDO</h3>
+              <button type="button" class="btn-clear-order" id="btn-vaciar-pedido" hidden>Vaciar</button>
+            </div>
+
+            <div id="order-empty" class="order-empty">
+              <p><strong>Tu pedido está vacío.</strong></p>
+              <p>Suma un combo familiar o cualquier plato de la pizarra para generar tu comprobante.</p>
+              <div class="quick-suggest">
+                <button type="button" class="btn-mini" data-add-item="combo-duo" data-item-name="Dúo Marino (2 pers.)" data-item-price="89">+ Probar Dúo Marino (S/ 89)</button>
+                <button type="button" class="btn-mini" data-add-item="ceviche-lenguado" data-item-name="Ceviche de Lenguado" data-item-price="48">+ Probar Ceviche de Lenguado (S/ 48)</button>
+              </div>
+            </div>
+
+            <ul id="order-list" class="order-list" hidden></ul>
+
+            <div class="order-total-row">
+              <span>Total estimado</span>
+              <strong id="order-total">S/ 0</strong>
+            </div>
+          </div>
+
+          <div class="order-form-col">
+            <form id="caleta-form" novalidate>
+              <div class="field-group">
+                <label for="cs-modalidad">Entrega o mesa</label>
+                <select id="cs-modalidad" name="modalidad">
+                  <option value="Mesa en salón">Mesa en salón (Malecón Grau)</option>
+                  <option value="Recojo en caleta">Recojo en caleta (25 min)</option>
+                  <option value="Envío zona sur">Envío zona sur (Chorrillos / Barranco / Surco)</option>
+                </select>
+              </div>
+
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label for="cs-hora">Hora deseada</label>
+                  <select id="cs-hora" name="hora">
+                    <option value="12:00 p.m.">12:00 p.m.</option>
+                    <option value="01:15 p.m.">01:15 p.m.</option>
+                    <option value="02:30 p.m.">02:30 p.m.</option>
+                    <option value="03:45 p.m.">03:45 p.m.</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="cs-picante">Nivel de ají limo</label>
+                  <select id="cs-picante" name="picante">
+                    <option value="Suave">Suave</option>
+                    <option value="Clásico">Clásico de caleta</option>
+                    <option value="Sin picante">Sin picante</option>
+                    <option value="Ají aparte">Ají aparte</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="cs-nombre">Tu nombre</label>
+                <input id="cs-nombre" name="nombre" type="text" placeholder="Ej. Patricia Quispe" autocomplete="name" required>
+              </div>
+
+              <p id="cs-error" class="form-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn-cobalt btn-submit" id="cs-submit-btn">Confirmar pedido de ejemplo</button>
+            </form>
+
+            <div id="cs-confirm" class="confirm-box" role="status" aria-live="polite" hidden>
+              <div class="confirm-header">
+                <span>Código de pedido</span>
+                <strong id="cs-code">CS-0000</strong>
+              </div>
+              <p id="cs-summary-text"></p>
+              <label for="cs-msg-preview" class="msg-label">Vista previa del mensaje para WhatsApp:</label>
+              <textarea id="cs-msg-preview" class="msg-preview" rows="5" readonly></textarea>
+              <div class="confirm-actions">
+                <button type="button" class="btn-yellow" id="cs-copy-btn">Copiar mensaje</button>
+                <button type="button" class="btn-mini" id="cs-reset-btn">Editar pedido</button>
+              </div>
+              <p id="cs-copy-status" class="copy-status" aria-live="polite"></p>
+              <p class="sim-note">Simulación de portafolio: no envía mensajes a números reales.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- POR QUÉ COCINA DE CALETA -->
+    <section class="why-caleta" aria-labelledby="por-que-titulo">
+      <div class="wrap why-grid">
+        <figure class="why-photo">
+          <picture>
+            <source type="image/avif" srcset="../bodega/assets/img/prod-frescos-480.avif 480w, ../bodega/assets/img/prod-frescos-1280.avif 1280w" sizes="(max-width: 860px) 100vw, 45vw">
+            <img src="../bodega/assets/img/prod-frescos-1280.jpg" srcset="../bodega/assets/img/prod-frescos-480.jpg 480w, ../bodega/assets/img/prod-frescos-1280.jpg 1280w" sizes="(max-width: 860px) 100vw, 45vw" width="1280" height="960" alt="Limones frescos, paltas y verduras escogidas de madrugada para Caleta Sur" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        <div class="why-copy">
+          <p class="kicker">Diferencia que se siente al primer bocado</p>
+          <h2 id="por-que-titulo">POR QUÉ COCINAMOS AL RITMO DEL MUELLE</h2>
+          <p>En lugar de guardar pescado congelado por semanas, ajustamos nuestra pizarra cada mañana según lo que traen las lanchas artesanales de Chorrillos.</p>
+          <div class="steps-inline">
+            <div>
+              <span>01</span>
+              <strong>Escoge en pizarra o combos</strong>
+              <p>Precios claros en soles desde el inicio, sin cargos escondidos.</p>
+            </div>
+            <div>
+              <span>02</span>
+              <strong>Ajusta tu nivel de ají</strong>
+              <p>Preparamos cada fuente a tu gusto y enviamos los crocantes aparte.</p>
+            </div>
+            <div>
+              <span>03</span>
+              <strong>Mesa lista o recojo puntual</strong>
+              <p>Presenta tu código al llegar y disfruta sin esperas largas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-caleta" aria-labelledby="faq-caleta-titulo">
+      <div class="wrap faq-grid">
+        <div>
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2 id="faq-caleta-titulo">ANTES DE VENIR A LA CALETA</h2>
+        </div>
+        <div class="faq-items">
+          <details open>
+            <summary>¿Los combos familiares se pueden pedir también para salón?</summary>
+            <p>Sí. Tanto el Dúo Marino como la Ronda para 4 y el Banquete para 6 salen igual de generosos en salón o empacados para llevar.</p>
+          </details>
+          <details>
+            <summary>¿La chita a la plancha viene entera o en filete?</summary>
+            <p>Por defecto sale entera y crocante por fuera, pero puedes pedirla en filetes sin espina para niños sin costo adicional.</p>
+          </details>
+          <details>
+            <summary>¿Hasta qué hora atienden los domingos?</summary>
+            <p>Atendemos de martes a domingo de 11:30 a.m. a 5:30 p.m., o hasta agotar la pesca fresca del día.</p>
+          </details>
+          <details>
+            <summary>¿Cuentan con espacio para celebraciones de 8 a 12 personas?</summary>
+            <p>Sí, juntamos mesas junto a las ventanas del salón. Recomendamos separar el turno de 12:00 p.m. o 2:30 p.m.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-band" aria-labelledby="cta-caleta-titulo">
+      <div class="wrap final-band-inner">
+        <div>
+          <p class="board-kicker">Malecón Grau 612, Chorrillos · (01) 555-0174</p>
+          <h2 id="cta-caleta-titulo">SEPARA TU MESA O ARMA TU COMBO FAMILIAR HOY</h2>
+        </div>
+        <a href="#pedido-panel" class="btn-yellow">Ir al resumen de pedido</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="caleta-footer">
+    <div class="wrap footer-row">
+      <div>
+        <strong>CALETA SUR</strong>
+        <p>Malecón Grau 612, Chorrillos · Mar–Dom 11:30 a 17:30 · Teléfono referencial (01) 555-0174</p>
+      </div>
+      <p class="footer-disclaimer">Muestra de portafolio con datos y precios ficticios. Los formularios simulan el comprobante sin contactar números reales.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooperativa Raíz Sol — Ahorro y Microcrédito Cercano en Arequipa</title>
+  <meta name="description" content="Cooperativa Raíz Sol en Arequipa: ahorro programado, depósitos a plazo fijo, microcréditos grupales y crédito comercial con tasas claras en soles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+    imagesizes="(min-width: 900px) 540px, 100vw"
+    fetchpriority="high"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="demo-ribbon" role="note">
+    <div class="container demo-ribbon__inner">
+      <span>Muestra de portafolio · Marca, tasas, precios y teléfonos de ejemplo</span>
+      <span class="demo-ribbon__loc">Arequipa, Perú</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Cooperativa Raíz Sol, ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect width="40" height="40" rx="8" fill="#1B4332"/>
+            <circle cx="20" cy="14" r="5" fill="#B45309"/>
+            <path d="M9 27C13 21 17 19 20 19C23 19 27 21 31 27" stroke="#FBF9F5" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M20 19V32M20 26C17.5 26 15.5 28 14.5 31M20 26C22.5 26 24.5 28 25.5 31" stroke="#ECFDF5" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Cooperativa Raíz Sol</strong>
+          <small>Ahorro y Crédito · Arequipa</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#simulador">Simuladores</a>
+        <a href="#productos">Crédito y Ahorro</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn--small btn--terracotta" href="#asesoria">Pedir asesoría</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO DIVIDIDO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-media">
+          <figure class="editorial-frame editorial-frame--hero">
+            <div class="editorial-art editorial-art--hero" data-photo-slot="hero">
+              <picture class="editorial-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                  sizes="(min-width: 900px) 540px, 100vw"
+                >
+                <img
+                  src="assets/img/hero-1280.jpg"
+                  srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                  sizes="(min-width: 900px) 540px, 100vw"
+                  width="1280"
+                  height="960"
+                  alt="Dos comerciantes peruanos sonriendo frente a su tienda local ordenada y luminosa en Arequipa"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
+              <div class="editorial-stamp">
+                <span class="editorial-stamp__tag">Arequipa · Desde 2016</span>
+                <p class="editorial-stamp__quote">Trato directo en agencia, cuotas en soles y acompañamiento real para negocios locales.</p>
+              </div>
+            </div>
+            <figcaption class="editorial-caption">
+              Atención presencial en Yanahuara y visitas a mercados de Arequipa para socios de crédito grupal y ahorro.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Cooperativa de ahorro y microfinanzas en Arequipa</p>
+          <h1>Crédito justo y ahorro que crece contigo, en soles y sin letras chicas.</h1>
+          <p class="hero-lead">
+            Acompañamos a comerciantes, talleres familiares y ahorristas arequipeños con evaluación cercana, cuotas claras y atención humana desde el primer día.
+          </p>
+
+          <!-- Módulo rápido de doble pestaña -->
+          <div class="quick-sim" data-mode="credito">
+            <div class="tab-bar" role="tablist" aria-label="Elegir tipo de simulación rápida">
+              <button
+                type="button"
+                class="tab-btn is-active"
+                role="tab"
+                id="hero-tab-credito"
+                aria-selected="true"
+                aria-controls="hero-panel"
+                data-hero-mode="credito"
+              >
+                Simular préstamo
+              </button>
+              <button
+                type="button"
+                class="tab-btn"
+                role="tab"
+                id="hero-tab-ahorro"
+                aria-selected="false"
+                aria-controls="hero-panel"
+                data-hero-mode="ahorro"
+              >
+                Simular ahorro
+              </button>
+            </div>
+
+            <div class="quick-sim__body" id="hero-panel" role="tabpanel" aria-labelledby="hero-tab-credito">
+              <div class="quick-sim__controls">
+                <label class="field-label" for="hero-amount">
+                  <span id="hero-amount-label">Monto a solicitar</span>
+                  <strong id="hero-amount-output">S/ 4,000</strong>
+                </label>
+                <input
+                  id="hero-amount"
+                  class="range-input"
+                  type="range"
+                  min="1000"
+                  max="20000"
+                  step="500"
+                  value="4000"
+                >
+
+                <div class="quick-sim__row">
+                  <label class="field-inline" for="hero-term">
+                    <span>Plazo</span>
+                    <select id="hero-term" class="select-input">
+                      <option value="6">6 meses</option>
+                      <option value="12" selected>12 meses</option>
+                      <option value="18">18 meses</option>
+                      <option value="24">24 meses</option>
+                    </select>
+                  </label>
+
+                  <div class="quick-sim__result" aria-live="polite">
+                    <span id="hero-result-label">Cuota mensual referencial</span>
+                    <strong id="hero-result-value">S/ 374.10</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Barras comparativas en CSS puro (transform: scaleY) -->
+              <div class="mini-bars" aria-label="Comparativa visual del cálculo">
+                <div class="mini-bar-col">
+                  <div class="mini-bar-track">
+                    <div class="bar-fill bar-fill--forest" id="hero-bar-1" style="--bar-scale: 0.89;"></div>
+                  </div>
+                  <span class="mini-bar-label" id="hero-bar-label-1">Capital</span>
+                </div>
+                <div class="mini-bar-col">
+                  <div class="mini-bar-track">
+                    <div class="bar-fill bar-fill--terracotta" id="hero-bar-2" style="--bar-scale: 0.14;"></div>
+                  </div>
+                  <span class="mini-bar-label" id="hero-bar-label-2">Interés</span>
+                </div>
+                <div class="mini-bar-col">
+                  <div class="mini-bar-track">
+                    <div class="bar-fill bar-fill--mint" id="hero-bar-3" style="--bar-scale: 1;"></div>
+                  </div>
+                  <span class="mini-bar-label" id="hero-bar-label-3">Total</span>
+                </div>
+              </div>
+
+              <div class="quick-sim__actions">
+                <a class="btn btn--primary" href="#simulador" id="hero-sync-btn">Ver detalle completo</a>
+                <a class="btn btn--ghost" href="#asesoria">Hablar con un asesor</a>
+              </div>
+              <p class="fine-note" id="hero-rate-note">Cálculo referencial en soles · TEA de ejemplo 22.5%.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF -->
+    <section class="section section--tinted" aria-labelledby="titulo-confianza">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Confianza construida barrio por barrio</p>
+          <h2 id="titulo-confianza">Respaldo cercano para quienes mueven la economía diaria en Arequipa</h2>
+        </div>
+
+        <dl class="ledger-metrics">
+          <div class="ledger-metric">
+            <dt>Socios activos en Arequipa</dt>
+            <dd>3,480+</dd>
+            <span class="ledger-note">Comerciantes, transportistas y familias</span>
+          </div>
+          <div class="ledger-metric">
+            <dt>Evaluación en agencia</dt>
+            <dd>24 a 48 h</dd>
+            <span class="ledger-note">Con visita directa a tu negocio o puesto</span>
+          </div>
+          <div class="ledger-metric">
+            <dt>Operaciones en soles</dt>
+            <dd>100% S/</dd>
+            <span class="ledger-note">Sin sorpresas por tipo de cambio</span>
+          </div>
+          <div class="ledger-metric">
+            <dt>Renovación de socios</dt>
+            <dd>9 de cada 10</dd>
+            <span class="ledger-note">Vuelven a operar o amplían su ahorro</span>
+          </div>
+        </dl>
+
+        <div class="testimonials-grid">
+          <blockquote class="story-card">
+            <p>“Con mi grupo de cuatro vecinas del Mercado San Camilo sacamos el primer microcrédito para campaña escolar. Nos explicaron cada cuota en papel antes de firmar.”</p>
+            <footer>
+              <strong>Marisol Quispe</strong>
+              <span>Puesto de abarrotes · Cercado</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="story-card">
+            <p>“Yo quería juntar la inicial para renovar mi remalladora sin gastar el dinero de la caja diaria. El ahorro programado me ordenó el mes y me dio un buen retorno.”</p>
+            <footer>
+              <strong>Wilber Condori</strong>
+              <span>Taller textil · Paucarpata</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="story-card">
+            <p>“Cuando pedí crédito comercial para mi ferretería, el asesor vino hasta Cerro Colorado a ver mi mercadería en lugar de pedirme diez papeles imposibles.”</p>
+            <footer>
+              <strong>Carmen Zeballos</strong>
+              <span>Ferretería familiar · Cerro Colorado</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM -->
+    <section class="section" aria-labelledby="titulo-problema">
+      <div class="container problem-layout">
+        <div class="problem-intro">
+          <p class="eyebrow">Lo que queremos cambiar</p>
+          <h2 id="titulo-problema">Crecer un negocio pequeño no debería costarte tranquilidad</h2>
+          <p>
+            Muchos emprendedores y familias en Arequipa terminan atrapados entre dos extremos: bancos que exigen trámites interminables o prestamistas informales que cobran intereses diarios impagables.
+          </p>
+        </div>
+
+        <ul class="friction-list">
+          <li class="friction-item">
+            <span class="friction-num" aria-hidden="true">01</span>
+            <div>
+              <h3>Préstamos informales con intereses abusivos</h3>
+              <p>El dinero rápido del día a día suele ocultar cobros diarios que consumen toda la ganancia del puesto o taller.</p>
+            </div>
+          </li>
+          <li class="friction-item">
+            <span class="friction-num" aria-hidden="true">02</span>
+            <div>
+              <h3>Requisitos pensados solo para grandes empresas</h3>
+              <p>Si trabajas con boletas simples o ventas en efectivo, muchas entidades te cierran la puerta sin conocer tu movimiento real.</p>
+            </div>
+          </li>
+          <li class="friction-item">
+            <span class="friction-num" aria-hidden="true">03</span>
+            <div>
+              <h3>Ahorros estancados que pierden valor</h3>
+              <p>Guardar tus ahorros en casa o en cuentas que no pagan interés te deja sin respaldo frente a imprevistos o metas anuales.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS / CRÉDITO Y AHORRO + DOBLE CALCULADORA -->
+    <section id="simulador" class="section section--cream-band" aria-labelledby="titulo-simulador">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Herramienta interactiva en soles</p>
+            <h2 id="titulo-simulador">Compara tu microcrédito o proyecta tu ahorro a plazo fijo</h2>
+          </div>
+          <p class="section-head__desc">
+            Cambia entre ambos modos para revisar montos, plazos y tasas referenciales de ejemplo antes de solicitar asesoría.
+          </p>
+        </div>
+
+        <div class="calc-shell" id="calc-shell" data-mode="credito">
+          <div class="calc-tabs" role="tablist" aria-label="Modo de calculadora financiera">
+            <button
+              type="button"
+              class="calc-tab is-active"
+              role="tab"
+              id="tab-calc-credito"
+              aria-selected="true"
+              aria-controls="panel-calc-credito"
+              data-calc-mode="credito"
+            >
+              <span class="calc-tab__title">Simulador de microcrédito</span>
+              <span class="calc-tab__sub">Cuota mensual y costo total en S/</span>
+            </button>
+            <button
+              type="button"
+              class="calc-tab"
+              role="tab"
+              id="tab-calc-ahorro"
+              aria-selected="false"
+              aria-controls="panel-calc-ahorro"
+              data-calc-mode="ahorro"
+            >
+              <span class="calc-tab__title">Simulador de ahorro a plazo fijo</span>
+              <span class="calc-tab__sub">Proyección de ganancia referencial</span>
+            </button>
+          </div>
+
+          <div class="calc-grid">
+            <!-- Columna de controles -->
+            <div class="calc-controls">
+              <!-- Panel Crédito -->
+              <div id="panel-calc-credito" role="tabpanel" aria-labelledby="tab-calc-credito">
+                <div class="form-group">
+                  <label class="field-label" for="loan-type">Modalidad de crédito</label>
+                  <select id="loan-type" class="select-input">
+                    <option value="grupal">Microcrédito Grupal (TEA ref. 24.0%)</option>
+                    <option value="comercial">Crédito Comercial Cercano (TEA ref. 21.5%)</option>
+                    <option value="campana">Capital de Campaña (TEA ref. 26.0%)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <div class="field-label">
+                    <label for="loan-amount">Monto solicitado (S/)</label>
+                    <strong id="loan-amount-display">S/ 4,000</strong>
+                  </div>
+                  <input id="loan-amount" class="range-input" type="range" min="1000" max="15000" step="500" value="4000">
+                  <div class="range-bounds">
+                    <span id="loan-min-label">S/ 1,000</span>
+                    <span id="loan-max-label">S/ 15,000</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="loan-term">Plazo de pago</label>
+                  <select id="loan-term" class="select-input">
+                    <option value="6">6 cuotas mensuales</option>
+                    <option value="12" selected>12 cuotas mensuales</option>
+                    <option value="18">18 cuotas mensuales</option>
+                    <option value="24">24 cuotas mensuales</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Panel Ahorro -->
+              <div id="panel-calc-ahorro" role="tabpanel" aria-labelledby="tab-calc-ahorro" hidden>
+                <div class="form-group">
+                  <div class="field-label">
+                    <label for="save-amount">Depósito inicial a plazo fijo (S/)</label>
+                    <strong id="save-amount-display">S/ 5,000</strong>
+                  </div>
+                  <input id="save-amount" class="range-input" type="range" min="500" max="50000" step="500" value="5000">
+                  <div class="range-bounds">
+                    <span>S/ 500</span>
+                    <span>S/ 50,000</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="field-label" for="save-term">Plazo del depósito</label>
+                  <select id="save-term" class="select-input">
+                    <option value="6">6 meses (TREA ref. 6.5%)</option>
+                    <option value="12" selected>12 meses (TREA ref. 7.4%)</option>
+                    <option value="18">18 meses (TREA ref. 7.8%)</option>
+                    <option value="24">24 meses (TREA ref. 8.2%)</option>
+                    <option value="36">36 meses (TREA ref. 8.4%)</option>
+                  </select>
+                </div>
+
+                <p class="info-callout">
+                  El interés se abona al vencimiento o de forma mensual según el plan elegido en agencia. Tasa referencial de muestra.
+                </p>
+              </div>
+            </div>
+
+            <!-- Columna de resultados + gráfica comparativa en CSS scaleY -->
+            <div class="calc-output" aria-live="polite">
+              <div class="calc-headline">
+                <span id="calc-primary-label">Cuota mensual estimada</span>
+                <strong id="calc-primary-value">S/ 375.95</strong>
+                <small id="calc-rate-summary">TEA referencial 24.0% · 12 meses</small>
+              </div>
+
+              <dl class="calc-breakdown">
+                <div>
+                  <dt id="calc-stat-1-label">Capital solicitado</dt>
+                  <dd id="calc-stat-1-value">S/ 4,000.00</dd>
+                </div>
+                <div>
+                  <dt id="calc-stat-2-label">Interés referencial</dt>
+                  <dd id="calc-stat-2-value">S/ 511.40</dd>
+                </div>
+                <div>
+                  <dt id="calc-stat-3-label">Total estimado</dt>
+                  <dd id="calc-stat-3-value">S/ 4,511.40</dd>
+                </div>
+              </dl>
+
+              <div class="chart-box" aria-label="Gráfico comparativo de proporciones">
+                <p class="chart-box__title" id="chart-title">Distribución referencial del microcrédito</p>
+                <div class="bars-stage">
+                  <div class="bar-item">
+                    <span class="bar-value" id="bar-val-1">S/ 4,000</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bar-fill--forest" id="calc-bar-1" style="--bar-scale: 0.88;"></div>
+                    </div>
+                    <span class="bar-caption" id="bar-cap-1">Capital</span>
+                  </div>
+                  <div class="bar-item">
+                    <span class="bar-value" id="bar-val-2">S/ 511</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bar-fill--terracotta" id="calc-bar-2" style="--bar-scale: 0.14;"></div>
+                    </div>
+                    <span class="bar-caption" id="bar-cap-2">Interés</span>
+                  </div>
+                  <div class="bar-item">
+                    <span class="bar-value" id="bar-val-3">S/ 4,511</span>
+                    <div class="bar-track">
+                      <div class="bar-fill bar-fill--mint-dark" id="calc-bar-3" style="--bar-scale: 1;"></div>
+                    </div>
+                    <span class="bar-caption" id="bar-cap-3">Total</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-cta-row">
+                <button type="button" class="btn btn--terracotta" id="use-simulation-btn">
+                  Usar esta simulación en mi consulta
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Productos y bloque visual de agencia -->
+        <div id="productos" class="products-band">
+          <div class="products-grid">
+            <article class="product-card">
+              <span class="product-tag">Ahorro</span>
+              <h3>Ahorro Programado y Plazo Fijo</h3>
+              <p>Separa una meta mensual desde S/ 100 o coloca tu excedente a plazo fijo en soles con tasas transparentes.</p>
+              <ul class="check-list">
+                <li>Sin mantenimiento mensual de cuenta</li>
+                <li>Retiro libre al finalizar tu plazo acordado</li>
+                <li>Cartilla física y resumen claro en cada operación</li>
+              </ul>
+            </article>
+
+            <article class="product-card">
+              <span class="product-tag">Grupal</span>
+              <h3>Microcrédito Grupal Solidario</h3>
+              <p>Para grupos de 4 a 8 emprendedores vecinos o del mismo mercado que se respaldan mutuamente para crecer.</p>
+              <ul class="check-list">
+                <li>Desde S/ 1,000 hasta S/ 15,000 por ciclo</li>
+                <li>Reuniones breves con tu asesor asignado</li>
+                <li>Posibilidad de ampliar monto al renovar puntual</li>
+              </ul>
+            </article>
+
+            <article class="product-card">
+              <span class="product-tag">Comercial</span>
+              <h3>Crédito Comercial Cercano</h3>
+              <p>Pensado para bodegas, talleres, restaurantes y servicios con al menos 6 meses de funcionamiento en Arequipa.</p>
+              <ul class="check-list">
+                <li>Evaluación en tu propio local o puesto</li>
+                <li>Cuotas fijas en soles sin penalidad por prepago</li>
+                <li>Plazos cómodos de 6 hasta 24 meses</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="agency-showcase">
+            <figure class="editorial-frame editorial-frame--agency">
+              <div class="editorial-art editorial-art--agency" data-photo-slot="agencia">
+                <picture class="editorial-picture">
+                  <source
+                    type="image/avif"
+                    srcset="assets/img/agencia-480.avif 480w, assets/img/agencia-1280.avif 1280w, assets/img/agencia-2400.avif 2400w"
+                    sizes="(min-width: 900px) 520px, 100vw"
+                  >
+                  <img
+                    src="assets/img/agencia-1280.jpg"
+                    srcset="assets/img/agencia-480.jpg 480w, assets/img/agencia-1280.jpg 1280w, assets/img/agencia-2400.jpg 2400w"
+                    sizes="(min-width: 900px) 520px, 100vw"
+                    width="1280"
+                    height="960"
+                    alt="Asesora financiera atendiendo con cercanía a un socio en una agencia cooperativa moderna con madera natural y plantas"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <div class="agency-badge">
+                  <strong>Agencia Yanahuara</strong>
+                  <span>Av. Ejército 412 (dirección de ejemplo)</span>
+                </div>
+              </div>
+              <figcaption class="editorial-caption">
+                Horario referencial: Lunes a viernes de 9:00 a. m. a 6:00 p. m. · Sábados de 9:00 a. m. a 1:00 p. m.
+              </figcaption>
+            </figure>
+
+            <div class="agency-copy">
+              <p class="eyebrow">Atención humana, sin contestadoras eternas</p>
+              <h3>Un asesor con nombre y apellido te acompaña en tu distrito</h3>
+              <p>
+                Preferimos escucharte en persona o visitar tu negocio en Cayma, Yanahuara, Paucarpata, Cerro Colorado o el Cercado. Así entendemos tus temporadas altas y bajas antes de proponer una cuota.
+              </p>
+              <dl class="agency-facts">
+                <div>
+                  <dt>Teléfono de ejemplo</dt>
+                  <dd>(054) 000-0100</dd>
+                </div>
+                <div>
+                  <dt>Correo de ejemplo</dt>
+                  <dd>atencion@raizsol-ejemplo.pe</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS -->
+    <section id="como-funciona" class="section" aria-labelledby="titulo-pasos">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Proceso claro en 4 pasos</p>
+          <h2 id="titulo-pasos">Cómo empiezas a ahorrar o solicitar tu crédito</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">1</span>
+            <h3>Simula tu monto y plazo</h3>
+            <p>Usa la calculadora de esta página para conocer una cuota o rendimiento referencial en soles.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">2</span>
+            <h3>Conversa con un asesor local</h3>
+            <p>Deja tu solicitud de ejemplo y coordinamos una visita a tu negocio o una cita breve en agencia.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">3</span>
+            <h3>Revisión sencilla de documentos</h3>
+            <p>Solo revisamos tu DNI vigente, recibo de servicios y movimiento real de tus ventas o actividad.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">4</span>
+            <h3>Firma clara y desembolso o apertura</h3>
+            <p>Recibes tu cronograma impreso en soles sin comisiones ocultas y cuentas con seguimiento cercano.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section id="preguntas" class="section section--tinted" aria-labelledby="titulo-faq">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Dudas frecuentes</p>
+          <h2 id="titulo-faq">Respuestas directas antes de dar el paso</h2>
+          <p>
+            Si necesitas revisar un caso particular de tu negocio o grupo solidario, podemos verlo contigo en agencia.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Necesito ser socio para ahorrar o pedir un microcrédito?</summary>
+            <p>Sí. La incorporación como socio se realiza el mismo día de tu primera operación con un aporte cooperativo simbólico en soles, que sigue siendo tuyo mientras mantengas tu cuenta activa.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo adelantar cuotas o cancelar mi crédito antes de tiempo?</summary>
+            <p>Claro que sí. Puedes realizar pagos anticipados totales o parciales en cualquier momento para reducir intereses, sin cobro de penalidades.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo funciona el microcrédito grupal solidario?</summary>
+            <p>Se forma un grupo de entre 4 y 8 personas conocidas entre sí que tengan actividades económicas en Arequipa. Cada integrante recibe su crédito individual y el grupo se respalda mutuamente para asegurar la puntualidad.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué pasa si mis ventas son informales o en efectivo?</summary>
+            <p>No es un impedimento. Nuestros asesores evalúan tu cuaderno de ventas, boletas de compra de mercadería y el movimiento real de tu puesto o taller durante la visita.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Las tasas y montos mostrados en esta web son reales?</summary>
+            <p>No. Esta página es una muestra de portafolio; la marca Cooperativa Raíz Sol, las tasas TEA/TREA, los teléfonos y la dirección son ejemplos ilustrativos.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL + SOLICITUD DE ASESORÍA DE EJEMPLO -->
+    <section id="asesoria" class="section section--cta" aria-labelledby="titulo-asesoria">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <p class="eyebrow eyebrow--light">Solicitud de asesoría de ejemplo</p>
+          <h2 id="titulo-asesoria">Da el primer paso con cuentas claras en soles</h2>
+          <p>
+            Déjanos tus datos de prueba para recibir una orientación personalizada sobre crédito grupal, crédito comercial o ahorro a plazo fijo.
+          </p>
+
+          <div class="sim-context-box" id="sim-context-box" aria-live="polite">
+            <span class="sim-context-box__label">Resumen adjunto</span>
+            <p id="sim-context-text">Aún no adjuntaste una simulación. Puedes enviar una consulta libre o pulsar “Usar esta simulación” en la calculadora.</p>
+          </div>
+        </div>
+
+        <form class="advisory-form" id="advisory-form" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="adv-name">Nombre y apellido</label>
+              <input id="adv-name" name="name" type="text" autocomplete="name" placeholder="Ej. Lucía Paredes" required>
+              <span class="field-error" id="err-name" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="adv-phone">Teléfono de contacto (9 dígitos)</label>
+              <input id="adv-phone" name="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="Ej. 900 000 100" required>
+              <span class="field-error" id="err-phone" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="adv-district">Distrito en Arequipa</label>
+              <select id="adv-district" name="district" required>
+                <option value="">Selecciona tu distrito</option>
+                <option value="Yanahuara">Yanahuara</option>
+                <option value="Cercado">Cercado de Arequipa</option>
+                <option value="Cayma">Cayma</option>
+                <option value="Paucarpata">Paucarpata</option>
+                <option value="Cerro Colorado">Cerro Colorado</option>
+                <option value="José Luis Bustamante y Rivero">José Luis Bustamante y Rivero</option>
+                <option value="Miraflores">Miraflores</option>
+                <option value="Otro distrito">Otro distrito</option>
+              </select>
+              <span class="field-error" id="err-district" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="adv-topic">Producto de interés</label>
+              <select id="adv-topic" name="topic" required>
+                <option value="">Elige una opción</option>
+                <option value="Microcrédito Grupal">Microcrédito Grupal</option>
+                <option value="Crédito Comercial Cercano">Crédito Comercial Cercano</option>
+                <option value="Capital de Campaña">Capital de Campaña</option>
+                <option value="Ahorro a Plazo Fijo">Ahorro a Plazo Fijo</option>
+                <option value="Ahorro Programado">Ahorro Programado</option>
+              </select>
+              <span class="field-error" id="err-topic" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="adv-notes">Cuéntanos brevemente tu meta (opcional)</label>
+            <textarea id="adv-notes" name="notes" rows="3" placeholder="Ej. Busco capital para mercadería de campaña o abrir un ahorro a 12 meses."></textarea>
+          </div>
+
+          <div class="form-status" id="form-status" aria-live="polite">
+            <p class="form-status__empty">Completa los campos para simular el envío de tu solicitud de asesoría.</p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--terracotta btn--full" id="adv-submit">
+              Solicitar asesoría de ejemplo
+            </button>
+          </div>
+          <p class="form-disclaimer">Formulario ilustrativo de portafolio. No almacena ni envía datos personales a servidores externos.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Cooperativa Raíz Sol</strong>
+        <p>Ahorro programado, microcrédito grupal y crédito comercial cercano en Arequipa, Perú.</p>
+      </div>
+      <div class="footer-meta">
+        <p>Av. Ejército 412, Yanahuara, Arequipa (dirección de ejemplo) · Tel. (054) 000-0100</p>
+        <p class="footer-demo">Muestra de portafolio · Marca, tasas, precios y teléfonos de ejemplo</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

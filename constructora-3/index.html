@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Piedra &amp; Luz — Arquitectura Residencial, Reformas y Oficinas en Barranco, Lima</title>
+  <meta name="description" content="Estudio de arquitectura residencial boutique, reformas integrales de departamentos y oficinas de autor en Barranco, Lima. Dirección de obra con presupuesto cerrado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="sample-bar" role="note">
+    <div class="container sample-bar__inner">
+      <span>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Atelier Piedra y Luz, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="1" y="1" width="24" height="24" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="13" y1="1" x2="13" y2="25" stroke="currentColor" stroke-width="1"/>
+            <line x1="13" y1="15" x2="25" y2="15" stroke="currentColor" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Atelier Piedra &amp; Luz</span>
+          <span class="brand__loc">Barranco · Lima</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#obras">Obras</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="nav-cta" href="#reunion">Reunión técnica</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO: Portada galería monumental -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__layout">
+        <div class="hero__intro">
+          <p class="eyebrow">Estudio de arquitectura · Barranco, Lima</p>
+          <h1 id="hero-title" class="hero__title">
+            Materia serena, luz medida y obra bien dirigida.
+          </h1>
+          <p class="hero__lead">
+            Proyectamos viviendas unifamiliares, reformas integrales de departamentos y oficinas de autor con expediente completo, metrados transparentes y dirección de obra en sitio.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#reunion">Solicitar reunión técnica</a>
+            <a class="btn btn--secondary" href="#obras">Explorar portafolio</a>
+          </div>
+
+          <dl class="studio-sheet" aria-label="Ficha del estudio">
+            <div class="studio-sheet__item">
+              <dt>Sede</dt>
+              <dd>Jr. Domeyer 214, Barranco</dd>
+            </div>
+            <div class="studio-sheet__item">
+              <dt>Práctica</dt>
+              <dd>Residencial · Reforma · Oficinas</dd>
+            </div>
+            <div class="studio-sheet__item">
+              <dt>Registro</dt>
+              <dd>CAP 00000-E (ejemplo)</dd>
+            </div>
+            <div class="studio-sheet__item">
+              <dt>Modalidad</dt>
+              <dd>Diseño y dirección integral</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="gallery-frame hero__stage">
+          <div class="gallery-frame__viewport">
+            <div
+              class="arch-plate arch-plate--hero"
+              data-photo-slot="hero"
+              role="img"
+              aria-label="Composición arquitectónica en travertino, obsidiana y bronce de Casa Malecón en Barranco"
+            >
+              <div class="arch-plate__surface">
+                <svg
+                  class="arch-plate__svg"
+                  viewBox="0 0 800 600"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="heroStone" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FDFBF7"/>
+                      <stop offset="55%" stop-color="#ECE6DA"/>
+                      <stop offset="100%" stop-color="#CFC8BC"/>
+                    </linearGradient>
+                    <linearGradient id="heroObsidian" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#22211F"/>
+                      <stop offset="100%" stop-color="#141413"/>
+                    </linearGradient>
+                    <linearGradient id="heroBronze" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#A17D54"/>
+                      <stop offset="100%" stop-color="#765734"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Fondo travertino -->
+                  <rect width="800" height="600" fill="url(#heroStone)"/>
+
+                  <!-- Bloque monolítico obsidiana (volumen principal) -->
+                  <rect x="64" y="64" width="380" height="472" fill="url(#heroObsidian)"/>
+
+                  <!-- Vano de luz cenital -->
+                  <rect x="116" y="116" width="160" height="304" fill="#F5F2EB" opacity="0.95"/>
+                  <rect x="276" y="116" width="44" height="304" fill="#CFC8BC" opacity="0.72"/>
+
+                  <!-- Plano de bronce vertical -->
+                  <rect x="444" y="128" width="126" height="408" fill="url(#heroBronze)"/>
+
+                  <!-- Volumen secundario en piedra clara -->
+                  <rect x="570" y="216" width="166" height="320" fill="#FDFBF7" opacity="0.9"/>
+
+                  <!-- Retícula y cotas arquitectónicas finas -->
+                  <g stroke="#8C6A43" stroke-width="1" opacity="0.55">
+                    <line x1="32" y1="64" x2="768" y2="64"/>
+                    <line x1="32" y1="536" x2="768" y2="536"/>
+                    <line x1="64" y1="32" x2="64" y2="568"/>
+                    <line x1="736" y1="32" x2="736" y2="568"/>
+                    <line x1="444" y1="64" x2="444" y2="568"/>
+                  </g>
+
+                  <!-- Trazo de arco y proporción áurea -->
+                  <g fill="none" stroke="#141413" stroke-width="1" opacity="0.35">
+                    <path d="M 444 216 A 126 126 0 0 1 570 90"/>
+                    <rect x="598" y="246" width="110" height="220"/>
+                    <line x1="598" y1="356" x2="708" y2="356"/>
+                  </g>
+
+                  <!-- Detalle de sombra interior -->
+                  <polygon points="116,420 276,420 320,468 116,468" fill="#8C6A43" opacity="0.3"/>
+                  <line x1="116" y1="268" x2="320" y2="268" stroke="#141413" stroke-width="1" opacity="0.28"/>
+
+                  <!-- Cruz de eje de plano -->
+                  <g stroke="#FDFBF7" stroke-width="1" opacity="0.65">
+                    <line x1="378" y1="96" x2="412" y2="96"/>
+                    <line x1="395" y1="79" x2="395" y2="113"/>
+                  </g>
+                </svg>
+
+                <div class="arch-plate__overlay-meta" aria-hidden="true">
+                  <span class="arch-plate__index">OBRA 01 · ELEVACIÓN SUR</span>
+                  <span class="arch-plate__scale">ESC. 1:50</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="gallery-frame__caption">
+            <span><strong>Casa Malecón</strong> — Travertino natural, carpintería en roble y bronce cepillado.</span>
+            <span>Barranco · 340 m²</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. SOCIAL PROOF: Indicadores y testimonios reales del rubro -->
+    <section class="section section--tinted" aria-labelledby="prueba-social-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Trayectoria y respaldo</p>
+            <h2 id="prueba-social-title">Obras entregadas en plazo y presupuesto acordado.</h2>
+          </div>
+          <p class="section-head__aside">
+            Trabajamos un máximo de seis encargos simultáneos para que los arquitectos socios estén presentes en cada visita de obra.
+          </p>
+        </div>
+
+        <div class="metrics-strip" role="list">
+          <div class="metric-cell" role="listitem">
+            <span class="metric-cell__value">38</span>
+            <span class="metric-cell__label">Proyectos ejecutados en Lima desde 2017</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="metric-cell__value">94%</span>
+            <span class="metric-cell__label">Obras cerradas dentro del ±4% del presupuesto base</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="metric-cell__value">6</span>
+            <span class="metric-cell__label">Encargos máximos al año bajo dirección directa</span>
+          </div>
+          <div class="metric-cell" role="listitem">
+            <span class="metric-cell__value">12 m</span>
+            <span class="metric-cell__label">Garantía de posventa y seguimiento de acabados</span>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <blockquote class="quote-card">
+            <p class="quote-card__text">
+              “Reformamos un departamento de los años setenta frente al malecón sin vivir sorpresas de metrado. Cada semana recibimos avance fotográfico y cuadro de partidas ejecutadas.”
+            </p>
+            <footer class="quote-card__footer">
+              <strong>Claudia Benavides</strong>
+              <span>Reforma integral · Barranco, 185 m²</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-card__text">
+              “Necesitábamos una oficina sobria para recibir clientes internacionales en San Isidro. Resolvieron acústica, iluminación regulable y mobiliario a medida en catorce semanas.”
+            </p>
+            <footer class="quote-card__footer">
+              <strong>Rodrigo Alarcón</strong>
+              <span>Estudio jurídico · San Isidro, 260 m²</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="quote-card">
+            <p class="quote-card__text">
+              “Lo que más valoramos fue la claridad desde la primera reunión: nos mostraron qué era viable según parámetros municipales antes de invertir en planos definitivos.”
+            </p>
+            <footer class="quote-card__footer">
+              <strong>Familia Mendoza-Paredes</strong>
+              <span>Vivienda unifamiliar · Surco, 310 m²</span>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEM: Fricciones habituales + bloque visual reforma -->
+    <section class="section" id="enfoque" aria-labelledby="problema-title">
+      <div class="container problem-grid">
+        <div class="problem-copy">
+          <p class="eyebrow">El problema habitual en obra</p>
+          <h2 id="problema-title">Construir o reformar en Lima suele complicarse cuando el diseño se separa de la ejecución.</h2>
+          <p class="body-lead">
+            Muchos propietarios reciben planos atractivos que no contemplan instalaciones existentes, partidas reales de acabados ni los tiempos de la municipalidad. El resultado casi siempre es el mismo: adicionales imprevistos y meses de demora.
+          </p>
+
+          <ul class="friction-list">
+            <li>
+              <h3>Presupuestos incompletos al inicio</h3>
+              <p>Cotizaciones que omiten carpintería fina, tableros eléctricos, iluminación arquitectónica o retiro de desmonte, disparando la inversión a mitad de obra.</p>
+            </li>
+            <li>
+              <h3>Expedientes observados en municipio</h3>
+              <p>Proyectos dibujados sin verificar parámetros urbanísticos, retiros ni normativa de juntas de propietarios, obligando a rehacer planos.</p>
+            </li>
+            <li>
+              <h3>Descoordinación entre especialistas</h3>
+              <p>Contratistas trabajando sin planos de detalle constructivo: los encuentros entre piedra, vidrio y madera se deciden improvisando en obra.</p>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="gallery-frame problem-visual">
+          <div class="gallery-frame__viewport">
+            <div
+              class="arch-plate arch-plate--reforma"
+              data-photo-slot="reforma"
+              role="img"
+              aria-label="Composición de planta y alzado interior en piedra, travertino y bronce de Reforma Grau en Barranco"
+            >
+              <div class="arch-plate__surface">
+                <svg
+                  class="arch-plate__svg"
+                  viewBox="0 0 800 600"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="refWarm" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F5F2EB"/>
+                      <stop offset="100%" stop-color="#DED7CA"/>
+                    </linearGradient>
+                    <linearGradient id="refDark" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#141413"/>
+                      <stop offset="100%" stop-color="#292724"/>
+                    </linearGradient>
+                  </defs>
+
+                  <rect width="800" height="600" fill="url(#refWarm)"/>
+
+                  <!-- Composición interior: muros en corte y vano de bronce -->
+                  <rect x="64" y="72" width="672" height="456" fill="#FDFBF7"/>
+                  <rect x="64" y="72" width="236" height="456" fill="url(#refDark)"/>
+                  <rect x="300" y="72" width="144" height="296" fill="#CFC8BC" opacity="0.7"/>
+                  <rect x="444" y="180" width="292" height="348" fill="#F5F2EB"/>
+
+                  <!-- Detalle en bronce oscuro (carpintería y umbral) -->
+                  <rect x="292" y="72" width="16" height="456" fill="#8C6A43"/>
+                  <rect x="444" y="168" width="292" height="14" fill="#8C6A43"/>
+                  <rect x="520" y="252" width="140" height="206" fill="#141413" opacity="0.92"/>
+                  <rect x="540" y="272" width="100" height="166" fill="#8C6A43" opacity="0.4"/>
+
+                  <!-- Líneas de replanteo y corte -->
+                  <g stroke="#141413" stroke-width="1" opacity="0.32" fill="none">
+                    <line x1="40" y1="72" x2="760" y2="72"/>
+                    <line x1="40" y1="528" x2="760" y2="528"/>
+                    <line x1="444" y1="40" x2="444" y2="560"/>
+                    <circle cx="372" cy="444" r="46"/>
+                    <line x1="372" y1="382" x2="372" y2="506"/>
+                    <line x1="310" y1="444" x2="434" y2="444"/>
+                  </g>
+
+                  <!-- Trama horizontal sutil de piedra travertino -->
+                  <g stroke="#FDFBF7" stroke-width="1" opacity="0.22">
+                    <line x1="88" y1="150" x2="268" y2="150"/>
+                    <line x1="88" y1="228" x2="268" y2="228"/>
+                    <line x1="88" y1="306" x2="268" y2="306"/>
+                    <line x1="88" y1="384" x2="268" y2="384"/>
+                    <line x1="88" y1="462" x2="268" y2="462"/>
+                  </g>
+                </svg>
+
+                <div class="arch-plate__overlay-meta" aria-hidden="true">
+                  <span class="arch-plate__index">SECCIÓN A-A · REFORMA INTERIOR</span>
+                  <span class="arch-plate__scale">ESC. 1:25</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption class="gallery-frame__caption">
+            <span><strong>Departamento Grau</strong> — Redistribución integral, carpintería empotrada y control solar.</span>
+            <span>Barranco · 185 m²</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. BENEFITS / PROYECTOS: Propuesta de valor + Portafolio filtrable -->
+    <section class="section section--tinted" id="obras" aria-labelledby="obras-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Beneficios y portafolio seleccionado</p>
+          <h2 id="obras-title">Arquitectura pensada desde el plano hasta el último encuentro en obra.</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-card__num">01</span>
+            <h3>Metrado y presupuesto cerrado</h3>
+            <p>Entregamos cuadro de partidas por especialidad antes de demoler o excavar, incluyendo acabados, sanitarios e iluminación.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__num">02</span>
+            <h3>Materiales nobles de bajo mantenimiento</h3>
+            <p>Priorizamos travertino nacional, microcemento mineral, maderas certificadas y bronce pavonado que envejecen bien frente a la humedad costera.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-card__num">03</span>
+            <h3>Un solo equipo responsable</h3>
+            <p>Arquitectura, especialidades, trámites y supervisión de obra coordinados bajo un cronograma semanal verificable.</p>
+          </article>
+        </div>
+
+        <div class="portfolio-header">
+          <div>
+            <h3 class="portfolio-header__title">Archivo de obras</h3>
+            <p class="portfolio-header__sub">Filtra por tipología y abre cada ficha para revisar área, plazo e inversión referencial en soles.</p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar obras por tipología">
+            <button type="button" class="filter-btn is-active" data-filter="todos" aria-pressed="true">Todas (6)</button>
+            <button type="button" class="filter-btn" data-filter="Residencial" aria-pressed="false">Residencial</button>
+            <button type="button" class="filter-btn" data-filter="Reforma" aria-pressed="false">Reforma</button>
+            <button type="button" class="filter-btn" data-filter="Oficinas" aria-pressed="false">Oficinas</button>
+          </div>
+        </div>
+
+        <p class="portfolio-status" id="portfolio-status" aria-live="polite">
+          Mostrando 6 obras de ejemplo en Lima.
+        </p>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Renderizado desde app.js -->
+        </div>
+
+        <div class="empty-state" id="projects-empty" hidden>
+          <p>No encontramos obras en esta categoría en este momento.</p>
+          <button type="button" class="btn btn--secondary" id="reset-filters-btn">Ver todas las obras</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS: Proceso claro en 4 fases -->
+    <section class="section" id="proceso" aria-labelledby="proceso-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">Cómo trabajamos</p>
+            <h2 id="proceso-title">Cuatro etapas con entregables concretos y fechas definidas.</h2>
+          </div>
+          <p class="section-head__aside">
+            Cada fase concluye con una revisión en estudio o en terreno antes de avanzar a la siguiente.
+          </p>
+        </div>
+
+        <ol class="process-grid">
+          <li class="process-step">
+            <span class="process-step__index">Etapa I</span>
+            <h3>Visita técnica y cabida</h3>
+            <p>Evaluamos el inmueble o terreno, orientación solar, estructura existente y parámetros municipales. Entregamos diagnóstico de viabilidad y rango de inversión.</p>
+            <span class="process-step__time">1 a 2 semanas</span>
+          </li>
+          <li class="process-step">
+            <span class="process-step__index">Etapa II</span>
+            <h3>Anteproyecto y materialidad</h3>
+            <p>Definimos distribución, volumetría, recorrido de luz natural y muestra física de piedras, maderas y metales en nuestro estudio de Barranco.</p>
+            <span class="process-step__time">3 a 5 semanas</span>
+          </li>
+          <li class="process-step">
+            <span class="process-step__index">Etapa III</span>
+            <h3>Expediente y presupuesto</h3>
+            <p>Desarrollamos planos de arquitectura, estructuras, instalaciones y detalles de carpintería, junto con el expediente municipal y presupuesto por partidas.</p>
+            <span class="process-step__time">4 a 6 semanas</span>
+          </li>
+          <li class="process-step">
+            <span class="process-step__index">Etapa IV</span>
+            <h3>Dirección de obra y entrega</h3>
+            <p>Supervisamos contratistas, controlamos calidad de acabados, emitimos reportes semanales y entregamos manual de mantenimiento con planos conforme a obra.</p>
+            <span class="process-step__time">Según alcance</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. FAQ: Preguntas frecuentes accesibles -->
+    <section class="section section--tinted" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="eyebrow">Preguntas frecuentes</p>
+          <h2 id="faq-title">Respuestas claras antes de iniciar un proyecto.</h2>
+          <p class="body-lead">
+            Resolvemos las dudas más comunes sobre licencias, plazos, inversión mínima y alcance de la dirección de obra en Lima Metropolitana.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Cuál es el metraje o inversión mínima para trabajar con el estudio?</summary>
+            <div class="faq-item__body">
+              <p>Atendemos reformas integrales desde 90 m², oficinas desde 110 m² y viviendas unifamiliares desde 180 m² construidos. La inversión referencial parte de S/ 165,000 en reformas completas con acabados y supervisión.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Se encargan de los trámites municipales y permisos de condominio?</summary>
+            <div class="faq-item__body">
+              <p>Sí. Preparamos el expediente técnico para licencia de edificación o remodelación ante la municipalidad correspondiente y elaboramos el dossier técnico que solicitan las juntas de propietarios en Barranco, Miraflores y San Isidro.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo contratar solo el diseño arquitectónico sin la ejecución de obra?</summary>
+            <div class="faq-item__body">
+              <p>Es posible en proyectos fuera de Lima Metropolitana. Dentro de Lima recomendamos incluir al menos la supervisión periódica de obra para asegurar que los encuentros constructivos, proporciones y acabados respeten el proyecto aprobado.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo protegen el presupuesto frente a variaciones de obra?</summary>
+            <div class="faq-item__body">
+              <p>Antes de iniciar obra cerramos planos de detalle, especificaciones de marcas o equivalentes y un metrado completo. Cualquier cambio solicitado durante la ejecución se cotiza por escrito antes de ejecutarse.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿En qué distritos de Lima trabajan habitualmente?</summary>
+            <div class="faq-item__body">
+              <p>Concentramos nuestra operación en Barranco, Miraflores, San Isidro, Surco, La Molina y Magdalena, además de viviendas de descanso en el sur chico (Punta Hermosa a Asia) bajo programación previa.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CTA FINAL: Formulario de solicitud de reunión técnica -->
+    <section class="section cta-section" id="reunion" aria-labelledby="cta-title">
+      <div class="container cta-grid">
+        <div class="cta-copy">
+          <p class="eyebrow">Reunión técnica inicial</p>
+          <h2 id="cta-title">Conversemos sobre tu terreno, departamento u oficina.</h2>
+          <p class="body-lead">
+            En una sesión de 45 minutos en nuestro estudio de Barranco o por videollamada revisamos tu caso, posibles alcances, plazos y un rango referencial de inversión.
+          </p>
+
+          <div class="contact-card">
+            <h3>Estudio Barranco (datos de ejemplo)</h3>
+            <dl class="contact-details">
+              <div>
+                <dt>Dirección</dt>
+                <dd>Jr. Domeyer 214, piso 2, Barranco, Lima</dd>
+              </div>
+              <div>
+                <dt>Teléfono de muestra</dt>
+                <dd>(01) 555-0194</dd>
+              </div>
+              <div>
+                <dt>Correo de muestra</dt>
+                <dd>estudio@piedrayluz-ejemplo.pe</dd>
+              </div>
+              <div>
+                <dt>Horario</dt>
+                <dd>Lunes a viernes, 9:00 a 18:30 · Previa cita</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <form id="meeting-form" class="meeting-form" novalidate>
+            <div class="form-header">
+              <h3>Solicitar reunión técnica</h3>
+              <p>Formulario demostrativo: los datos no se envían a terceros.</p>
+            </div>
+
+            <div class="form-alert form-alert--error" id="form-error-summary" role="alert" hidden></div>
+
+            <div class="form-grid">
+              <div class="field">
+                <label for="nombre">Nombre y apellido <span aria-hidden="true">*</span></label>
+                <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Mariana Delgado" required>
+                <span class="field__error" id="error-nombre" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="correo">Correo electrónico <span aria-hidden="true">*</span></label>
+                <input id="correo" name="correo" type="email" autocomplete="email" placeholder="nombre@correo.pe" required>
+                <span class="field__error" id="error-correo" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="tipologia">Tipología del proyecto <span aria-hidden="true">*</span></label>
+                <select id="tipologia" name="tipologia" required>
+                  <option value="">Selecciona una opción</option>
+                  <option value="Residencial">Vivienda residencial</option>
+                  <option value="Reforma">Reforma de departamento</option>
+                  <option value="Oficinas">Oficina de autor</option>
+                </select>
+                <span class="field__error" id="error-tipologia" aria-live="polite"></span>
+              </div>
+
+              <div class="field">
+                <label for="distrito">Distrito y área aproximada <span aria-hidden="true">*</span></label>
+                <input id="distrito" name="distrito" type="text" placeholder="Ej. Barranco, 160 m²" required>
+                <span class="field__error" id="error-distrito" aria-live="polite"></span>
+              </div>
+
+              <div class="field field--full">
+                <label for="presupuesto">Inversión estimada en soles (opcional)</label>
+                <select id="presupuesto" name="presupuesto">
+                  <option value="">Por definir en la reunión</option>
+                  <option value="S/ 165,000 – S/ 280,000">S/ 165,000 – S/ 280,000</option>
+                  <option value="S/ 280,000 – S/ 480,000">S/ 280,000 – S/ 480,000</option>
+                  <option value="S/ 480,000 – S/ 900,000">S/ 480,000 – S/ 900,000</option>
+                  <option value="Más de S/ 900,000">Más de S/ 900,000</option>
+                </select>
+              </div>
+
+              <div class="field field--full">
+                <label for="detalle">Cuéntanos brevemente tu proyecto <span aria-hidden="true">*</span></label>
+                <textarea id="detalle" name="detalle" rows="4" placeholder="Indica si ya cuentas con el inmueble o terreno, fecha ideal de inicio y qué espacios te gustaría priorizar." required></textarea>
+                <span class="field__error" id="error-detalle" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+                <span class="btn__label">Enviar solicitud de reunión</span>
+                <span class="btn__spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
+            <p class="eyebrow">Solicitud registrada (demostración)</p>
+            <h3>Gracias, <span id="success-name"></span>.</h3>
+            <p id="success-summary"></p>
+            <p class="form-success__code">Referencia de muestra: <strong id="success-ref"></strong></p>
+            <button type="button" class="btn btn--secondary" id="new-request-btn">Enviar otra consulta</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand__name">Atelier Piedra &amp; Luz</p>
+        <p class="footer-brand__desc">Arquitectura residencial boutique, reformas integrales de departamentos y oficinas de autor en Barranco, Lima.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Navegación de pie de página">
+        <a href="#obras">Obras</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#reunion">Reunión técnica</a>
+      </nav>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Muestra de portafolio · Marca, precios y teléfonos de ejemplo</p>
+      <p>Barranco, Lima, Perú</p>
+    </div>
+  </footer>
+
+  <!-- MODAL DE DETALLE DE OBRA -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow" id="modal-category"></p>
+          <h2 id="modal-title" class="modal-title"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar ficha de obra">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-visual" id="modal-visual" aria-hidden="true"></div>
+
+        <dl class="modal-specs">
+          <div>
+            <dt>Ubicación</dt>
+            <dd id="modal-location"></dd>
+          </div>
+          <div>
+            <dt>Área intervenida</dt>
+            <dd id="modal-area"></dd>
+          </div>
+          <div>
+            <dt>Plazo de ejecución</dt>
+            <dd id="modal-duration"></dd>
+          </div>
+          <div>
+            <dt>Inversión referencial</dt>
+            <dd id="modal-budget"></dd>
+          </div>
+        </dl>
+
+        <p class="modal-description" id="modal-description"></p>
+
+        <div class="modal-materials">
+          <h3>Materialidad y alcance</h3>
+          <ul id="modal-highlights"></ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn--primary" id="modal-inquire-btn">
+          Consultar por un proyecto similar
+        </button>
+        <button type="button" class="btn btn--secondary" id="modal-cancel-btn">
+          Cerrar ficha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
