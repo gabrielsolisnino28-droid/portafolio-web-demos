@@ -18,8 +18,6 @@
     { id: "tarta", name: "Trozo de Tarta", cat: "postres", mode: "unit", price: 5.5 },
   ];
 
-  const DEMO_WA_NUMBER = "51900000000";
-
   const catalog = document.getElementById("catalog");
   const preview = document.getElementById("bar-preview");
   const totalEl = document.getElementById("bar-total");
@@ -107,7 +105,7 @@
     const pay = cPay ? cPay.value : "Yape / Plin";
     lastMessage = `Hola Horno de Trigo, soy ${who}. Quiero recoger (${cTime.value}): ${parts.join(" + ")}. Total aprox: S/ ${total.toFixed(2)}. Pago con ${pay}.`;
     dlgMsg.textContent = lastMessage;
-    waBtn.href = `https://wa.me/${DEMO_WA_NUMBER}?text=${encodeURIComponent(lastMessage)}`;
+    waBtn.href = `https://wa.me/?text=${encodeURIComponent(lastMessage)}`;
     if (copyBtn) copyBtn.textContent = "Copiar texto del pedido";
   }
 

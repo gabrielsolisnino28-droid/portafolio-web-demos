@@ -431,9 +431,9 @@ p {
 }
 
 .visual-frame__badge--light {
-  background: rgba(250, 252, 252, 0.14);
-  color: #FFFFFF;
-  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(29, 53, 87, 0.86);
+  color: #F2F7FA;
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .visual-frame__footer {

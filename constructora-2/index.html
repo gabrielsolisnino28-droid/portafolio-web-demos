@@ -8,6 +8,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    href="assets/img/hero-1280.avif"
+    imagesrcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+    imagesizes="(min-width: 920px) 48vw, 100vw"
+    fetchpriority="high"
+  >
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -76,61 +85,24 @@
 
         <figure class="blueprint-frame blueprint-frame--hero" data-photo-slot="hero">
           <div class="blueprint-canvas">
-            <svg class="blueprint-svg" viewBox="0 0 800 600" role="img" aria-label="Plano de elevación arquitectónica de vivienda de dos niveles en concreto y acero">
-              <defs>
-                <pattern id="grid-hero" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(236,234,228,0.08)" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="800" height="600" fill="#1E242B"/>
-              <rect width="800" height="600" fill="url(#grid-hero)"/>
-
-              <!-- Marco técnico -->
-              <rect x="24" y="24" width="752" height="552" fill="none" stroke="rgba(236,234,228,0.22)" stroke-width="1.5"/>
-              <line x1="24" y1="490" x2="776" y2="490" stroke="rgba(236,234,228,0.24)" stroke-width="1.5"/>
-
-              <!-- Volumetría principal en concreto y acero -->
-              <rect x="130" y="290" width="520" height="200" fill="#2A323B" stroke="#ECEAE4" stroke-width="2"/>
-              <rect x="180" y="135" width="380" height="155" fill="#ECEAE4" fill-opacity="0.1" stroke="#ECEAE4" stroke-width="2"/>
-              <rect x="460" y="165" width="190" height="125" fill="#D95D24" fill-opacity="0.16" stroke="#D95D24" stroke-width="2"/>
-
-              <!-- Retícula estructural / columnas -->
-              <line x1="180" y1="290" x2="180" y2="490" stroke="#ECEAE4" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <line x1="370" y1="135" x2="370" y2="490" stroke="#ECEAE4" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <line x1="560" y1="135" x2="560" y2="490" stroke="#ECEAE4" stroke-width="1.5" stroke-dasharray="6 4"/>
-
-              <!-- Vanos y carpintería -->
-              <rect x="215" y="175" width="120" height="80" fill="none" stroke="#ECEAE4" stroke-width="1.5"/>
-              <line x1="275" y1="175" x2="275" y2="255" stroke="rgba(236,234,228,0.55)" stroke-width="1"/>
-              <rect x="400" y="330" width="135" height="160" fill="none" stroke="#ECEAE4" stroke-width="1.5"/>
-              <line x1="467.5" y1="330" x2="467.5" y2="490" stroke="rgba(236,234,228,0.55)" stroke-width="1"/>
-              <rect x="165" y="340" width="175" height="90" fill="rgba(236,234,228,0.06)" stroke="#ECEAE4" stroke-width="1.5"/>
-
-              <!-- Voladizo acento naranja -->
-              <rect x="165" y="280" width="495" height="10" fill="#D95D24"/>
-
-              <!-- Líneas de cota superior -->
-              <line x1="130" y1="86" x2="650" y2="86" stroke="#D95D24" stroke-width="1.5"/>
-              <line x1="130" y1="74" x2="130" y2="104" stroke="#D95D24" stroke-width="1.5"/>
-              <line x1="650" y1="74" x2="650" y2="104" stroke="#D95D24" stroke-width="1.5"/>
-              <rect x="336" y="72" width="108" height="26" fill="#1E242B" stroke="#D95D24" stroke-width="1"/>
-              <text x="390" y="90" text-anchor="middle" fill="#ECEAE4" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="600">12.40 m</text>
-
-              <!-- Cota vertical derecha -->
-              <line x1="705" y1="135" x2="705" y2="490" stroke="rgba(236,234,228,0.7)" stroke-width="1.5"/>
-              <line x1="693" y1="135" x2="717" y2="135" stroke="rgba(236,234,228,0.7)" stroke-width="1.5"/>
-              <line x1="693" y1="290" x2="717" y2="290" stroke="#D95D24" stroke-width="1.5"/>
-              <line x1="693" y1="490" x2="717" y2="490" stroke="rgba(236,234,228,0.7)" stroke-width="1.5"/>
-              <text x="724" y="218" fill="#ECEAE4" font-family="Chakra Petch, sans-serif" font-size="13">+6.10</text>
-              <text x="724" y="396" fill="#ECEAE4" font-family="Chakra Petch, sans-serif" font-size="13">+3.05</text>
-              <text x="724" y="494" fill="#D95D24" font-family="Chakra Petch, sans-serif" font-size="13">NPT 0.00</text>
-
-              <!-- Rótulo arquitectónico -->
-              <text x="48" y="534" fill="#ECEAE4" font-family="Chakra Petch, sans-serif" font-size="16" font-weight="600" letter-spacing="1">ELEVACIÓN FRONTAL · RESIDENCIA SURCO</text>
-              <text x="48" y="556" fill="rgba(236,234,228,0.72)" font-family="Exo 2, sans-serif" font-size="13">ESC. 1/75 · ESTRUCTURA APORTICADA EN CONCRETO ARMADO</text>
-              <circle cx="742" cy="542" r="14" fill="none" stroke="#D95D24" stroke-width="1.5"/>
-              <text x="742" y="547" text-anchor="middle" fill="#ECEAE4" font-family="Chakra Petch, sans-serif" font-size="12" font-weight="700">A-01</text>
-            </svg>
+            <picture class="blueprint-picture">
+              <source
+                type="image/avif"
+                srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                sizes="(min-width: 920px) 48vw, 100vw"
+              >
+              <img
+                class="blueprint-photo"
+                src="assets/img/hero-1280.jpg"
+                srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                sizes="(min-width: 920px) 48vw, 100vw"
+                alt="Vivienda unifamiliar contemporánea en concreto visto, madera cálida y grandes ventanales recién terminada al atardecer"
+                width="1280"
+                height="960"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </picture>
           </div>
           <figcaption class="blueprint-caption">
             Vivienda unifamiliar llave en mano · 210 m² proyectados en Santiago de Surco
@@ -248,58 +220,27 @@
 
         <figure class="blueprint-frame blueprint-frame--obra" data-photo-slot="obra">
           <div class="blueprint-canvas blueprint-canvas--concrete">
-            <svg class="blueprint-svg" viewBox="0 0 800 600" role="img" aria-label="Corte constructivo de ampliación de segundo piso con cimentación, losa aligerada y refuerzo estructural">
-              <defs>
-                <pattern id="grid-obra" width="32" height="32" patternUnits="userSpaceOnUse">
-                  <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(30,36,43,0.08)" stroke-width="1"/>
-                </pattern>
-              </defs>
-              <rect width="800" height="600" fill="#ECEAE4"/>
-              <rect width="800" height="600" fill="url(#grid-obra)"/>
-              <rect x="24" y="24" width="752" height="552" fill="none" stroke="rgba(30,36,43,0.28)" stroke-width="1.5"/>
-
-              <!-- Terreno y zapatas -->
-              <rect x="70" y="450" width="660" height="44" fill="#1E242B" fill-opacity="0.1"/>
-              <line x1="70" y1="450" x2="730" y2="450" stroke="#1E242B" stroke-width="2.5"/>
-              <rect x="135" y="450" width="100" height="32" fill="#1E242B"/>
-              <rect x="350" y="450" width="100" height="32" fill="#1E242B"/>
-              <rect x="565" y="450" width="100" height="32" fill="#1E242B"/>
-
-              <!-- Columnas y losas -->
-              <rect x="172" y="150" width="26" height="300" fill="#1E242B"/>
-              <rect x="387" y="150" width="26" height="300" fill="#1E242B"/>
-              <rect x="602" y="150" width="26" height="300" fill="#1E242B"/>
-
-              <!-- Losa nivel 1 -->
-              <rect x="148" y="295" width="504" height="24" fill="#1E242B"/>
-              <!-- Losa nivel 2 con destaque naranja -->
-              <rect x="148" y="140" width="504" height="24" fill="#D95D24"/>
-
-              <!-- Ductos y redes en corte -->
-              <path d="M235 445 V330 H345 V180 H555" fill="none" stroke="#D95D24" stroke-width="3" stroke-dasharray="10 6"/>
-              <circle cx="235" cy="330" r="6" fill="#D95D24"/>
-              <circle cx="345" cy="330" r="6" fill="#D95D24"/>
-              <circle cx="345" cy="180" r="6" fill="#D95D24"/>
-              <circle cx="555" cy="180" r="6" fill="#D95D24"/>
-
-              <!-- Cotas técnicas -->
-              <line x1="100" y1="140" x2="100" y2="450" stroke="#1E242B" stroke-width="1.5"/>
-              <line x1="88" y1="140" x2="112" y2="140" stroke="#D95D24" stroke-width="2"/>
-              <line x1="88" y1="295" x2="112" y2="295" stroke="#1E242B" stroke-width="1.5"/>
-              <line x1="88" y1="450" x2="112" y2="450" stroke="#1E242B" stroke-width="1.5"/>
-              <text x="58" y="225" fill="#1E242B" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">2.70 m</text>
-              <text x="58" y="380" fill="#1E242B" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="700">2.85 m</text>
-
-              <!-- Etiquetas de partidas -->
-              <rect x="220" y="76" width="360" height="36" fill="#1E242B"/>
-              <text x="400" y="99" text-anchor="middle" fill="#ECEAE4" font-family="Chakra Petch, sans-serif" font-size="14" font-weight="600" letter-spacing="0.8">CORTE A-A · CONTROL DE CASCO Y REDES</text>
-
-              <text x="48" y="534" fill="#1E242B" font-family="Chakra Petch, sans-serif" font-size="15" font-weight="700">VERIFICACIÓN DE ZAPATAS, LOSA ALIGERADA Y MONTANTES</text>
-              <text x="48" y="556" fill="#5B6570" font-family="Exo 2, sans-serif" font-size="13">PROTOCOLO DE OBRA · SUPERVISIÓN DE INGENIERO RESIDENTE</text>
-            </svg>
+            <picture class="blueprint-picture">
+              <source
+                type="image/avif"
+                srcset="assets/img/obra-480.avif 480w, assets/img/obra-1280.avif 1280w, assets/img/obra-2400.avif 2400w"
+                sizes="(min-width: 920px) 50vw, 100vw"
+              >
+              <img
+                class="blueprint-photo"
+                src="assets/img/obra-1280.jpg"
+                srcset="assets/img/obra-480.jpg 480w, assets/img/obra-1280.jpg 1280w, assets/img/obra-2400.jpg 2400w"
+                sizes="(min-width: 920px) 50vw, 100vw"
+                alt="Ingeniera civil y arquitecto con cascos revisando planos sobre mesa de obra en una remodelación de concreto y acero"
+                width="1280"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
           </div>
           <figcaption class="blueprint-caption blueprint-caption--dark">
-            Corte constructivo con coordinación previa de estructura e instalaciones sanitarias y eléctricas
+            Revisión de planos en obra con dirección técnica e ingeniero residente
           </figcaption>
         </figure>
       </div>

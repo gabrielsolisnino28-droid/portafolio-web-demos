@@ -1536,3 +1536,11 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fotos: el degradado mantiene legible el texto de encima */
+.poster-slot__canvas--photo { position: relative; isolation: isolate; overflow: hidden; }
+.poster-slot__canvas--photo .slot-picture { position: absolute; inset: 0; z-index: -1; }
+.poster-slot__canvas--photo .slot-picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(52, 29, 18, 0.82) 0%, rgba(52, 29, 18, 0) 32%, rgba(52, 29, 18, 0) 66%, rgba(52, 29, 18, 0.88) 100%); }
+.poster-slot__canvas--photo .slot-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.poster-slot__canvas--photo .poster-slot__frame { border-color: rgba(247, 241, 229, 0.55); color: var(--flour); }
+.poster-slot__canvas--photo .poster-slot__top, .poster-slot__canvas--photo .poster-slot__bottom { position: relative; z-index: 1; }

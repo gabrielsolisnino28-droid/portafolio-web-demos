@@ -584,51 +584,10 @@
 
             <!-- Bloque visual arquitectónico: Escaneo -->
             <figure class="arch-frame" data-photo-slot="escaneo">
-              <div class="arch-canvas arch-canvas--scan" role="img" aria-label="Esquema arquitectónico de escaneo intraoral 3D y planificación de arcada dental">
-                <svg class="arch-svg" viewBox="0 0 640 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <pattern id="grid-scan" width="32" height="32" patternUnits="userSpaceOnUse">
-                      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#FFFFFF" stroke-opacity="0.055" stroke-width="1"/>
-                    </pattern>
-                    <radialGradient id="scan-glow" cx="50%" cy="46%" r="52%">
-                      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.38"/>
-                      <stop offset="70%" stop-color="#161B22" stop-opacity="0.06"/>
-                      <stop offset="100%" stop-color="#161B22" stop-opacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  <rect width="640" height="480" fill="#161B22"/>
-                  <rect width="640" height="480" fill="url(#grid-scan)"/>
-                  <rect width="640" height="480" fill="url(#scan-glow)"/>
-
-                  <!-- Marco técnico limpio -->
-                  <rect x="36" y="36" width="568" height="408" rx="4" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
-                  <path d="M36 72V36H72M568 36H604V72M36 408V444H72M568 444H604V408" stroke="#B89758" stroke-width="2"/>
-
-                  <!-- Curva de arcada superior estilizada -->
-                  <path d="M170 286C170 164 236 104 320 104C404 104 470 164 470 286" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M196 286C196 184 248 134 320 134C392 134 444 184 444 286" stroke="#B89758" stroke-width="1.4" stroke-dasharray="6 6"/>
-
-                  <!-- Puntos de medición de piezas -->
-                  <g fill="#F3F5F7" stroke="#0F766E" stroke-width="2">
-                    <circle cx="320" cy="104" r="6"/>
-                    <circle cx="268" cy="116" r="5.5"/>
-                    <circle cx="372" cy="116" r="5.5"/>
-                    <circle cx="222" cy="150" r="5.5"/>
-                    <circle cx="418" cy="150" r="5.5"/>
-                    <circle cx="190" cy="204" r="5.5"/>
-                    <circle cx="450" cy="204" r="5.5"/>
-                  </g>
-
-                  <!-- Eje de simetría y lectura -->
-                  <line x1="320" y1="74" x2="320" y2="318" stroke="#B89758" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="4 4"/>
-                  <line x1="130" y1="204" x2="510" y2="204" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
-
-                  <!-- Etiqueta de fase dinámica visual -->
-                  <rect x="76" y="346" width="488" height="66" rx="3" fill="#0F766E" fill-opacity="0.18" stroke="#0F766E" stroke-opacity="0.6"/>
-                  <text x="96" y="374" fill="#D8BE84" font-family="Sora, sans-serif" font-size="13" font-weight="600" letter-spacing="1.2">ESCANEO INTRAORAL 3D · REGISTRO OCLUSAL</text>
-                  <text x="96" y="397" fill="#E6ECEF" font-family="Hind, sans-serif" font-size="14">Mapeo digital de arcada, guía quirúrgica y proporción facial</text>
-                </svg>
-              </div>
+              <picture class="arch-canvas arch-canvas--scan">
+                <source type="image/avif" srcset="assets/img/escaneo-480.avif 480w, assets/img/escaneo-1280.avif 1280w, assets/img/escaneo-2400.avif 2400w" sizes="(min-width: 860px) 46vw, 94vw">
+                <img src="assets/img/escaneo-1280.jpg" srcset="assets/img/escaneo-480.jpg 480w, assets/img/escaneo-1280.jpg 1280w, assets/img/escaneo-2400.jpg 2400w" sizes="(min-width: 860px) 46vw, 94vw" width="1280" height="960" loading="lazy" decoding="async" alt="Especialista odontológica revisando un escaneo dental 3D en monitor digital dentro de consultorio moderno">
+              </picture>
               <figcaption class="arch-frame__caption">
                 <span>Planificación digital por computadora</span>
                 <span id="scan-caption-phase">Fase activa: Diagnóstico</span>

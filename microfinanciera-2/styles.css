@@ -1358,3 +1358,10 @@ input[type="range"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Fotos: el degradado mantiene legible el texto de encima */
+.editorial-canvas--photo { position: relative; color: #F8FAFC; }
+.editorial-canvas--photo .slot-picture { position: absolute; inset: 0; }
+.editorial-canvas--photo .slot-picture::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 42, 67, 0.78) 0%, rgba(16, 42, 67, 0) 30%, rgba(16, 42, 67, 0) 52%, rgba(16, 42, 67, 0.92) 82%); }
+.editorial-canvas--photo .slot-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.editorial-canvas--photo .canvas-topbar, .editorial-canvas--photo .canvas-metrics { position: relative; z-index: 1; }

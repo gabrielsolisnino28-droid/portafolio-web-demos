@@ -250,8 +250,7 @@
         const code = `SC-${Math.floor(1000 + Math.random() * 9000)}`;
         const who = document.getElementById("d-name").value.trim();
         const shift = document.getElementById("d-shift").value;
-        const msg = `Hola Sonrisa Clara (ejemplo), soy ${who}. Solicito cita para ${dTreat.value} en turno ${shift}. Código: ${code}.`;
-        dOk.innerHTML = `<strong>Solicitud registrada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(dTreat.value)} (${escapeHtml(shift)}).<br><a href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:var(--teal);font-weight:700;text-decoration:underline">Enviar por WhatsApp →</a>`;
+        dOk.innerHTML = `<strong>Solicitud registrada · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(dTreat.value)} (${escapeHtml(shift)}).<br>Es una página de ejemplo: no se envió nada.`;
         dOk.hidden = false;
         setTimeout(() => {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }

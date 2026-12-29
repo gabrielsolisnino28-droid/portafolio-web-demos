@@ -222,8 +222,7 @@
         if (submitBtn) { submitBtn.disabled = true; submitBtn.setAttribute("aria-busy", "true"); }
         const code = `P24-${Math.floor(1000 + Math.random() * 9000)}`;
         const who = document.getElementById("g-name").value.trim();
-        const msg = `Hola Pulso 24 (ejemplo), soy ${who}. Quiero activar: ${gItem.value}. Pase: ${code}.`;
-        gOk.innerHTML = `<strong>Pase activo · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(gItem.value)}.<br><a href="https://wa.me/51900000000?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener noreferrer" style="color:var(--lime);font-weight:700;text-decoration:underline">Confirmar por WhatsApp →</a>`;
+        gOk.innerHTML = `<strong>Pase activo · ${escapeHtml(code)}</strong><br>${escapeHtml(who)} · ${escapeHtml(gItem.value)}.<br>Es una página de ejemplo: no se envió nada.`;
         gOk.hidden = false;
         setTimeout(() => {
           if (submitBtn) { submitBtn.disabled = false; submitBtn.removeAttribute("aria-busy"); }

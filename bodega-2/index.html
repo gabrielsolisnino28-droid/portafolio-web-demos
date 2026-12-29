@@ -8,6 +8,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500;600&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+    imagesizes="(max-width: 859px) 100vw, 45vw"
+    fetchpriority="high"
+  >
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -96,50 +104,32 @@
 
         <div class="hero__visual">
           <figure class="editorial-frame">
-            <div class="visual-slot visual-slot--hero" data-photo-slot="hero" role="img" aria-label="Ilustración editorial del mostrador de Despensa Don Mateo con canasta de mercado, abarrotes y pizarra de precios en Surquillo">
+            <div class="visual-slot visual-slot--hero" data-photo-slot="hero">
               <div class="visual-slot__ticket" aria-hidden="true">
                 <span>VALE BARRIO</span>
                 <strong>-15%</strong>
               </div>
-              <svg class="visual-slot__art" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Fondo gráfico tipo afiche -->
-                <rect x="24" y="24" width="432" height="312" rx="8" fill="#F3EBDC" stroke="#1C1917" stroke-width="2.5"/>
-                <line x1="24" y1="84" x2="456" y2="84" stroke="#1C1917" stroke-width="2"/>
-                <line x1="24" y1="274" x2="456" y2="274" stroke="#1C1917" stroke-width="2"/>
-                <!-- Bandera de pizarra -->
-                <rect x="44" y="40" width="176" height="28" rx="4" fill="#C83E2B"/>
-                <rect x="234" y="46" width="82" height="16" rx="2" fill="#2C5E3B"/>
-                <rect x="330" y="46" width="106" height="16" rx="2" fill="#1C1917"/>
-                <!-- Estante de frascos y botellas -->
-                <rect x="52" y="138" width="52" height="96" rx="10" fill="#2C5E3B" stroke="#1C1917" stroke-width="2.5"/>
-                <rect x="64" y="122" width="28" height="16" rx="3" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
-                <rect x="62" y="164" width="32" height="44" rx="2" fill="#FAF5EB"/>
-                <line x1="68" y1="178" x2="88" y2="178" stroke="#1C1917" stroke-width="2.5"/>
-                <line x1="68" y1="190" x2="84" y2="190" stroke="#C83E2B" stroke-width="2.5"/>
-
-                <rect x="116" y="116" width="44" height="118" rx="8" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
-                <rect x="128" y="100" width="20" height="16" rx="2" fill="#C83E2B" stroke="#1C1917" stroke-width="2.5"/>
-                <rect x="124" y="150" width="28" height="48" fill="#E4DACA" stroke="#1C1917" stroke-width="2"/>
-
-                <!-- Canasta tejida central -->
-                <path d="M188 182 H396 L376 254 H208 L188 182 Z" fill="#C83E2B" stroke="#1C1917" stroke-width="3" stroke-linejoin="round"/>
-                <line x1="196" y1="204" x2="388" y2="204" stroke="#FAF5EB" stroke-width="2"/>
-                <line x1="202" y1="228" x2="382" y2="228" stroke="#FAF5EB" stroke-width="2"/>
-                <line x1="242" y1="182" x2="250" y2="254" stroke="#1C1917" stroke-width="2"/>
-                <line x1="292" y1="182" x2="292" y2="254" stroke="#1C1917" stroke-width="2"/>
-                <line x1="342" y1="182" x2="334" y2="254" stroke="#1C1917" stroke-width="2"/>
-                <!-- Frutas y verduras sobresaliendo -->
-                <circle cx="236" cy="158" r="28" fill="#2C5E3B" stroke="#1C1917" stroke-width="2.5"/>
-                <circle cx="244" cy="152" r="9" fill="#E4DACA"/>
-                <circle cx="288" cy="148" r="32" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
-                <path d="M288 116 C298 102, 314 104, 310 120 C302 124, 294 122, 288 116 Z" fill="#2C5E3B" stroke="#1C1917" stroke-width="2"/>
-                <ellipse cx="348" cy="158" rx="30" ry="26" fill="#E4DACA" stroke="#1C1917" stroke-width="2.5"/>
-                <path d="M332 148 Q348 134 364 148" stroke="#C83E2B" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <!-- Barra inferior tipo boleta -->
-                <rect x="44" y="292" width="150" height="24" rx="3" fill="#1C1917"/>
-                <rect x="210" y="292" width="90" height="24" rx="3" fill="#E4DACA" stroke="#1C1917" stroke-width="2"/>
-                <rect x="316" y="292" width="120" height="24" rx="3" fill="#2C5E3B"/>
-              </svg>
+              <picture class="visual-slot__picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                  sizes="(max-width: 859px) 100vw, 45vw"
+                >
+                <source
+                  type="image/jpeg"
+                  srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                  sizes="(max-width: 859px) 100vw, 45vw"
+                >
+                <img
+                  class="visual-slot__img"
+                  src="assets/img/hero-1280.jpg"
+                  alt="Mostrador luminoso de Despensa Don Mateo con frutas frescas en canastas de madera, sacos de arroz, aceites y pan artesanal"
+                  width="1280"
+                  height="960"
+                  decoding="async"
+                  fetchpriority="high"
+                >
+              </picture>
               <div class="visual-slot__footer-bar" aria-hidden="true">
                 <span>MOSTRADOR SURQUILLO</span>
                 <span>FRUTA DEL DÍA · VALES ACTIVOS</span>
@@ -427,39 +417,29 @@
 
         <div class="how-visual">
           <figure class="editorial-frame">
-            <div class="visual-slot visual-slot--reparto" data-photo-slot="reparto" role="img" aria-label="Ilustración editorial de bicicleta de reparto con caja de madera de Despensa Don Mateo recorriendo calles de Surquillo">
+            <div class="visual-slot visual-slot--reparto" data-photo-slot="reparto">
               <div class="visual-slot__route-tag mono" aria-hidden="true">RUTA SURQUILLO · 25 MIN</div>
-              <svg class="visual-slot__art" viewBox="0 0 480 360" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <rect x="24" y="24" width="432" height="312" rx="8" fill="#FAF5EB" stroke="#1C1917" stroke-width="2.5"/>
-                <!-- Mapa / cuadrícula de calles de fondo -->
-                <path d="M24 120 H456 M24 220 H456 M140 24 V336 M320 24 V336" stroke="#E4DACA" stroke-width="2" stroke-dasharray="6 6"/>
-                <!-- Sol / sello editorial -->
-                <circle cx="386" cy="84" r="32" fill="#C83E2B"/>
-                <circle cx="386" cy="84" r="22" stroke="#FAF5EB" stroke-width="2" stroke-dasharray="4 4"/>
-                <!-- Horizonte / pista -->
-                <line x1="48" y1="274" x2="432" y2="274" stroke="#1C1917" stroke-width="3" stroke-linecap="round"/>
-                <!-- Bicicleta de carga -->
-                <!-- Ruedas -->
-                <circle cx="146" cy="240" r="34" fill="#F3EBDC" stroke="#1C1917" stroke-width="3.5"/>
-                <circle cx="146" cy="240" r="10" fill="#2C5E3B" stroke="#1C1917" stroke-width="2"/>
-                <circle cx="326" cy="240" r="34" fill="#F3EBDC" stroke="#1C1917" stroke-width="3.5"/>
-                <circle cx="326" cy="240" r="10" fill="#2C5E3B" stroke="#1C1917" stroke-width="2"/>
-                <!-- Cuadro -->
-                <path d="M146 240 L214 176 L296 176 L326 240 M214 176 L232 240 L146 240 M296 176 L284 134 H316" stroke="#1C1917" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <!-- Asiento -->
-                <line x1="194" y1="150" x2="226" y2="150" stroke="#1C1917" stroke-width="6" stroke-linecap="round"/>
-                <line x1="210" y1="150" x2="214" y2="176" stroke="#1C1917" stroke-width="4"/>
-                <!-- Caja de reparto trasera -->
-                <rect x="92" y="132" width="96" height="62" rx="4" fill="#2C5E3B" stroke="#1C1917" stroke-width="3"/>
-                <line x1="92" y1="154" x2="188" y2="154" stroke="#FAF5EB" stroke-width="2"/>
-                <line x1="92" y1="174" x2="188" y2="174" stroke="#FAF5EB" stroke-width="2"/>
-                <!-- Bolsa y pan saliendo de la caja -->
-                <path d="M108 132 L114 98 H152 L158 132 Z" fill="#E4DACA" stroke="#1C1917" stroke-width="2.5"/>
-                <circle cx="168" cy="118" r="14" fill="#C83E2B" stroke="#1C1917" stroke-width="2.5"/>
-                <!-- Líneas de movimiento -->
-                <line x1="56" y1="168" x2="78" y2="168" stroke="#C83E2B" stroke-width="3" stroke-linecap="round"/>
-                <line x1="48" y1="184" x2="74" y2="184" stroke="#2C5E3B" stroke-width="3" stroke-linecap="round"/>
-              </svg>
+              <picture class="visual-slot__picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/reparto-480.avif 480w, assets/img/reparto-1280.avif 1280w, assets/img/reparto-2400.avif 2400w"
+                  sizes="(max-width: 859px) 100vw, 45vw"
+                >
+                <source
+                  type="image/jpeg"
+                  srcset="assets/img/reparto-480.jpg 480w, assets/img/reparto-1280.jpg 1280w, assets/img/reparto-2400.jpg 2400w"
+                  sizes="(max-width: 859px) 100vw, 45vw"
+                >
+                <img
+                  class="visual-slot__img"
+                  src="assets/img/reparto-1280.jpg"
+                  alt="Canasta de madera lista para reparto local con verduras frescas, pan artesanal y botellas de leche sobre mostrador rústico"
+                  width="1280"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </picture>
               <div class="visual-slot__footer-bar" aria-hidden="true">
                 <span>REPARTO PROPIO EN BICICLETA</span>
                 <span>GRATIS DESDE S/ 35</span>

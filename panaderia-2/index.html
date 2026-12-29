@@ -118,45 +118,16 @@
 
         <!-- Bloque visual intencional de afiche artesanal: data-photo-slot="hero" -->
         <figure class="poster-slot poster-slot--hero" data-photo-slot="hero">
-          <div class="poster-slot__canvas" role="img" aria-label="Ilustración editorial de hogaza campesina de masa madre con espigas de trigo dorado sobre fondo de corteza tostada">
+          <div class="poster-slot__canvas poster-slot__canvas--photo">
             <div class="poster-slot__frame">
               <div class="poster-slot__top">
                 <span>EDICIÓN DE OBRADOR · LIMA</span>
                 <span>28 H EN FRÍO</span>
               </div>
-              <svg class="poster-slot__svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Arco de horno de piedra -->
-                <path d="M52 186V116C52 54 110 20 180 20C250 20 308 54 308 116V186" stroke="#C68B3A" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.65"/>
-                <line x1="36" y1="186" x2="324" y2="186" stroke="#F7F1E5" stroke-width="1.5" opacity="0.7"/>
-                <!-- Espiga izquierda -->
-                <g stroke="#C68B3A" stroke-width="1.5" stroke-linecap="round">
-                  <path d="M98 184C84 148 80 108 86 68"/>
-                  <path d="M84 96C72 91 68 81 71 71C80 74 85 84 84 96Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M84 116C71 112 67 101 70 91C79 94 84 104 84 116Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M86 136C74 132 70 122 73 112C82 115 86 125 86 136Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M87 96C98 89 102 79 99 69C90 73 86 83 87 96Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M87 116C98 109 102 99 99 89C90 93 86 103 87 116Z" fill="#C68B3A" fill-opacity="0.22"/>
-                </g>
-                <!-- Espiga derecha -->
-                <g stroke="#C68B3A" stroke-width="1.5" stroke-linecap="round">
-                  <path d="M262 184C276 148 280 108 274 68"/>
-                  <path d="M276 96C288 91 292 81 289 71C280 74 275 84 276 96Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M276 116C289 112 293 101 290 91C281 94 276 104 276 116Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M274 136C286 132 290 122 287 112C278 115 274 125 274 136Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M273 96C262 89 258 79 261 69C270 73 274 83 273 96Z" fill="#C68B3A" fill-opacity="0.22"/>
-                  <path d="M273 116C262 109 258 99 261 89C270 93 274 103 273 116Z" fill="#C68B3A" fill-opacity="0.22"/>
-                </g>
-                <!-- Hogaza campesina greñada -->
-                <path d="M104 185C104 134 134 102 180 102C226 102 256 134 256 185H104Z" fill="#C68B3A" fill-opacity="0.28" stroke="#F7F1E5" stroke-width="2.2"/>
-                <!-- Oreja / greña de corteza -->
-                <path d="M132 132C152 115 178 112 204 122" stroke="#F7F1E5" stroke-width="2" stroke-linecap="round"/>
-                <path d="M142 146C166 130 194 129 224 142" stroke="#C68B3A" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M156 164C178 152 204 152 232 164" stroke="#F7F1E5" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
-                <!-- Sello superior -->
-                <circle cx="180" cy="60" r="21" stroke="#C68B3A" stroke-width="1.3"/>
-                <text x="180" y="57" text-anchor="middle" fill="#F7F1E5" font-family="EB Garamond, Georgia, serif" font-size="11" letter-spacing="1.2">LA MOLINO</text>
-                <text x="180" y="70" text-anchor="middle" fill="#C68B3A" font-family="Red Hat Text, sans-serif" font-size="8" letter-spacing="1.4">EST. 2019</text>
-              </svg>
+              <picture class="slot-picture">
+                <source type="image/avif" srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w" sizes="(min-width: 920px) 46vw, 100vw">
+                <img class="slot-photo" src="assets/img/hero-1280.jpg" srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w" sizes="(min-width: 920px) 46vw, 100vw" width="1280" height="960" alt="Tres hogazas de masa madre de corteza dorada con harina sobre una tabla de madera rústica" decoding="async" fetchpriority="high">
+              </picture>
               <div class="poster-slot__bottom">
                 <span>HOGAZA CAMPESINA 850 G</span>
                 <span>TRIGO · CENTENO · SAL DE MARAS</span>
@@ -249,31 +220,18 @@
 
         <!-- Bloque visual intencional de afiche artesanal: data-photo-slot="bolleria" -->
         <figure class="poster-slot poster-slot--bolleria" data-photo-slot="bolleria">
-          <div class="poster-slot__canvas poster-slot__canvas--warm" role="img" aria-label="Ilustración editorial de croissant hojaldrado y espiga de trigo sobre fondo de harina cruda y corteza tostada">
+          <div class="poster-slot__canvas poster-slot__canvas--photo poster-slot__canvas--warm">
             <div class="poster-slot__frame poster-slot__frame--warm">
               <div class="poster-slot__top">
                 <span>BOLLERÍA DE MAÑANA</span>
                 <span>LAMINADO 72 H</span>
               </div>
-              <svg class="poster-slot__svg" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Marco circular punteado -->
-                <circle cx="180" cy="112" r="78" stroke="#4A2C1D" stroke-width="1.3" stroke-dasharray="3 4" opacity="0.45"/>
-                <circle cx="180" cy="112" r="64" stroke="#C68B3A" stroke-width="1.2" opacity="0.6"/>
-                <!-- Croissant estilizado -->
-                <path d="M98 134C108 90 144 68 180 68C216 68 252 90 262 134C250 142 238 140 230 132C220 116 202 108 180 108C158 108 140 116 130 132C122 140 110 142 98 134Z" fill="#C68B3A" fill-opacity="0.34" stroke="#4A2C1D" stroke-width="2.2" stroke-linejoin="round"/>
-                <!-- Pliegues del hojaldre -->
-                <path d="M148 74C142 90 140 106 144 118" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M212 74C218 90 220 106 216 118" stroke="#4A2C1D" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M180 68V108" stroke="#4A2C1D" stroke-width="1.6" stroke-linecap="round"/>
-                <path d="M120 96C116 108 116 122 122 134" stroke="#4A2C1D" stroke-width="1.5" stroke-linecap="round"/>
-                <path d="M240 96C244 108 244 122 238 134" stroke="#4A2C1D" stroke-width="1.5" stroke-linecap="round"/>
-                <!-- Pequeña espiga horizontal inferior -->
-                <line x1="126" y1="166" x2="234" y2="166" stroke="#4A2C1D" stroke-width="1.3"/>
-                <circle cx="180" cy="166" r="4" fill="#C68B3A" stroke="#4A2C1D" stroke-width="1.3"/>
-                <text x="180" y="190" text-anchor="middle" fill="#4A2C1D" font-family="EB Garamond, Georgia, serif" font-size="13" font-style="italic">Mantequilla de pastura · 27 capas</text>
-              </svg>
+              <picture class="slot-picture">
+                <source type="image/avif" srcset="assets/img/bolleria-480.avif 480w, assets/img/bolleria-1280.avif 1280w, assets/img/bolleria-2400.avif 2400w" sizes="(min-width: 920px) 46vw, 100vw">
+                <img class="slot-photo" src="assets/img/bolleria-1280.jpg" srcset="assets/img/bolleria-480.jpg 480w, assets/img/bolleria-1280.jpg 1280w, assets/img/bolleria-2400.jpg 2400w" sizes="(min-width: 920px) 46vw, 100vw" width="1280" height="960" alt="Bandeja de croissants, rollos de cardamomo y brioche recién horneados sobre mármol claro" decoding="async" loading="lazy">
+              </picture>
               <div class="poster-slot__bottom">
-                <span>CROISSANT · PAIN AU CHOCOLAT</span>
+                <span>CROISSANT · CARDAMOMO · BRIOCHE</span>
                 <span>SALIDA 07:00 Y 11:00</span>
               </div>
             </div>

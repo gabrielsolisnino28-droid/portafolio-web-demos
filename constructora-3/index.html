@@ -99,78 +99,16 @@
             <div
               class="arch-plate arch-plate--hero"
               data-photo-slot="hero"
-              role="img"
-              aria-label="Composición arquitectónica en travertino, obsidiana y bronce de Casa Malecón en Barranco"
             >
               <div class="arch-plate__surface">
-                <svg
-                  class="arch-plate__svg"
-                  viewBox="0 0 800 600"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="heroStone" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#FDFBF7"/>
-                      <stop offset="55%" stop-color="#ECE6DA"/>
-                      <stop offset="100%" stop-color="#CFC8BC"/>
-                    </linearGradient>
-                    <linearGradient id="heroObsidian" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#22211F"/>
-                      <stop offset="100%" stop-color="#141413"/>
-                    </linearGradient>
-                    <linearGradient id="heroBronze" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#A17D54"/>
-                      <stop offset="100%" stop-color="#765734"/>
-                    </linearGradient>
-                  </defs>
-
-                  <!-- Fondo travertino -->
-                  <rect width="800" height="600" fill="url(#heroStone)"/>
-
-                  <!-- Bloque monolítico obsidiana (volumen principal) -->
-                  <rect x="64" y="64" width="380" height="472" fill="url(#heroObsidian)"/>
-
-                  <!-- Vano de luz cenital -->
-                  <rect x="116" y="116" width="160" height="304" fill="#F5F2EB" opacity="0.95"/>
-                  <rect x="276" y="116" width="44" height="304" fill="#CFC8BC" opacity="0.72"/>
-
-                  <!-- Plano de bronce vertical -->
-                  <rect x="444" y="128" width="126" height="408" fill="url(#heroBronze)"/>
-
-                  <!-- Volumen secundario en piedra clara -->
-                  <rect x="570" y="216" width="166" height="320" fill="#FDFBF7" opacity="0.9"/>
-
-                  <!-- Retícula y cotas arquitectónicas finas -->
-                  <g stroke="#8C6A43" stroke-width="1" opacity="0.55">
-                    <line x1="32" y1="64" x2="768" y2="64"/>
-                    <line x1="32" y1="536" x2="768" y2="536"/>
-                    <line x1="64" y1="32" x2="64" y2="568"/>
-                    <line x1="736" y1="32" x2="736" y2="568"/>
-                    <line x1="444" y1="64" x2="444" y2="568"/>
-                  </g>
-
-                  <!-- Trazo de arco y proporción áurea -->
-                  <g fill="none" stroke="#141413" stroke-width="1" opacity="0.35">
-                    <path d="M 444 216 A 126 126 0 0 1 570 90"/>
-                    <rect x="598" y="246" width="110" height="220"/>
-                    <line x1="598" y1="356" x2="708" y2="356"/>
-                  </g>
-
-                  <!-- Detalle de sombra interior -->
-                  <polygon points="116,420 276,420 320,468 116,468" fill="#8C6A43" opacity="0.3"/>
-                  <line x1="116" y1="268" x2="320" y2="268" stroke="#141413" stroke-width="1" opacity="0.28"/>
-
-                  <!-- Cruz de eje de plano -->
-                  <g stroke="#FDFBF7" stroke-width="1" opacity="0.65">
-                    <line x1="378" y1="96" x2="412" y2="96"/>
-                    <line x1="395" y1="79" x2="395" y2="113"/>
-                  </g>
-                </svg>
+                <picture class="slot-picture">
+                  <source type="image/avif" srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w" sizes="(min-width: 920px) 46vw, 100vw">
+                  <img class="slot-photo" src="assets/img/hero-1280.jpg" srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w" sizes="(min-width: 920px) 46vw, 100vw" width="1280" height="960" alt="Sala con muros de travertino, vigas de madera natural, detalles de bronce y ventanales con luz lateral" decoding="async" fetchpriority="high">
+                </picture>
 
                 <div class="arch-plate__overlay-meta" aria-hidden="true">
-                  <span class="arch-plate__index">OBRA 01 · ELEVACIÓN SUR</span>
-                  <span class="arch-plate__scale">ESC. 1:50</span>
+                  <span class="arch-plate__index">OBRA 01 · CASA MALECÓN</span>
+                  <span class="arch-plate__scale">SALA</span>
                 </div>
               </div>
             </div>
@@ -280,64 +218,16 @@
             <div
               class="arch-plate arch-plate--reforma"
               data-photo-slot="reforma"
-              role="img"
-              aria-label="Composición de planta y alzado interior en piedra, travertino y bronce de Reforma Grau en Barranco"
             >
               <div class="arch-plate__surface">
-                <svg
-                  class="arch-plate__svg"
-                  viewBox="0 0 800 600"
-                  preserveAspectRatio="xMidYMid slice"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <linearGradient id="refWarm" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#F5F2EB"/>
-                      <stop offset="100%" stop-color="#DED7CA"/>
-                    </linearGradient>
-                    <linearGradient id="refDark" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#141413"/>
-                      <stop offset="100%" stop-color="#292724"/>
-                    </linearGradient>
-                  </defs>
-
-                  <rect width="800" height="600" fill="url(#refWarm)"/>
-
-                  <!-- Composición interior: muros en corte y vano de bronce -->
-                  <rect x="64" y="72" width="672" height="456" fill="#FDFBF7"/>
-                  <rect x="64" y="72" width="236" height="456" fill="url(#refDark)"/>
-                  <rect x="300" y="72" width="144" height="296" fill="#CFC8BC" opacity="0.7"/>
-                  <rect x="444" y="180" width="292" height="348" fill="#F5F2EB"/>
-
-                  <!-- Detalle en bronce oscuro (carpintería y umbral) -->
-                  <rect x="292" y="72" width="16" height="456" fill="#8C6A43"/>
-                  <rect x="444" y="168" width="292" height="14" fill="#8C6A43"/>
-                  <rect x="520" y="252" width="140" height="206" fill="#141413" opacity="0.92"/>
-                  <rect x="540" y="272" width="100" height="166" fill="#8C6A43" opacity="0.4"/>
-
-                  <!-- Líneas de replanteo y corte -->
-                  <g stroke="#141413" stroke-width="1" opacity="0.32" fill="none">
-                    <line x1="40" y1="72" x2="760" y2="72"/>
-                    <line x1="40" y1="528" x2="760" y2="528"/>
-                    <line x1="444" y1="40" x2="444" y2="560"/>
-                    <circle cx="372" cy="444" r="46"/>
-                    <line x1="372" y1="382" x2="372" y2="506"/>
-                    <line x1="310" y1="444" x2="434" y2="444"/>
-                  </g>
-
-                  <!-- Trama horizontal sutil de piedra travertino -->
-                  <g stroke="#FDFBF7" stroke-width="1" opacity="0.22">
-                    <line x1="88" y1="150" x2="268" y2="150"/>
-                    <line x1="88" y1="228" x2="268" y2="228"/>
-                    <line x1="88" y1="306" x2="268" y2="306"/>
-                    <line x1="88" y1="384" x2="268" y2="384"/>
-                    <line x1="88" y1="462" x2="268" y2="462"/>
-                  </g>
-                </svg>
+                <picture class="slot-picture">
+                  <source type="image/avif" srcset="assets/img/reforma-480.avif 480w, assets/img/reforma-1280.avif 1280w, assets/img/reforma-2400.avif 2400w" sizes="(min-width: 920px) 46vw, 100vw">
+                  <img class="slot-photo" src="assets/img/reforma-1280.jpg" srcset="assets/img/reforma-480.jpg 480w, assets/img/reforma-1280.jpg 1280w, assets/img/reforma-2400.jpg 2400w" sizes="(min-width: 920px) 46vw, 100vw" width="1280" height="960" alt="Cocina y comedor integrados con isla de mármol claro, carpintería de roble y lámparas de bronce" decoding="async" loading="lazy">
+                </picture>
 
                 <div class="arch-plate__overlay-meta" aria-hidden="true">
-                  <span class="arch-plate__index">SECCIÓN A-A · REFORMA INTERIOR</span>
-                  <span class="arch-plate__scale">ESC. 1:25</span>
+                  <span class="arch-plate__index">REFORMA INTERIOR</span>
+                  <span class="arch-plate__scale">COCINA</span>
                 </div>
               </div>
             </div>

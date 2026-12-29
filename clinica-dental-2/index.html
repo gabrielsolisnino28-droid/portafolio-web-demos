@@ -168,30 +168,24 @@
     <section class="problem">
       <div class="container problem__grid">
         <figure class="problem__visual">
-          <div class="visual-frame visual-frame--atencion" data-photo-slot="atencion" role="img" aria-label="Ilustración serena del enfoque de atención cercana en Centro Dental Alba con tonos azul pizarra, celeste clínico y coral cálido">
+          <div class="visual-frame visual-frame--atencion" data-photo-slot="atencion">
             <div class="visual-frame__badge visual-frame__badge--light">Atención sin apuros</div>
-            <svg class="visual-frame__art" viewBox="0 0 640 480" fill="none" aria-hidden="true">
-              <rect width="640" height="480" fill="#1D3557"/>
-              <circle cx="136" cy="112" r="144" fill="#457B9D" fill-opacity="0.34"/>
-              <circle cx="536" cy="390" r="154" fill="#E07A5F" fill-opacity="0.24"/>
-              <rect x="74" y="96" width="290" height="288" rx="24" fill="#FAFCFC"/>
-              <rect x="104" y="132" width="124" height="12" rx="6" fill="#E07A5F"/>
-              <rect x="104" y="162" width="224" height="12" rx="6" fill="#1D3557"/>
-              <rect x="104" y="184" width="184" height="10" rx="5" fill="#457B9D" fill-opacity="0.5"/>
-              <line x1="104" y1="224" x2="334" y2="224" stroke="#DCE6EC" stroke-width="2"/>
-              <circle cx="122" cy="260" r="14" fill="#EDF4F7"/>
-              <path d="M116 260L120 264L128 256" stroke="#1D3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="150" y="255" width="146" height="10" rx="5" fill="#1D3557" fill-opacity="0.78"/>
-              <circle cx="122" cy="304" r="14" fill="#EDF4F7"/>
-              <path d="M116 304L120 308L128 300" stroke="#1D3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="150" y="299" width="168" height="10" rx="5" fill="#1D3557" fill-opacity="0.78"/>
-              <circle cx="122" cy="348" r="14" fill="#EDF4F7"/>
-              <path d="M116 348L120 352L128 344" stroke="#1D3557" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="150" y="343" width="128" height="10" rx="5" fill="#1D3557" fill-opacity="0.78"/>
-              <rect x="404" y="142" width="164" height="202" rx="82" fill="#457B9D"/>
-              <circle cx="486" cy="214" r="28" stroke="#FAFCFC" stroke-width="3.5"/>
-              <path d="M444 294C452 268 468 256 486 256C504 256 520 268 528 294" stroke="#FAFCFC" stroke-width="3.5" stroke-linecap="round"/>
-            </svg>
+            <picture class="visual-frame__picture">
+              <source
+                type="image/avif"
+                srcset="assets/img/atencion-480.avif 480w, assets/img/atencion-1280.avif 1280w, assets/img/atencion-2400.avif 2400w"
+                sizes="(min-width: 860px) 46vw, 94vw">
+              <img
+                class="visual-frame__art"
+                src="assets/img/atencion-1280.jpg"
+                srcset="assets/img/atencion-480.jpg 480w, assets/img/atencion-1280.jpg 1280w, assets/img/atencion-2400.jpg 2400w"
+                sizes="(min-width: 860px) 46vw, 94vw"
+                width="1280"
+                height="960"
+                loading="lazy"
+                decoding="async"
+                alt="Odontóloga amable explicando un modelo dental a una paciente sonriente en un consultorio moderno con luz natural en Centro Dental Alba">
+            </picture>
             <div class="visual-frame__footer visual-frame__footer--dark">
               <span>Plan escrito por etapas</span>
               <span>Niños y adultos</span>
