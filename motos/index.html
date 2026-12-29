@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MotoRuta Repuestos &amp; Taller | Motos, Mototaxis y Servicio Técnico en Los Olivos</title>
+  <meta name="description" content="Venta de motos lineales, mototaxis y furgones, buscador de repuestos en mostrador y taller mecánico con cita en Los Olivos, Lima.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <div class="demo-ribbon" role="note">
+    <div class="container demo-ribbon__inner">
+      <span class="demo-ribbon__dot" aria-hidden="true"></span>
+      <p>Muestra de portafolio: negocio, precios en soles y dirección en Los Olivos son de ejemplo.</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="MotoRuta Repuestos y Taller - Inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="2" y="2" width="22" height="22" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M7 18V8L13 14L19 8V18" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">MotoRuta</span>
+          <span class="brand__sub">Repuestos &amp; Taller · Los Olivos</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú de navegación">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+        <a href="#modelos">Modelos</a>
+        <a href="#repuestos">Repuestos</a>
+        <a href="#taller">Cita taller</a>
+        <a href="#faq">Consultas</a>
+        <a class="btn btn--primary btn--sm" href="#taller">Separar turno</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO INDUSTRIAL -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="bay-status" role="status" aria-live="polite">
+            <div class="bay-status__top">
+              <span class="bay-status__pulse" aria-hidden="true"></span>
+              <span class="bay-status__label">TALLER LOS OLIVOS · 3 DE 4 BAHÍAS EN SERVICIO</span>
+            </div>
+            <div class="bay-status__bar" aria-hidden="true">
+              <span class="bay-status__fill"></span>
+            </div>
+            <p class="bay-status__meta">Recepción hoy de 8:30 a.m. a 6:30 p.m. · Diagnóstico rápido en mostrador</p>
+          </div>
+
+          <h1 id="hero-titulo" class="hero__title">Motos, mototaxis y repuestos exactos para no parar tu ruta.</h1>
+          <p class="hero__lead">
+            Unidades nuevas listas para chambear, repuestos verificados por código y taller mecánico en Av. Alfredo Mendiola. Sin vueltas ni piezas que no calzan.
+          </p>
+
+          <div class="quick-selector" aria-labelledby="selector-vehiculo-label">
+            <p id="selector-vehiculo-label" class="quick-selector__label">Elige tu vehículo para ir directo:</p>
+            <div class="quick-selector__group" role="group" aria-label="Tipo de vehículo">
+              <button type="button" class="vehicle-chip is-active" data-quick-vehicle="moto" aria-pressed="true">Moto lineal</button>
+              <button type="button" class="vehicle-chip" data-quick-vehicle="mototaxi" aria-pressed="false">Mototaxi</button>
+              <button type="button" class="vehicle-chip" data-quick-vehicle="carga" aria-pressed="false">Furgón</button>
+            </div>
+            <p class="quick-selector__hint" id="quick-vehicle-hint">
+              Motos 125cc y 150cc para reparto y movilidad diaria, con mantenimiento cada 2,500 km.
+            </p>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#modelos" id="hero-cta-modelos">Ver motos lineales</a>
+            <a class="btn btn--secondary" href="#repuestos" id="hero-cta-repuestos">Buscar repuesto</a>
+            <a class="btn btn--ghost" href="#taller">Pedir cita taller</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
+          <div class="photo-frame photo-frame--hero" data-parallax-frame>
+            <span class="frame-corner frame-corner--tl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner--tr" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner--bl" aria-hidden="true"></span>
+            <span class="frame-corner frame-corner--br" aria-hidden="true"></span>
+            <picture class="slot-picture" data-parallax-media>
+              <source type="image/avif"
+                      srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                      sizes="(max-width: 960px) 100vw, 48vw">
+              <img class="slot-photo"
+                   src="assets/img/hero-1280.jpg"
+                   srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                   sizes="(max-width: 960px) 100vw, 48vw"
+                   width="1280"
+                   height="960"
+                   alt="Moto lineal negra estacionada en el taller de MotoRuta, con herramientas al fondo"
+                   fetchpriority="high"
+                   decoding="async"
+                   onerror="this.classList.add('is-missing')">
+            </picture>
+          </div>
+          <div class="hero__caption-bar">
+            <span><strong>Av. Alfredo Mendiola 3840</strong> · Los Olivos</span>
+            <span>Garantía de taller 30 días</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRUEBA SOCIAL -->
+    <section class="section section--steel" aria-labelledby="prueba-social-titulo">
+      <div class="container">
+        <div class="metrics-strip" aria-label="Indicadores del taller">
+          <div class="metric-cell">
+            <span class="metric-cell__value">+1,400</span>
+            <span class="metric-cell__label">Servicios de taller registrados al año</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__value">35 min</span>
+            <span class="metric-cell__label">Tiempo promedio en cambio de aceite y frenos</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-cell__value">9 de 10</span>
+            <span class="metric-cell__label">Repuestos de desgaste listos en mostrador</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="eyebrow">01 / CONDUCTORES Y REPARTIDORES</span>
+          <h2 id="prueba-social-titulo">Quienes viven en la pista no pueden darse el lujo de parar dos días.</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__tag">Moto 150cc · Reparto</span>
+              <span class="review-card__zone">Los Olivos</span>
+            </div>
+            <p class="review-card__quote">
+              “Traje mi 150 porque sonaba la cadena y el freno delantero estaba largo. En menos de una hora cambiaron el kit de arrastre con el paso exacto y me mostraron las pastillas viejas antes de cobrar.”
+            </p>
+            <p class="review-card__author">Carlos Mamani · Repartidor en Lima Norte</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__tag">Mototaxi 205cc · Gas</span>
+              <span class="review-card__zone">Independencia</span>
+            </div>
+            <p class="review-card__quote">
+              “En otros lados te venden el cable de embrague ‘parecido’ y a la semana se rompe. Acá buscan el código exacto de la Torito y si algo no está en tienda te avisan con claridad cuándo llega.”
+            </p>
+            <p class="review-card__author">Jorge Quispe · Conductor de mototaxi</p>
+          </article>
+
+          <article class="review-card">
+            <div class="review-card__top">
+              <span class="review-card__tag">Furgón 250cc · Carga</span>
+              <span class="review-card__zone">Comas</span>
+            </div>
+            <p class="review-card__quote">
+              “Sacamos un furgón para repartir abarrotes y cada mes lo traemos por su mantenimiento. Te dan el presupuesto antes de meter llave, así uno cuadra la caja sin sorpresas.”
+            </p>
+            <p class="review-card__author">Rosa Huamán · Distribuidora familiar</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA / FRICCIÓN -->
+    <section class="section" aria-labelledby="problema-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 / EL PROBLEMA EN LA CALLE</span>
+          <h2 id="problema-titulo">Lo caro no es el repuesto: es perder el turno por un mal diagnóstico.</h2>
+          <p class="section-lead">
+            Muchos conductores terminan pagando doble cuando mezclan talleres improvisados con repuestos sin referencia clara.
+          </p>
+        </div>
+
+        <div class="friction-grid">
+          <article class="friction-card">
+            <span class="friction-card__num">01</span>
+            <h3>Repuestos “parecidos” que no calzan</h3>
+            <p>Te entregan una zapata o un piñón de otro año, el mecánico lo adapta a la fuerza y a los pocos días vibra o desgasta el tambor.</p>
+          </article>
+
+          <article class="friction-card">
+            <span class="friction-card__num">02</span>
+            <h3>Presupuestos que cambian al final</h3>
+            <p>Dejas la moto por un afinamiento y cuando vuelves ya desarmaron medio motor sin avisarte el costo real de mano de obra ni piezas.</p>
+          </article>
+
+          <article class="friction-card">
+            <span class="friction-card__num">03</span>
+            <h3>Colas largas sin hora clara</h3>
+            <p>Llegas temprano y nadie te dice si tu mototaxi sale al mediodía o al día siguiente, haciéndote perder la jornada completa.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO DE MODELOS -->
+    <section class="section section--steel" id="modelos" aria-labelledby="modelos-titulo">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="eyebrow">03 / UNIDADES NUEVAS</span>
+            <h2 id="modelos-titulo">Modelos de motos, mototaxis y carga</h2>
+            <p class="section-lead">Precios referenciales al contado y cuota mensual estimada en soles. Todas salen revisadas en taller.</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar modelos por categoría">
+            <button type="button" class="filter-tab is-active" role="tab" aria-selected="true" data-model-filter="todos">Todos</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-model-filter="moto">Motos lineales</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-model-filter="mototaxi">Mototaxis</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-model-filter="carga">Carga</button>
+          </div>
+        </div>
+
+        <p class="results-meta" id="modelos-contador" aria-live="polite">Mostrando 6 modelos disponibles</p>
+
+        <div class="models-grid" id="modelos-lista"></div>
+      </div>
+    </section>
+
+    <!-- 5. BUSCADOR DE REPUESTOS EN VIVO -->
+    <section class="section" id="repuestos" aria-labelledby="repuestos-titulo">
+      <div class="container">
+        <div class="split-showcase">
+          <div class="split-showcase__text">
+            <span class="eyebrow">04 / MOSTRADOR DE REPUESTOS</span>
+            <h2 id="repuestos-titulo">Busca tu repuesto por nombre o código antes de venir</h2>
+            <p class="section-lead">
+              Manejamos stock permanente de piezas de desgaste para motos lineales 125cc–200cc y mototaxis 200cc–205cc. Verifica compatibilidad, disponibilidad y precio referencial al instante.
+            </p>
+            <ul class="tech-list">
+              <li>Verificación física por código o muestra en mostrador</li>
+              <li>Opciones originales y alternativas reforzadas para trabajo diario</li>
+              <li>Instalación directa en bahía con mano de obra transparente</li>
+            </ul>
+          </div>
+
+          <div class="split-showcase__media">
+            <div class="photo-frame photo-frame--repuestos">
+              <picture class="slot-picture">
+                <source type="image/avif"
+                        srcset="assets/img/repuestos-480.avif 480w, assets/img/repuestos-1280.avif 1280w, assets/img/repuestos-2400.avif 2400w"
+                        sizes="(max-width: 960px) 100vw, 46vw">
+                <img class="slot-photo"
+                     src="assets/img/repuestos-1280.jpg"
+                     srcset="assets/img/repuestos-480.jpg 480w, assets/img/repuestos-1280.jpg 1280w, assets/img/repuestos-2400.jpg 2400w"
+                     sizes="(max-width: 960px) 100vw, 46vw"
+                     width="1280"
+                     height="960"
+                     alt="Repuestos de moto sobre mesa metálica: cadena, piñón, pastillas de freno, filtro, bujía y amortiguador"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.classList.add('is-missing')">
+              </picture>
+            </div>
+          </div>
+        </div>
+
+        <div class="parts-finder" aria-label="Buscador de repuestos">
+          <div class="parts-controls">
+            <div class="field-group field-group--search">
+              <label for="parts-search">Palabra clave o código</label>
+              <div class="search-input-wrap">
+                <input id="parts-search"
+                       type="search"
+                       placeholder="Ej: kit de arrastre, pastillas, bujía, MR-FR-104"
+                       autocomplete="off">
+                <button type="button" class="search-clear" id="parts-clear-input" hidden aria-label="Borrar búsqueda">×</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="parts-vehicle">Tipo de vehículo</label>
+              <select id="parts-vehicle">
+                <option value="todos">Moto lineal y Mototaxi</option>
+                <option value="moto">Moto lineal</option>
+                <option value="mototaxi">Mototaxi</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="parts-system">Sistema</label>
+              <select id="parts-system">
+                <option value="todos">Todos los sistemas</option>
+                <option value="Frenos">Frenos</option>
+                <option value="Arrastre">Arrastre</option>
+                <option value="Motor">Motor</option>
+                <option value="Eléctrico">Eléctrico</option>
+                <option value="Suspensión">Suspensión</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="parts-status-bar">
+            <p class="results-meta" id="parts-count" aria-live="polite">Mostrando 12 repuestos</p>
+            <button type="button" class="link-reset" id="parts-reset-all" hidden>Limpiar filtros</button>
+          </div>
+
+          <div class="parts-grid" id="parts-list"></div>
+
+          <div class="empty-state" id="parts-empty" hidden>
+            <h3>No encontramos repuestos con esos datos</h3>
+            <p>Prueba con otra palabra más corta (por ejemplo: <strong>frenos</strong>, <strong>arrastre</strong>, <strong>batería</strong> o <strong>embrague</strong>) o limpia los filtros para ver el catálogo completo.</p>
+            <button type="button" class="btn btn--primary" id="parts-empty-reset">Limpiar búsqueda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TALLER Y CITA INTERACTIVA -->
+    <section class="section section--steel" id="taller" aria-labelledby="taller-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">05 / SERVICIO TÉCNICO</span>
+          <h2 id="taller-titulo">Separa tu cita de taller sin hacer cola</h2>
+          <p class="section-lead">Elige vehículo, servicio y turno. Recibes un ticket referencial de orden para entrar directo a bahía.</p>
+        </div>
+
+        <div class="workshop-grid">
+          <div class="workshop-info">
+            <div class="photo-frame photo-frame--taller">
+              <picture class="slot-picture">
+                <source type="image/avif"
+                        srcset="assets/img/taller-480.avif 480w, assets/img/taller-1280.avif 1280w, assets/img/taller-2400.avif 2400w"
+                        sizes="(max-width: 960px) 100vw, 46vw">
+                <img class="slot-photo"
+                     src="assets/img/taller-1280.jpg"
+                     srcset="assets/img/taller-480.jpg 480w, assets/img/taller-1280.jpg 1280w, assets/img/taller-2400.jpg 2400w"
+                     sizes="(max-width: 960px) 100vw, 46vw"
+                     width="1280"
+                     height="960"
+                     alt="Mecánico de MotoRuta revisando la rueda delantera de una moto sobre el elevador"
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.classList.add('is-missing')">
+              </picture>
+            </div>
+
+            <div class="service-rates" aria-label="Tarifas referenciales de taller">
+              <h3>Servicios más pedidos (mano de obra referencial)</h3>
+              <dl class="rates-list">
+                <div class="rates-row">
+                  <dt>Mantenimiento preventivo (aceite + ajuste + lavado de filtro)</dt>
+                  <dd>Desde S/ 55 · 45 min</dd>
+                </div>
+                <div class="rates-row">
+                  <dt>Frenos y arrastre (cambio de zapatas, pastillas o kit)</dt>
+                  <dd>Desde S/ 40 · 40 min</dd>
+                </div>
+                <div class="rates-row">
+                  <dt>Afinamiento de motor (carburador, válvulas y bujía)</dt>
+                  <dd>Desde S/ 85 · 1.5 h</dd>
+                </div>
+                <div class="rates-row">
+                  <dt>Sistema eléctrico (carga, batería, luces y arranque)</dt>
+                  <dd>Desde S/ 45 · 45 min</dd>
+                </div>
+                <div class="rates-row">
+                  <dt>Revisión general para compra o ruta larga</dt>
+                  <dd>Desde S/ 50 · 40 min</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="booking-panel">
+            <form class="booking-form" id="booking-form" novalidate>
+              <h3 class="booking-form__title">Datos de tu orden de ingreso</h3>
+
+              <fieldset class="fieldset-radio">
+                <legend>Tipo de vehículo</legend>
+                <div class="radio-grid">
+                  <label class="radio-card">
+                    <input type="radio" name="vehiculo" value="Moto lineal" checked>
+                    <span>Moto lineal</span>
+                  </label>
+                  <label class="radio-card">
+                    <input type="radio" name="vehiculo" value="Mototaxi">
+                    <span>Mototaxi</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field-group">
+                <label for="cita-servicio">Servicio requerido</label>
+                <select id="cita-servicio" name="servicio" required>
+                  <option value="">Selecciona un servicio</option>
+                  <option value="Mantenimiento preventivo">Mantenimiento preventivo (desde S/ 55)</option>
+                  <option value="Frenos y arrastre">Frenos y arrastre (desde S/ 40)</option>
+                  <option value="Afinamiento de motor">Afinamiento de motor (desde S/ 85)</option>
+                  <option value="Sistema eléctrico">Sistema eléctrico (desde S/ 45)</option>
+                  <option value="Revisión general">Revisión general (desde S/ 50)</option>
+                </select>
+                <span class="field-error" id="error-servicio" role="alert"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="cita-fecha">Fecha preferida</label>
+                  <input id="cita-fecha" name="fecha" type="date" required>
+                  <span class="field-error" id="error-fecha" role="alert"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="cita-turno">Turno</label>
+                  <select id="cita-turno" name="turno" required>
+                    <option value="Mañana (8:30 a.m. – 12:30 p.m.)">Mañana (8:30 a.m. – 12:30 p.m.)</option>
+                    <option value="Tarde (2:00 p.m. – 6:30 p.m.)">Tarde (2:00 p.m. – 6:30 p.m.)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="cita-placa">Placa o modelo referencial</label>
+                  <input id="cita-placa" name="placa" type="text" placeholder="Ej: 4829-BA o Torito 205" maxlength="32" required>
+                  <span class="field-error" id="error-placa" role="alert"></span>
+                </div>
+
+                <div class="field-group">
+                  <label for="cita-nombre">Tu nombre</label>
+                  <input id="cita-nombre" name="nombre" type="text" placeholder="Ej: Luis Paredes" maxlength="48" required>
+                  <span class="field-error" id="error-nombre" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="cita-nota">Observación breve (opcional)</label>
+                <input id="cita-nota" name="nota" type="text" placeholder="Ej: Ruido al frenar o pérdida de fuerza en subida" maxlength="120">
+              </div>
+
+              <button type="submit" class="btn btn--primary btn--full">Confirmar cita de taller</button>
+              <p class="form-footnote">Formulario de demostración: al confirmar verás tu ticket en pantalla sin enviar datos a terceros.</p>
+            </form>
+
+            <div class="booking-ticket" id="booking-ticket" hidden tabindex="-1" aria-live="polite">
+              <div class="ticket-head">
+                <span class="ticket-badge">TICKET DE EJEMPLO</span>
+                <span class="ticket-code" id="ticket-code">MR-0000</span>
+              </div>
+              <h3>Orden de ingreso generada</h3>
+              <p class="ticket-notice">
+                Esta es una página de muestra. En el sitio real de tu negocio, esta orden quedaría registrada en agenda y confirmada con el cliente.
+              </p>
+              <dl class="ticket-details" id="ticket-details"></dl>
+              <div class="ticket-actions">
+                <button type="button" class="btn btn--secondary" id="ticket-new-btn">Registrar otra cita</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CÓMO FUNCIONA -->
+    <section class="section" id="como-funciona" aria-labelledby="pasos-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">06 / ASÍ TRABAJAMOS</span>
+          <h2 id="pasos-titulo">Tres pasos claros desde que llegas hasta que vuelves a rodar</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num">01</span>
+            <h3>Verificamos modelo y código</h3>
+            <p>Revisamos el año, cilindrada o muestra física de tu unidad para confirmar el repuesto exacto antes de abrir el empaque.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">02</span>
+            <h3>Presupuesto antes de desarmar</h3>
+            <p>Te decimos cuánto cuesta la pieza, la mano de obra y la hora estimada de entrega. No hacemos trabajos extra sin tu visto bueno.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">03</span>
+            <h3>Prueba de entrega y garantía</h3>
+            <p>Entregamos las piezas cambiadas, probamos frenos y encendido contigo y emitimos garantía escrita de 30 días en mano de obra.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. PREGUNTAS FRECUENTES -->
+    <section class="section section--steel" id="faq" aria-labelledby="faq-titulo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">07 / PREGUNTAS FRECUENTES</span>
+          <h2 id="faq-titulo">Dudas comunes sobre unidades, repuestos y taller</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Las motos y mototaxis incluyen tarjeta de propiedad y placa?</summary>
+            <p>Sí. En la compra de unidades nuevas gestionamos el trámite de tarjeta de propiedad y placa en Lima. El plazo referencial es de 12 a 18 días hábiles según SUNARP.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Puedo traer mis propios repuestos para que los instalen en el taller?</summary>
+            <p>Sí, atendemos instalación con repuesto del cliente cobrando solo mano de obra. Si la pieza no corresponde a la medida de tu unidad, te avisamos antes de montarla.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Cuánto demora un mantenimiento preventivo de moto lineal o mototaxi?</summary>
+            <p>Con cita reservada, un mantenimiento preventivo estándar toma entre 40 y 55 minutos. Puedes esperar en el área de recepción mientras trabajamos tu unidad.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Trabajan con financiamiento o cuotas mensuales?</summary>
+            <p>Sí, trabajamos con financieras aliadas previa evaluación con DNI y recibo de servicios. Las cuotas mostradas en esta página son referenciales y dependen de la inicial.</p>
+          </details>
+          <details class="faq-item">
+            <summary>¿Emiten boleta o factura por repuestos y servicio de taller?</summary>
+            <p>Emitimos boleta y factura electrónica para conductores independientes, flotas de reparto y empresas con RUC.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA FINAL -->
+    <section class="section cta-band" aria-labelledby="cta-final-titulo">
+      <div class="container cta-band__inner">
+        <div>
+          <span class="eyebrow">COTIZACIÓN RÁPIDA EN MOSTRADOR</span>
+          <h2 id="cta-final-titulo">¿Necesitas lista de repuestos para tu flota o separar una unidad?</h2>
+          <p class="section-lead">Arma tu consulta de ejemplo o baja directo al formulario de citas para ver cómo responde el flujo completo.</p>
+        </div>
+        <div class="cta-band__actions">
+          <button type="button" class="btn btn--primary" id="cta-open-quote">Solicitar cotización de ejemplo</button>
+          <a class="btn btn--secondary" href="#repuestos">Ir al buscador</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-brand">MotoRuta Repuestos &amp; Taller</p>
+        <p class="footer-copy">Av. Alfredo Mendiola 3840, cruce con Av. Carlos Izaguirre, Los Olivos, Lima.</p>
+        <p class="footer-copy">Lunes a sábado: 8:30 a.m. – 6:30 p.m. · Domingos: 9:00 a.m. – 1:00 p.m.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="#modelos">Modelos</a>
+        <a href="#repuestos">Buscador de repuestos</a>
+        <a href="#taller">Cita de taller</a>
+        <a href="#faq">Preguntas frecuentes</a>
+      </nav>
+
+      <div class="footer-note">
+        <p>Página demostrativa de portafolio. Los precios en soles (S/), modelos, stock, dirección y reseñas son ficticios y no envían mensajes ni realizan cobros reales.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL ACCESIBLE DE EJEMPLO -->
+  <div class="modal-backdrop" id="demo-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+      <div class="modal-header">
+        <span class="modal-kicker" id="modal-kicker">PÁGINA DE EJEMPLO</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar aviso">×</button>
+      </div>
+      <h3 class="modal-title" id="modal-title">Consulta registrada en modo demostración</h3>
+      <p class="modal-desc" id="modal-desc">
+        Esta es una muestra de portafolio, por lo que no abre canales externos ni envía mensajes reales. Aquí tienes el resumen de lo que seleccionaste:
+      </p>
+      <dl class="modal-summary" id="modal-summary"></dl>
+      <div class="modal-actions">
+        <button type="button" class="btn btn--primary" id="modal-ok">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

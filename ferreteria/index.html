@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ferretería El Yunque — Materiales, herramientas y cotización en Ate, Lima</title>
+  <meta name="description" content="Catálogo referencial por oficio y hoja de cotización de materiales para maestros de obra y hogar en Ate, Lima. Página de muestra.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Franja discreta de muestra de portafolio -->
+  <div class="sample-strip" role="note">
+    <div class="container sample-strip__inner">
+      <span class="sample-strip__badge">Muestra</span>
+      <p class="sample-strip__text">Página de ejemplo de portafolio. Negocio, catálogo, precios en soles y opiniones son ficticios.</p>
+    </div>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Ferretería El Yunque, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="34" height="34" rx="2" fill="#1B365D"/>
+            <path d="M6 12H28V16H23L21 21H25V25H9V21H13L11 16H6V12Z" fill="#E5A00D"/>
+            <rect x="6" y="8" width="22" height="2" fill="#FFFFFF"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Ferretería El Yunque</span>
+          <span class="brand__meta">Ate, Lima · Mostrador y despacho</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#secciones-tienda">Stock</a>
+        <a href="#como-funciona">Cómo cotizar</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+
+      <a class="header-quote-btn" href="#hoja-cotizacion" id="header-quote-link">
+        <span class="header-quote-btn__label">Tu lista</span>
+        <span class="header-quote-btn__count" id="header-quote-count" aria-live="polite">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO CATÁLOGO DE OBRA -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="kicker-bar">
+            <span class="kicker-bar__code">01 / MOSTRADOR ATE</span>
+            <span class="kicker-bar__tag">Maestros de obra y hogar</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-title">
+            Arma tu lista de materiales y llévala lista para despacho
+          </h1>
+
+          <p class="hero__lead">
+            Consulta precios referenciales por oficio, suma tubos, cables, cemento o pintura con su unidad exacta y prepara tu hoja de cotización sin esperar en mostrador.
+          </p>
+
+          <!-- Banda de búsqueda rápida por tipo de trabajo -->
+          <div class="hero-quick" aria-label="Búsqueda rápida por tipo de trabajo">
+            <form class="hero-search" id="hero-search-form" role="search">
+              <label class="sr-only" for="hero-search-input">Buscar material o herramienta</label>
+              <input
+                type="search"
+                id="hero-search-input"
+                class="hero-search__input"
+                placeholder="Ej. tubo PVC, cable 14, cemento, látex..."
+                autocomplete="off"
+              >
+              <button type="submit" class="btn btn--primary hero-search__btn">Buscar en catálogo</button>
+            </form>
+
+            <div class="hero-trades" role="group" aria-label="Ir directo a un oficio">
+              <span class="hero-trades__label">Por oficio:</span>
+              <button type="button" class="trade-chip" data-quick-trade="gasfiteria">Gasfitería</button>
+              <button type="button" class="trade-chip" data-quick-trade="electricidad">Electricidad</button>
+              <button type="button" class="trade-chip" data-quick-trade="pintura">Pintura</button>
+              <button type="button" class="trade-chip" data-quick-trade="carpinteria">Carpintería</button>
+              <button type="button" class="trade-chip" data-quick-trade="albanileria">Albañilería</button>
+            </div>
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--accent" href="#catalogo">Armar lista de materiales</a>
+            <button type="button" class="btn btn--outline" id="hero-sample-inquiry">Consultar por volumen</button>
+          </div>
+        </div>
+
+        <!-- Columna visual: foto 4:3 + ficha técnica de despacho -->
+        <div class="hero__visual">
+          <div class="spec-sheet">
+            <div class="spec-sheet__head">
+              <span class="spec-sheet__code">FICHA DE ATENCIÓN · AV. NICOLÁS AYLLÓN 4820</span>
+              <span class="spec-sheet__status">Despacho hoy</span>
+            </div>
+
+            <div class="photo-frame photo-frame--hero" data-parallax-frame>
+              <picture class="slot-picture" data-parallax-layer>
+                <source
+                  type="image/avif"
+                  srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                  sizes="(max-width: 960px) 100vw, 46vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/hero-1280.jpg"
+                  srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                  sizes="(max-width: 960px) 100vw, 46vw"
+                  width="1280"
+                  height="960"
+                  alt="Pasillo ordenado de Ferretería El Yunque con estantes de herramientas y materiales"
+                  decoding="async"
+                  fetchpriority="high"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+
+            <dl class="dispatch-grid">
+              <div class="dispatch-grid__item">
+                <dt>Horario mostrador</dt>
+                <dd>Lun–Sáb 7:00 a. m. – 7:00 p. m.<br>Dom 8:00 a. m. – 1:00 p. m.</dd>
+              </div>
+              <div class="dispatch-grid__item">
+                <dt>Envío a obra</dt>
+                <dd>Ate, Santa Anita, La Molina, Salamanca y San Luis</dd>
+              </div>
+              <div class="dispatch-grid__item">
+                <dt>Comprobantes</dt>
+                <dd>Boleta y factura electrónica en mostrador</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRUEBA SOCIAL -->
+    <section class="section section--bordered" id="resenas" aria-labelledby="resenas-title">
+      <div class="container">
+        <div class="metrics-bar" aria-label="Datos referenciales de atención">
+          <div class="metrics-bar__cell">
+            <span class="metrics-bar__num">7:00 a. m.</span>
+            <span class="metrics-bar__label">Apertura temprana para salir directo a obra</span>
+          </div>
+          <div class="metrics-bar__cell">
+            <span class="metrics-bar__num">+1,800</span>
+            <span class="metrics-bar__label">Artículos entre gasfitería, luz, pintura y construcción</span>
+          </div>
+          <div class="metrics-bar__cell">
+            <span class="metrics-bar__num">20 min</span>
+            <span class="metrics-bar__label">Preparación promedio de pedidos con lista previa</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <span class="section-head__code">02 / QUIENES COMPRAN AQUÍ</span>
+          <h2 class="section-head__title" id="resenas-title">Maestros de obra y vecinos de Ate que compran sin vueltas</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-card__quote">
+              "Antes perdía cuarenta minutos dictando codos, niples y tubos uno por uno. Ahora mando mi lista armada la noche anterior y a las siete y media solo recojo y cargo a la camioneta."
+            </p>
+            <footer class="review-card__footer">
+              <strong class="review-card__author">Segundo Quispe</strong>
+              <span class="review-card__role">Maestro gasfitero · Vitarte, Ate</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-card__quote">
+              "Cuando me piden presupuesto para cambiar tablero y cableado, reviso los precios por rollo y llave aquí mismo. Así le paso un estimado real al cliente sin adivinar."
+            </p>
+            <footer class="review-card__footer">
+              <strong class="review-card__author">Marisol Huamán</strong>
+              <span class="review-card__role">Técnica electricista · Santa Anita</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-card__quote">
+              "Remodelé el baño de mi casa y no conocía las medidas exactas de pegamento ni fragua. Me ayudaron a completar la lista y enviaron las bolsas hasta la puerta el mismo día."
+            </p>
+            <footer class="review-card__footer">
+              <strong class="review-card__author">Carlos Paredes</strong>
+              <span class="review-card__role">Vecino · Salamanca, Ate</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA / FRICCIÓN -->
+    <section class="section section--contrast" id="problema" aria-labelledby="problema-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__code">03 / EL PROBLEMA EN MOSTRADOR</span>
+          <h2 class="section-head__title" id="problema-title">En obra, una hora perdida en fila cuesta el jornal</h2>
+        </div>
+
+        <div class="friction-grid">
+          <article class="friction-item">
+            <span class="friction-item__num">01</span>
+            <h3 class="friction-item__title">Listas dictadas de memoria</h3>
+            <p class="friction-item__text">
+              Anotar en papel suelto o dictar 20 materiales en hora punta termina en confusiones de pulgadas, calibres o presentaciones que te hacen volver al mostrador.
+            </p>
+          </article>
+
+          <article class="friction-item">
+            <span class="friction-item__num">02</span>
+            <h3 class="friction-item__title">Presupuestos a ciegas</h3>
+            <p class="friction-item__text">
+              Sin un precio referencial por bolsa, galón o rollo antes de salir, es difícil saber cuánto efectivo o transferencia llevar y si alcanza para toda la etapa del trabajo.
+            </p>
+          </article>
+
+          <article class="friction-item">
+            <span class="friction-item__num">03</span>
+            <h3 class="friction-item__title">Falta un ítem raro a última hora</h3>
+            <p class="friction-item__text">
+              Siempre aparece un accesorio especial o medida fuera de catálogo. Si lo dejas anotado en la misma hoja de cotización, revisamos stock antes de que te muevas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO POR TIPO DE TRABAJO + HOJA DE COTIZACIÓN -->
+    <section class="section" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-head__code">04 / CATÁLOGO Y COTIZADOR</span>
+            <h2 class="section-head__title" id="catalogo-title">Productos por tipo de trabajo</h2>
+          </div>
+          <p class="section-head__note">
+            Precios referenciales en soles (S/) con IGV incluido. Agrega lo que necesites a tu hoja de cotización.
+          </p>
+        </div>
+
+        <div class="workspace">
+          <!-- Columna izquierda: filtros y tabla/tarjetas de productos -->
+          <div class="catalog-pane">
+            <!-- Pestañas por oficio -->
+            <div class="trade-tabs" role="tablist" aria-label="Filtrar productos por oficio">
+              <button type="button" class="trade-tab is-active" role="tab" aria-selected="true" data-trade="todos">Todos</button>
+              <button type="button" class="trade-tab" role="tab" aria-selected="false" data-trade="gasfiteria">Gasfitería</button>
+              <button type="button" class="trade-tab" role="tab" aria-selected="false" data-trade="electricidad">Electricidad</button>
+              <button type="button" class="trade-tab" role="tab" aria-selected="false" data-trade="pintura">Pintura</button>
+              <button type="button" class="trade-tab" role="tab" aria-selected="false" data-trade="carpinteria">Carpintería</button>
+              <button type="button" class="trade-tab" role="tab" aria-selected="false" data-trade="albanileria">Albañilería</button>
+            </div>
+
+            <!-- Barra de búsqueda del catálogo -->
+            <div class="catalog-toolbar">
+              <div class="search-field">
+                <label class="sr-only" for="catalog-search">Buscar por nombre, medida o unidad</label>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  class="search-field__input"
+                  placeholder="Buscar por nombre, medida o unidad (ej. 1/2, rollo, cemento)..."
+                  autocomplete="off"
+                >
+                <button type="button" class="search-field__clear" id="clear-search-btn" hidden>Limpiar</button>
+              </div>
+              <p class="catalog-count" id="catalog-count" aria-live="polite">Mostrando 25 materiales</p>
+            </div>
+
+            <!-- Listado de productos -->
+            <div class="product-grid" id="product-grid" role="region" aria-label="Resultados del catálogo"></div>
+
+            <!-- Estado vacío útil -->
+            <div class="empty-catalog" id="empty-catalog" hidden>
+              <h3 class="empty-catalog__title">No encontramos ese material en la lista rápida</h3>
+              <p class="empty-catalog__text" id="empty-catalog-text">
+                Prueba con otra palabra o agrégalo directo como material libre en tu hoja de cotización.
+              </p>
+              <div class="empty-catalog__actions">
+                <button type="button" class="btn btn--outline" id="empty-reset-btn">Ver todos los productos</button>
+                <button type="button" class="btn btn--accent" id="empty-add-custom-btn">Añadir como material libre</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Hoja de cotización -->
+          <aside class="quote-sheet" id="hoja-cotizacion" aria-labelledby="quote-sheet-title">
+            <div class="quote-sheet__head">
+              <div>
+                <span class="quote-sheet__kicker">HOJA DE COTIZACIÓN</span>
+                <h3 class="quote-sheet__title" id="quote-sheet-title">Lista de materiales</h3>
+              </div>
+              <div class="quote-badge" id="quote-badge" aria-live="polite">
+                <span class="quote-badge__num" id="quote-total-units">0</span>
+                <span class="quote-badge__label">ítems</span>
+              </div>
+            </div>
+
+            <div class="quote-sheet__body">
+              <!-- Estado vacío de la lista -->
+              <div class="quote-empty" id="quote-empty">
+                <p class="quote-empty__title">Tu hoja está vacía</p>
+                <p class="quote-empty__text">
+                  Usa <strong>+ Agregar a lista</strong> en el catálogo o escribe abajo cualquier material o medida especial que necesites.
+                </p>
+              </div>
+
+              <!-- Ítems agregados -->
+              <ul class="quote-list" id="quote-list" aria-label="Materiales en tu lista"></ul>
+
+              <!-- Formulario de material libre -->
+              <div class="custom-item-box">
+                <h4 class="custom-item-box__title">¿Falta algo en el catálogo? Añade un material libre</h4>
+                <form class="custom-form" id="custom-item-form" novalidate>
+                  <div class="custom-form__row">
+                    <label class="field-label" for="custom-name">Material o medida</label>
+                    <input
+                      type="text"
+                      id="custom-name"
+                      class="field-input"
+                      placeholder="Ej. Reducción PVC 1&quot; a 3/4&quot; clase 10"
+                      maxlength="90"
+                    >
+                  </div>
+                  <div class="custom-form__split">
+                    <div>
+                      <label class="field-label" for="custom-qty">Cantidad</label>
+                      <input
+                        type="number"
+                        id="custom-qty"
+                        class="field-input"
+                        value="1"
+                        min="1"
+                        max="999"
+                        inputmode="numeric"
+                      >
+                    </div>
+                    <div>
+                      <label class="field-label" for="custom-unit">Unidad</label>
+                      <select id="custom-unit" class="field-input">
+                        <option value="Unidad">Unidad</option>
+                        <option value="Bolsa">Bolsa</option>
+                        <option value="Galón">Galón</option>
+                        <option value="Rollo">Rollo</option>
+                        <option value="Caja">Caja</option>
+                        <option value="Metro">Metro</option>
+                        <option value="Kilo">Kilo</option>
+                        <option value="Plancha">Plancha</option>
+                      </select>
+                    </div>
+                  </div>
+                  <p class="form-error" id="custom-form-error" role="alert" hidden></p>
+                  <button type="submit" class="btn btn--secondary btn--full">+ Sumar material libre</button>
+                </form>
+              </div>
+
+              <!-- Modalidad de entrega -->
+              <fieldset class="delivery-group">
+                <legend class="field-label">Modalidad de entrega</legend>
+                <div class="delivery-options">
+                  <label class="delivery-option">
+                    <input type="radio" name="delivery" value="recojo" checked>
+                    <span>
+                      <strong>Recojo en tienda</strong>
+                      <small>Av. Nicolás Ayllón 4820, Ate</small>
+                    </span>
+                  </label>
+                  <label class="delivery-option">
+                    <input type="radio" name="delivery" value="obra">
+                    <span>
+                      <strong>Envío a obra</strong>
+                      <small>Ate, Santa Anita, La Molina, San Luis</small>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="delivery-zone" id="delivery-zone-wrap" hidden>
+                  <label class="field-label" for="delivery-zone-input">Distrito o referencia de obra (opcional)</label>
+                  <input
+                    type="text"
+                    id="delivery-zone-input"
+                    class="field-input"
+                    placeholder="Ej. Urb. Mayorazgo, cuadra 4"
+                    maxlength="80"
+                  >
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Totales y acciones -->
+            <div class="quote-sheet__foot">
+              <div class="quote-totals">
+                <div class="quote-totals__row">
+                  <span>Subtotal referencial</span>
+                  <strong class="quote-totals__amount" id="quote-subtotal">S/ 0.00</strong>
+                </div>
+                <p class="quote-totals__note" id="quote-custom-note" hidden></p>
+                <p class="quote-totals__hint">
+                  Montos de referencia. El precio final y flete se confirman al revisar stock y volumen.
+                </p>
+              </div>
+
+              <p class="form-error" id="quote-submit-error" role="alert" hidden></p>
+
+              <div class="quote-actions">
+                <button type="button" class="btn btn--accent btn--full" id="submit-quote-btn">
+                  Solicitar cotización
+                </button>
+                <button type="button" class="btn btn--ghost btn--full" id="clear-quote-btn">
+                  Vaciar lista
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BLOQUES VISUALES CON LAS 2 FOTOS ASIGNADAS: HERRAMIENTAS Y MATERIALES -->
+    <section class="section section--bordered" id="secciones-tienda" aria-labelledby="stock-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__code">05 / EN MOSTRADOR Y ALMACÉN</span>
+          <h2 class="section-head__title" id="stock-title">Dos áreas pensadas para resolver toda la obra en un solo viaje</h2>
+        </div>
+
+        <div class="showcase-grid">
+          <article class="showcase-card">
+            <div class="photo-frame photo-frame--herramientas">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/herramientas-480.avif 480w, assets/img/herramientas-1280.avif 1280w, assets/img/herramientas-2400.avif 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/herramientas-1280.jpg"
+                  srcset="assets/img/herramientas-480.jpg 480w, assets/img/herramientas-1280.jpg 1280w, assets/img/herramientas-2400.jpg 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                  width="1280"
+                  height="960"
+                  alt="Herramientas manuales sobre mesa de madera: martillo, llaves, alicate, nivel y destornilladores"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <div class="showcase-card__body">
+              <span class="showcase-card__tag">ÁREA 01 · HERRAMIENTAS</span>
+              <h3 class="showcase-card__title">Herramienta de trabajo diario y consumibles a la mano</h3>
+              <p class="showcase-card__text">
+                Taladros percutores, amoladoras, niveles de aluminio, llaves francesas, discos de corte para fierro y concreto, brocas y repuestos que no te dejan varado a mitad de faena.
+              </p>
+              <ul class="spec-list">
+                <li>Prueba de encendido en mostrador antes de retirar</li>
+                <li>Discos, lijas y brocas por unidad o caja cerrada</li>
+                <li>Asesoría directa según el material que vas a cortar o perforar</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-card">
+            <div class="photo-frame photo-frame--materiales">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/materiales-480.avif 480w, assets/img/materiales-1280.avif 1280w, assets/img/materiales-2400.avif 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/materiales-1280.jpg"
+                  srcset="assets/img/materiales-480.jpg 480w, assets/img/materiales-1280.jpg 1280w, assets/img/materiales-2400.jpg 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                  width="1280"
+                  height="960"
+                  alt="Baldes de pintura, rodillos, brochas, conexiones de PVC y cobre y cajas de tornillos sobre una mesa"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <div class="showcase-card__body">
+              <span class="showcase-card__tag">ÁREA 02 · MATERIALES DE OBRA</span>
+              <h3 class="showcase-card__title">Stock continuo por bolsa, rollo, galón y tubo</h3>
+              <p class="showcase-card__text">
+                Cemento fresco de alta rotación, pegamentos cerámicos, tuberías de agua y desagüe, cableado eléctrico y pinturas para interiores o fachada con precio ajustado por volumen.
+              </p>
+              <ul class="spec-list">
+                <li>Despacho coordinado a pie de obra en camioneta o furgón</li>
+                <li>Corte de cable y manguera por metro exacto</li>
+                <li>Separación de pedido con lista previa para retiro rápido</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CÓMO FUNCIONA -->
+    <section class="section" id="como-funciona" aria-labelledby="como-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-head__code">06 / PASO A PASO</span>
+          <h2 class="section-head__title" id="como-title">Cómo funciona tu cotización en El Yunque</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num">PASO 01</span>
+            <h3 class="step-card__title">Elige por oficio y suma cantidades</h3>
+            <p class="step-card__text">
+              Filtra entre Gasfitería, Electricidad, Pintura, Carpintería o Albañilería y marca las unidades que requiere tu trabajo.
+            </p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">PASO 02</span>
+            <h3 class="step-card__title">Agrega medidas especiales si hace falta</h3>
+            <p class="step-card__text">
+              ¿Necesitas una reducción puntual o un tornillo fuera de lista? Escríbelo en el bloque de material libre con su cantidad y unidad.
+            </p>
+          </li>
+          <li class="step-card">
+            <span class="step-card__num">PASO 03</span>
+            <h3 class="step-card__title">Confirma recojo o envío a obra</h3>
+            <p class="step-card__text">
+              Al enviar tu lista revisamos stock, aplicamos precio por volumen si corresponde y coordinamos retiro en Ate o despacho directo.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <section class="section section--bordered" id="preguntas" aria-labelledby="faq-title">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="section-head__code">07 / PREGUNTAS FRECUENTES</span>
+          <h2 class="section-head__title" id="faq-title">Dudas comunes de mostrador y despacho</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__summary">¿Manejan precios por volumen para maestros de obra o contratistas?</summary>
+            <div class="faq-item__content">
+              <p>Sí. En compras por caja cerrada, varios rollos de cable o pedidos a partir de 15 bolsas de cemento o pegamento ajustamos el precio unitario en la cotización formal.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿A qué distritos hacen envío a obra y cómo se calcula el flete?</summary>
+            <div class="faq-item__content">
+              <p>Despachamos principalmente en Ate, Santa Anita, La Molina, Salamanca y San Luis. El costo de flete depende del volumen y peso de la carga, y se indica antes de confirmar tu pedido.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Venden cable eléctrico, manguera o cadena por metro?</summary>
+            <div class="faq-item__content">
+              <p>Sí. Además de rollos cerrados de 100 metros, cortamos a la medida que necesites. Puedes anotar los metros exactos como material libre en tu lista.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Emiten factura electrónica para empresas y obras?</summary>
+            <div class="faq-item__content">
+              <p>Sí, emitimos boleta y factura electrónica. Todos los precios referenciales mostrados en el catálogo ya incluyen IGV.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__summary">¿Puedo dejar mi lista armada y pasar a recoger temprano?</summary>
+            <div class="faq-item__content">
+              <p>Claro. Abrimos de lunes a sábado desde las 7:00 a. m. Con tu lista confirmada separamos el pedido para que solo revises, canceles y cargues.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA FINAL -->
+    <section class="cta-band" id="cta-final" aria-labelledby="cta-title">
+      <div class="container cta-band__inner">
+        <div class="cta-band__copy">
+          <span class="cta-band__code">08 / LISTO PARA COTIZAR</span>
+          <h2 class="cta-band__title" id="cta-title">Prepara tu lista hoy y evita perder la mañana en mostrador</h2>
+          <p class="cta-band__text">
+            Arma tu hoja con los materiales de tu obra o consulta cómo se ve el resumen de pedido antes de salir.
+          </p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--accent" href="#catalogo">Ir al catálogo por oficio</a>
+          <button type="button" class="btn btn--outline-light" id="cta-preview-btn">Ver resumen de mi lista</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER SOBRIO -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Ferretería El Yunque</p>
+        <p class="site-footer__addr">
+          Av. Nicolás Ayllón 4820, Ate, Lima (a dos cuadras del óvalo Santa Anita).
+        </p>
+        <p class="site-footer__hours">
+          Lun–Sáb: 7:00 a. m. – 7:00 p. m. · Dom: 8:00 a. m. – 1:00 p. m.
+        </p>
+      </div>
+
+      <div class="site-footer__links">
+        <p class="site-footer__heading">Secciones</p>
+        <ul>
+          <li><a href="#catalogo">Catálogo por oficio</a></li>
+          <li><a href="#hoja-cotizacion">Hoja de cotización</a></li>
+          <li><a href="#secciones-tienda">Herramientas y materiales</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__note">
+        <p class="site-footer__heading">Aviso de muestra</p>
+        <p>
+          Este sitio es una demostración de portafolio. La dirección, los precios en soles (S/), el stock y las reseñas son ficticios y no procesan pedidos ni envían mensajes reales.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal accesible de confirmación / muestra -->
+  <div class="modal-backdrop" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel" role="document">
+      <div class="modal-panel__head">
+        <div>
+          <span class="modal-panel__tag">Página de ejemplo · Sin envío real</span>
+          <h2 class="modal-panel__title" id="modal-title">Resumen de tu cotización</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar resumen">✕</button>
+      </div>
+
+      <div class="modal-panel__body" id="modal-body"></div>
+
+      <div class="modal-panel__foot">
+        <p class="modal-disclaimer">
+          Esta es una página de muestra. En un sitio real de ferretería, este resumen llegaría listo al mostrador para confirmar stock, precio por volumen y despacho.
+        </p>
+        <button type="button" class="btn btn--primary" id="modal-ok-btn">Entendido, volver a la hoja</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación rápida accesible -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

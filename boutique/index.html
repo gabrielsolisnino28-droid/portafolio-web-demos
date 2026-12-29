@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lino &amp; Trama Boutique — Ropa de fibras naturales en Barranco y Miraflores</title>
+  <meta name="description" content="Catálogo de temporada por prenda y talla en Lino &amp; Trama Boutique, Barranco y Miraflores, Lima. Lino lavado, algodón pima y lana liviana con consulta directa de medidas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prata&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!-- Franja discreta de muestra de portafolio -->
+  <div class="sample-strip" role="note">
+    <div class="container sample-strip-inner">
+      <p>Página de muestra para portafolio · Marca, precios en soles y dirección de ejemplo en Lima.</p>
+    </div>
+  </div>
+
+  <!-- Cabecera editorial con marca centrada -->
+  <header class="site-header" id="inicio">
+    <div class="container header-grid">
+      <nav class="nav-group nav-left" aria-label="Navegación principal izquierda">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#catalogo" data-open-novedades>Novedades</a>
+      </nav>
+
+      <a class="brand-lockup" href="#inicio" aria-label="Lino &amp; Trama Boutique, ir al inicio">
+        <span class="brand-name">Lino &amp; Trama</span>
+        <span class="brand-sub">Barranco · Miraflores</span>
+      </a>
+
+      <div class="nav-group nav-right">
+        <nav class="nav-links-right" aria-label="Navegación principal derecha">
+          <a href="#espacio">El probador</a>
+          <a href="#preguntas">Preguntas</a>
+        </nav>
+        <button type="button" class="btn-header-action" data-open-drawer="general">
+          Consultar talla
+        </button>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="menu-toggle-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Navegación móvil" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#catalogo">Catálogo por talla</a>
+        <a href="#catalogo" data-open-novedades>Novedades de temporada</a>
+        <a href="#espacio">Perchero y probador</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
+        <button type="button" class="btn btn-primary mobile-nav-cta" data-open-drawer="general">
+          Consultar por una prenda
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO EDITORIAL ASIMÉTRICO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-layout">
+        <div class="hero-editorial">
+          <div class="hero-kicker-row">
+            <span class="kicker">Edición Otoño · Lima</span>
+            <span class="kicker-num">N.º 04</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Ropa de fibra natural cortada para calzar bien desde la primera prueba.
+          </h1>
+
+          <p class="hero-lead">
+            Vestidos de lino lavado, blusas en algodón pima y abrigos livianos en lotes cortos. Revisa qué tallas quedan en tienda antes de venir a Barranco o pedir envío en Lima.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#catalogo">Ver catálogo por talla</a>
+            <button type="button" class="btn btn-outline" data-open-drawer="general">
+              Consultar medidas
+            </button>
+          </div>
+
+          <dl class="hero-ledger" aria-label="Ficha de temporada">
+            <div class="ledger-item">
+              <dt>Tejidos</dt>
+              <dd>Lino belga, pima peruano y paño liviano</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Tallas</dt>
+              <dd>XS a XL con tabla real por prenda</dd>
+            </div>
+            <div class="ledger-item">
+              <dt>Tienda</dt>
+              <dd>Jr. Domeyer 214, Barranco · Envíos en Lima</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <div class="photo-frame photo-hero" id="hero-parallax-frame">
+            <picture class="slot-picture" id="hero-parallax-picture">
+              <source
+                type="image/avif"
+                srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                sizes="(max-width: 900px) 100vw, 56vw"
+              >
+              <img
+                class="slot-photo"
+                src="assets/img/hero-1280.jpg"
+                srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                sizes="(max-width: 900px) 100vw, 56vw"
+                width="1280"
+                height="960"
+                alt="Interior luminoso de Lino &amp; Trama Boutique con percheros de madera y prendas en tonos crudo, terracota y oliva"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.classList.add('is-missing')"
+              >
+            </picture>
+          </div>
+          <figcaption class="editorial-caption">
+            <span class="caption-index">Fig. 01</span>
+            <span>Vestidos y conjuntos de lino lavado. Temporada actual en Barranco.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. PRUEBA SOCIAL (RESEÑAS DE CLIENTAS) -->
+    <section class="section section-reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="kicker">Clientas en Lima</p>
+            <h2 id="reviews-title" class="section-title">Quienes ya se probaron la colección</h2>
+          </div>
+          <p class="section-meta-note">4.9 / 5 en valoraciones · Más de 180 entregas en Barranco, Miraflores y San Isidro</p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <p class="review-quote">
+              “Pregunté por el largo del vestido Almendra en talla M antes de ir. Cuando llegué a Barranco ya lo tenían separado y me quedó tal cual me indicaron, sin necesidad de basta.”
+            </p>
+            <footer class="review-author">
+              <strong>Valeria Mendoza</strong>
+              <span>Miraflores · Vestido Almendra</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">
+              “Por fin una blusa blanca de algodón pima que no transparenta y no pierde forma después de lavarla. Compré la S para oficina y a la semana volví por la arena.”
+            </p>
+            <footer class="review-author">
+              <strong>Camila Rentería</strong>
+              <span>San Isidro · Blusa Pima Cuello Mao</span>
+            </footer>
+          </article>
+
+          <article class="review-card">
+            <p class="review-quote">
+              “El pantalón de pinzas tiene caída limpia y la cintura no aprieta al sentarse. Me ahorró la vuelta en vano porque vi en la página que sí quedaba talla L.”
+            </p>
+            <footer class="review-author">
+              <strong>Lucía Paredes</strong>
+              <span>Barranco · Pantalón Pinza Crudo</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA / FRICCIÓN -->
+    <section class="section section-friction" aria-labelledby="friction-title">
+      <div class="container friction-layout">
+        <div class="friction-intro">
+          <p class="kicker">Por qué armamos la tienda así</p>
+          <h2 id="friction-title" class="section-title">
+            Comprar ropa sin saber si queda tu talla o cómo cae la tela agota.
+          </h2>
+          <p class="body-copy">
+            Muchas tiendas suben fotos bonitas sin precio, sin composición y sin decir qué tallas siguen en perchero. Aquí prefiero mostrarte la ficha completa desde el inicio.
+          </p>
+        </div>
+
+        <ol class="friction-list">
+          <li class="friction-item">
+            <span class="item-index">01</span>
+            <div>
+              <h3>Tallas que cambian según la marca</h3>
+              <p>Una M en un local puede quedar justa y en otro enorme. En cada prenda anotamos el calce real y respondemos medidas exactas de pecho, cintura y largo.</p>
+            </div>
+          </li>
+          <li class="friction-item">
+            <span class="item-index">02</span>
+            <div>
+              <h3>Telas que se ven bien en pantalla pero no respiran</h3>
+              <p>Con la humedad de Lima, el poliéster cansa rápido. Trabajamos principalmente lino lavado, algodón pima peruano, popelina y lana merino liviana.</p>
+            </div>
+          </li>
+          <li class="friction-item">
+            <span class="item-index">03</span>
+            <div>
+              <h3>Ir hasta la tienda y descubrir que ya voló tu talla</h3>
+              <p>Filtra por tu talla real antes de salir y sepárala para probártela tranquila durante 24 horas en nuestra casa de Barranco.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO INTERACTIVO POR PRENDA, TALLA Y NOVEDADES -->
+    <section class="section section-catalog" id="catalogo" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-head section-head-split">
+          <div>
+            <p class="kicker">Colección disponible</p>
+            <h2 id="catalog-title" class="section-title">Catálogo por prenda y talla</h2>
+          </div>
+          <p class="section-meta-note">Precios en soles (S/) · Incluye ficha de tejido y calce</p>
+        </div>
+
+        <!-- Barra de filtros editorial -->
+        <div class="catalog-toolbar" role="region" aria-label="Filtros del catálogo">
+          <div class="filter-block">
+            <span class="filter-label" id="label-categoria">Tipo de prenda</span>
+            <div class="filter-group" role="group" aria-labelledby="label-categoria" id="category-filters">
+              <button type="button" class="filter-btn is-active" data-category="Todos" aria-pressed="true">Todos</button>
+              <button type="button" class="filter-btn" data-category="Vestidos" aria-pressed="false">Vestidos</button>
+              <button type="button" class="filter-btn" data-category="Blusas" aria-pressed="false">Blusas</button>
+              <button type="button" class="filter-btn" data-category="Pantalones" aria-pressed="false">Pantalones</button>
+              <button type="button" class="filter-btn" data-category="Abrigos" aria-pressed="false">Abrigos</button>
+            </div>
+          </div>
+
+          <div class="filter-block">
+            <span class="filter-label" id="label-talla">Talla disponible</span>
+            <div class="filter-group" role="group" aria-labelledby="label-talla" id="size-filters">
+              <button type="button" class="filter-btn size-btn is-active" data-size="Todas" aria-pressed="true">Todas</button>
+              <button type="button" class="filter-btn size-btn" data-size="XS" aria-pressed="false">XS</button>
+              <button type="button" class="filter-btn size-btn" data-size="S" aria-pressed="false">S</button>
+              <button type="button" class="filter-btn size-btn" data-size="M" aria-pressed="false">M</button>
+              <button type="button" class="filter-btn size-btn" data-size="L" aria-pressed="false">L</button>
+              <button type="button" class="filter-btn size-btn" data-size="XL" aria-pressed="false">XL</button>
+            </div>
+          </div>
+
+          <div class="filter-block filter-block-toggle">
+            <span class="filter-label" id="label-novedades">Temporada</span>
+            <button
+              type="button"
+              class="novedades-toggle"
+              id="novedades-toggle"
+              aria-pressed="false"
+              aria-labelledby="label-novedades novedades-toggle"
+            >
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              <span>Solo novedades de temporada</span>
+              <span class="toggle-count" id="novedades-count">5</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de estado de resultados -->
+        <div class="catalog-status-bar">
+          <p class="results-summary" id="results-summary" aria-live="polite">
+            Mostrando 10 prendas disponibles.
+          </p>
+          <button type="button" class="btn-text-reset" id="reset-filters-bar" hidden>
+            Limpiar filtros
+          </button>
+        </div>
+
+        <!-- Grilla de prendas (renderizada por app.js) -->
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
+
+        <!-- Estado vacío -->
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <p class="kicker">Sin coincidencias en perchero</p>
+          <h3 class="empty-title">No tenemos prendas con esa combinación en este momento.</h3>
+          <p class="empty-desc" id="empty-description">
+            Prueba quitando algún filtro o consulta si llega reposición esta semana.
+          </p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="clear-empty-filters">
+              Limpiar todos los filtros
+            </button>
+            <button type="button" class="btn btn-outline" data-open-drawer="general">
+              Consultar reposición
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DOS BLOQUES VISUALES EDITORIALES (PERCHERO Y PROBADOR) -->
+    <section class="section section-editorial-pair" id="espacio" aria-labelledby="espacio-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">La casa en Barranco</p>
+          <h2 id="espacio-title" class="section-title">Perchero en lotes cortos y probador sin apuro</h2>
+        </div>
+
+        <!-- Bloque 1: Perchero -->
+        <article class="editorial-feature">
+          <figure class="editorial-figure">
+            <div class="photo-frame photo-perchero">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/perchero-480.avif 480w, assets/img/perchero-1280.avif 1280w, assets/img/perchero-2400.avif 2400w"
+                  sizes="(max-width: 860px) 100vw, 52vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/perchero-1280.jpg"
+                  srcset="assets/img/perchero-480.jpg 480w, assets/img/perchero-1280.jpg 1280w, assets/img/perchero-2400.jpg 2400w"
+                  sizes="(max-width: 860px) 100vw, 52vw"
+                  width="1280"
+                  height="960"
+                  alt="Perchero de madera con blusas, vestidos y tejidos ordenados del crudo al terracota"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="caption-index">Fig. 02</span>
+              <span>Perchero principal en Jr. Domeyer, Barranco. Reposiciones cada dos semanas.</span>
+            </figcaption>
+          </figure>
+
+          <div class="editorial-text">
+            <p class="kicker">Curaduría textil</p>
+            <h3>Prendas pensadas para el clima cambiante de Lima</h3>
+            <p class="body-copy">
+              Producimos entre seis y diez unidades por modelo. Eso nos permite revisar cada costura, elegir botones de nácar o corozo y trabajar fibras que funcionan tanto en tardes templadas de Miraflores como en mañanas húmedas frente al mar.
+            </p>
+            <ul class="editorial-list">
+              <li>Lino prelavado para reducir encogimiento al primer lavado.</li>
+              <li>Algodón pima peinado en gramaje medio que no se deforma.</li>
+              <li>Paleta combinable entre sí: arena, crudo, oliva, carbón y arcilla.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Bloque 2: Probador -->
+        <article class="editorial-feature editorial-feature-reverse">
+          <div class="editorial-text">
+            <p class="kicker">Atención personalizada</p>
+            <h3>Un probador con luz natural y reserva de 24 horas</h3>
+            <p class="body-copy">
+              Si dudas entre dos tallas, te separamos ambas por un día para que vengas a probártelas con calma. Si prefieres envío a domicilio, te pasamos las medidas tomadas en plano antes de despachar tu pedido.
+            </p>
+            <ul class="editorial-list">
+              <li>Espejo de cuerpo entero con luz natural de patio.</li>
+              <li>Ajuste de basta sin apuro coordinado con costurera aliada.</li>
+              <li>Cambios de talla sin trabas dentro de los 10 días calendario.</li>
+            </ul>
+            <button type="button" class="btn btn-outline" data-open-drawer="general">
+              Separar talla para probador
+            </button>
+          </div>
+
+          <figure class="editorial-figure">
+            <div class="photo-frame photo-probador">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/probador-480.avif 480w, assets/img/probador-1280.avif 1280w, assets/img/probador-2400.avif 2400w"
+                  sizes="(max-width: 860px) 100vw, 52vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/probador-1280.jpg"
+                  srcset="assets/img/probador-480.jpg 480w, assets/img/probador-1280.jpg 1280w, assets/img/probador-2400.jpg 2400w"
+                  sizes="(max-width: 860px) 100vw, 52vw"
+                  width="1280"
+                  height="960"
+                  alt="Probador de Lino &amp; Trama Boutique con cortina de tela cruda, banqueta tapizada y espejo alto"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <figcaption class="editorial-caption">
+              <span class="caption-index">Fig. 03</span>
+              <span>Probador con luz cálida y separación de prendas por 24 horas.</span>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. CÓMO FUNCIONA -->
+    <section class="section section-steps" id="como-funciona" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Proceso simple</p>
+          <h2 id="steps-title" class="section-title">De la vitrina al probador en tres pasos</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-number">01</span>
+            <h3>Elige prenda y talla</h3>
+            <p>Filtra el catálogo por tipo de prenda, talla real o novedades de temporada para ver lo que sigue disponible.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">02</span>
+            <h3>Consulta medidas o separa</h3>
+            <p>Pulsa “Consultar por esta prenda”, indica tu talla y si deseas medidas exactas o separarla en tienda.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-number">03</span>
+            <h3>Pruébatela o recíbela en Lima</h3>
+            <p>Pasa por Barranco con tu prenda ya reservada o coordina envío motorizado en Lima Metropolitana y envíos a provincia.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 7. PREGUNTAS FRECUENTES -->
+    <section class="section section-faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="kicker">Dudas frecuentes</p>
+          <h2 id="faq-title" class="section-title">Antes de visitarnos o pedir envío</h2>
+          <p class="body-copy">
+            Resolvemos lo más consultado sobre tallas, cambios, entregas y cuidados de cada tela.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>¿Cómo sé qué talla elegir si compro por envío?</summary>
+            <div class="faq-answer">
+              <p>Al consultar por cualquier prenda te pasamos las medidas exactas tomadas en plano (ancho de pecho, cintura, cadera y largo total) para que las compares con una prenda tuya que te quede cómoda.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo separar una prenda para probármela en Barranco?</summary>
+            <div class="faq-answer">
+              <p>Sí. Separamos hasta dos prendas o dos tallas del mismo modelo por 24 horas sin adelanto, para que te las pruebes tranquila en Jr. Domeyer 214.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Hacen cambios de talla si no me quedó como esperaba?</summary>
+            <div class="faq-answer">
+              <p>Tienes 10 días calendario para cambiar por otra talla o por otro modelo del mismo valor, siempre que la prenda conserve su etiqueta y no haya sido usada ni lavada.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuánto demoran los envíos en Lima y a provincias?</summary>
+            <div class="faq-answer">
+              <p>En distritos céntricos de Lima Metropolitana (Barranco, Miraflores, San Isidro, Surco, Magdalena, Jesús María y San Borja) despachamos en 24 horas hábiles. A provincias enviamos por agencia en 2 a 4 días hábiles.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo se lavan el lino lavado y el algodón pima?</summary>
+            <div class="faq-answer">
+              <p>Recomendamos lavado a mano o ciclo delicado con agua fría, jabón suave y secado a la sombra en colgador. Así la fibra mantiene su caída natural por varias temporadas.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CTA FINAL -->
+    <section class="section section-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-content">
+            <p class="kicker">Consulta directa de tallas</p>
+            <h2 id="cta-title" class="cta-title">
+              ¿Viste una prenda que te gustó o quieres separar tu talla para esta semana?
+            </h2>
+            <p class="body-copy">
+              Arma tu consulta con la prenda y talla que buscas. En esta página de muestra verás el resumen listo al instante.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <button type="button" class="btn btn-primary" data-open-drawer="general">
+              Consultar por una prenda
+            </button>
+            <a class="btn btn-outline" href="#catalogo">Explorar el catálogo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER SOBRIO -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand-name">Lino &amp; Trama Boutique</p>
+        <p class="footer-copy">
+          Prendas de fibras naturales en lotes cortos. Atención presencial en Barranco y envíos coordinados en Lima.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Tienda de ejemplo</h3>
+        <p>Jr. Domeyer 214, Barranco, Lima</p>
+        <p>Referencia: a dos cuadras del Parque Municipal</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Horario</h3>
+        <p>Martes a sábado: 11:00 a 19:30</p>
+        <p>Domingos: 12:00 a 18:00</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navegación</h3>
+        <ul class="footer-links">
+          <li><a href="#catalogo">Catálogo por talla</a></li>
+          <li><a href="#espacio">Perchero y probador</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 Lino &amp; Trama Boutique (marca ficticia de muestra para portafolio). Ningún botón envía mensajes ni abre canales externos reales.</p>
+    </div>
+  </footer>
+
+  <!-- DRAWER ACCESIBLE: CONSULTA POR PRENDA -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="inquiry-drawer"
+    id="inquiry-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+    hidden
+  >
+    <div class="drawer-header">
+      <div>
+        <p class="kicker" id="drawer-kicker">Consulta de prenda</p>
+        <h2 id="drawer-title" class="drawer-title">Consultar disponibilidad</h2>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Cerrar panel de consulta">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Vista del formulario -->
+      <form id="inquiry-form" novalidate>
+        <!-- Resumen de prenda seleccionada o selector -->
+        <div class="drawer-garment-box" id="drawer-garment-box">
+          <div class="drawer-garment-meta">
+            <span class="drawer-garment-code" id="drawer-garment-code">N.º 01</span>
+            <span class="drawer-garment-price" id="drawer-garment-price">S/ 285</span>
+          </div>
+          <p class="drawer-garment-name" id="drawer-garment-name">Vestido Almendra en Lino Lavado</p>
+          <p class="drawer-garment-fabric" id="drawer-garment-fabric">100% lino belga prelavado · Calce relajado</p>
+        </div>
+
+        <div class="form-field" id="garment-select-wrap" hidden>
+          <label for="inquiry-garment-select">Prenda a consultar</label>
+          <select id="inquiry-garment-select" name="garment"></select>
+        </div>
+
+        <fieldset class="form-field">
+          <legend>Elige tu talla <span class="required-mark" aria-hidden="true">*</span></legend>
+          <div class="drawer-size-options" id="drawer-size-options" role="radiogroup" aria-describedby="error-size"></div>
+          <p class="field-error" id="error-size" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset class="form-field">
+          <legend>¿Cómo prefieres coordinar?</legend>
+          <div class="mode-options">
+            <label class="mode-option">
+              <input type="radio" name="modality" value="Probarme en Barranco (separar 24 h)" checked>
+              <span>Probarme en Barranco</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="modality" value="Envío a domicilio en Lima (pedir medidas)">
+              <span>Envío en Lima</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-field">
+          <label for="inquiry-name">Tu nombre <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="inquiry-name"
+            name="name"
+            autocomplete="name"
+            placeholder="Ej. Valeria Mendoza"
+            aria-describedby="error-name"
+            required
+          >
+          <p class="field-error" id="error-name" role="alert" hidden></p>
+        </div>
+
+        <div class="form-field">
+          <label for="inquiry-comment">Comentario o pregunta (opcional)</label>
+          <textarea
+            id="inquiry-comment"
+            name="comment"
+            rows="3"
+            placeholder="Ej. Quisiera saber el largo total o si hay en tono oliva."
+          ></textarea>
+        </div>
+
+        <p class="drawer-sample-note">
+          Al enviar, verás el resumen aquí mismo. Esta es una página demostrativa y no abre WhatsApp ni realiza envíos reales.
+        </p>
+
+        <div class="drawer-actions">
+          <button type="submit" class="btn btn-primary btn-full">Ver resumen de consulta</button>
+        </div>
+      </form>
+
+      <!-- Vista de confirmación (página de ejemplo) -->
+      <div class="drawer-confirmation" id="drawer-confirmation" hidden>
+        <div class="confirmation-banner">
+          <p class="kicker">Página de ejemplo</p>
+          <h3>Consulta armada correctamente</h3>
+          <p>
+            Esta es una muestra de portafolio de Lino &amp; Trama Boutique. No se ha enviado ningún mensaje real ni se ha abierto WhatsApp o teléfono.
+          </p>
+        </div>
+
+        <div class="confirmation-summary">
+          <h4>Resumen de tu consulta</h4>
+          <dl class="summary-list" id="confirmation-summary-list"></dl>
+        </div>
+
+        <div class="confirmation-actions">
+          <button type="button" class="btn btn-primary btn-full" id="drawer-new-inquiry">
+            Hacer otra consulta
+          </button>
+          <button type="button" class="btn btn-outline btn-full" id="drawer-done-close">
+            Volver al catálogo
+          </button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

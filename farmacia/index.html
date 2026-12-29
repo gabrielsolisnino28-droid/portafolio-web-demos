@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botica San Lucas — Pueblo Libre, Lima | Horarios, categorías y consulta de stock</title>
+  <meta name="description" content="Botica de barrio en Pueblo Libre, Lima. Revisa nuestras categorías de cuidado personal, higiene, botiquín y dermocosmética, horarios de atención y consulta disponibilidad en mostrador o reparto local.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Signika+Negative:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido principal</a>
+
+  <!-- Franja discreta de muestra de portafolio -->
+  <div class="sample-strip" role="note">
+    <div class="container sample-strip__inner">
+      <p>Muestra de portafolio · Botica San Lucas es un negocio ficticio con precios y horarios de referencia.</p>
+    </div>
+  </div>
+
+  <!-- Banda superior de horario y reparto local -->
+  <div class="hours-bar">
+    <div class="container hours-bar__inner">
+      <div class="hours-bar__item">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span><strong>Horario de tienda:</strong> Lun–Sáb 8:00 a. m. – 10:00 p. m. · Dom 9:00 a. m. – 8:00 p. m.</span>
+      </div>
+      <div class="hours-bar__item hours-bar__delivery">
+        <svg class="icon-inline" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span>Reparto en Pueblo Libre: <strong>30–45 min</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabecera principal -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#inicio" aria-label="Botica San Lucas, inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3.5" width="5" height="17" rx="1.5" fill="currentColor"></rect>
+            <rect x="3.5" y="9.5" width="17" height="5" rx="1.5" fill="currentColor"></rect>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Botica San Lucas</span>
+          <span class="brand__place">Pueblo Libre · Lima</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navegacion-principal" id="nav-toggle">
+        <span class="nav-toggle__label">Menú</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="navegacion-principal" aria-label="Navegación principal">
+        <ul class="site-nav__list">
+          <li><a href="#categorias">Categorías</a></li>
+          <li><a href="#horario-reparto">Horario y reparto</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+          <li>
+            <a class="btn btn--primary btn--nav" href="#consultar-stock">
+              <span>Consultar stock</span>
+              <span class="nav-count" id="nav-stock-count" hidden aria-live="polite">0</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- 1. HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">Av. Manuel Cipriano Dulanto 1482 · Pueblo Libre</p>
+          <h1 id="hero-titulo">Consulta si tenemos lo que buscas antes de salir de casa</h1>
+          <p class="hero__lead">
+            En Botica San Lucas te atendemos con calma en mostrador y repartimos por Pueblo Libre y zonas cercanas. Revisa nuestras categorías de cuidado personal, higiene, botiquín y dermocosmética, y confirma disponibilidad al instante.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#consultar-stock">Consultar disponibilidad</a>
+            <a class="btn btn--secondary btn--lg" href="#categorias">Ver categorías de productos</a>
+          </div>
+
+          <dl class="hero__facts" aria-label="Datos principales de atención">
+            <div class="fact-card">
+              <dt>Atención en mostrador</dt>
+              <dd>Lun–Sáb 8 a. m. – 10 p. m.</dd>
+            </div>
+            <div class="fact-card">
+              <dt>Domingos y feriados</dt>
+              <dd>9 a. m. – 8 p. m.</dd>
+            </div>
+            <div class="fact-card">
+              <dt>Reparto en el barrio</dt>
+              <dd>30–45 min · desde S/ 4.00</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__media">
+          <div class="photo-frame photo-frame--hero">
+            <picture class="slot-picture">
+              <source
+                type="image/avif"
+                srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                sizes="(max-width: 960px) 100vw, 48vw">
+              <img
+                class="slot-photo"
+                src="assets/img/hero-1280.jpg"
+                srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                sizes="(max-width: 960px) 100vw, 48vw"
+                width="1280"
+                height="960"
+                alt="Interior luminoso y ordenado de Botica San Lucas en Pueblo Libre con estantes de cuidado personal y atención en mostrador"
+                decoding="async"
+                fetchpriority="high"
+                onerror="this.classList.add('is-missing')">
+            </picture>
+          </div>
+          <p class="media-caption">A media cuadra del Parque El Carmen · Acceso plano para adultos mayores y coches de bebé.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRUEBA SOCIAL (Vecinos del distrito) -->
+    <section class="section section--surface" aria-labelledby="vecinos-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Vecinos de Pueblo Libre</p>
+          <h2 id="vecinos-titulo">Lo que valoran quienes compran cada semana en el barrio</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card">
+            <p class="testimonial-card__quote">
+              “Mi mamá vive cerca de la Av. Bolívar y no le gusta caminar de gusto. Aquí consultamos primero si tienen sus pañitos y su crema hidratante, y en media hora se lo dejan en portería.”
+            </p>
+            <footer class="testimonial-card__footer">
+              <strong>Carmen Paredes</strong>
+              <span>Av. Simón Bolívar, Pueblo Libre</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-card__quote">
+              “Se agradece que atiendan hasta las diez de la noche entre semana. Varias veces pasé regresando del trabajo por gasas, curitas o pañales y me tenían todo separado en mostrador.”
+            </p>
+            <footer class="testimonial-card__footer">
+              <strong>Jorge Luis Mendoza</strong>
+              <span>Calle Andalucía, Pueblo Libre</span>
+            </footer>
+          </article>
+
+          <article class="testimonial-card">
+            <p class="testimonial-card__quote">
+              “Los precios están claros desde el inicio y no te apuran al atender. Cuando pido reparto cerca al parque El Carmen, llegan puntual y traen vuelto exacto o POS.”
+            </p>
+            <footer class="testimonial-card__footer">
+              <strong>Rosa Elena Huamán</strong>
+              <span>Jr. San Martín, Pueblo Libre</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA / FRICCIÓN -->
+    <section class="section" aria-labelledby="problema-titulo">
+      <div class="container">
+        <div class="problem-layout">
+          <div class="problem-intro">
+            <p class="section-kicker">Sin vueltas innecesarias</p>
+            <h2 id="problema-titulo">Recorrer tres boticas para escuchar “justo se agotó” cansa</h2>
+            <p>
+              Cuando necesitas artículos de higiene, botiquín o cuidado de bebé, perder media hora caminando bajo el sol o llegando justo cuando bajan la reja es frustrante.
+            </p>
+          </div>
+
+          <div class="comparison-grid">
+            <div class="comparison-box comparison-box--muted">
+              <h3>Lo que suele pasar</h3>
+              <ul class="check-list check-list--cross">
+                <li>Caminas varias cuadras sin saber si tienen la presentación que usas.</li>
+                <li>Llegas pasadas las 8 p. m. y la tienda ya cerró sin aviso.</li>
+                <li>Haces fila solo para preguntar el precio y confirmar stock.</li>
+              </ul>
+            </div>
+
+            <div class="comparison-box comparison-box--accent">
+              <h3>En Botica San Lucas</h3>
+              <ul class="check-list check-list--ok">
+                <li>Horarios visibles y actualizados de lunes a domingo.</li>
+                <li>Consultas uno o varios productos antes de salir de casa.</li>
+                <li>Eliges recoger rápido en mostrador o pedir reparto en 30–45 min.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATEGORÍAS DE PRODUCTOS + MOSTRADOR -->
+    <section class="section section--surface" id="categorias" aria-labelledby="categorias-titulo">
+      <div class="container">
+        <div class="editorial-split">
+          <div class="editorial-split__text">
+            <p class="section-kicker">Catálogo de mostrador</p>
+            <h2 id="categorias-titulo">Explora por categoría y precarga tu consulta de stock</h2>
+            <p>
+              Revisa los productos de cuidado personal, higiene, botiquín básico, mamá y bebé, dermocosmética y vitaminas de venta libre que manejamos habitualmente. Pulsa <strong>“Consultar stock”</strong> en cualquiera para añadirlo a tu lista.
+            </p>
+            <div class="health-notice" role="note">
+              <svg class="health-notice__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <p>
+                <strong>Nota importante:</strong> Esta página solo muestra disponibilidad referencial de productos de mostrador y reparto. No brindamos recomendaciones médicas ni dosis. Ante cualquier consulta de salud, acude siempre a un médico o consulta presencialmente con el químico farmacéutico.
+              </p>
+            </div>
+          </div>
+
+          <div class="editorial-split__media">
+            <div class="photo-frame photo-frame--mostrador">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/mostrador-480.avif 480w, assets/img/mostrador-1280.avif 1280w, assets/img/mostrador-2400.avif 2400w"
+                  sizes="(max-width: 900px) 100vw, 44vw">
+                <img
+                  class="slot-photo"
+                  src="assets/img/mostrador-1280.jpg"
+                  srcset="assets/img/mostrador-480.jpg 480w, assets/img/mostrador-1280.jpg 1280w, assets/img/mostrador-2400.jpg 2400w"
+                  sizes="(max-width: 900px) 100vw, 44vw"
+                  width="1280"
+                  height="960"
+                  alt="Mostrador de Botica San Lucas con termómetro, envases de cuidado diario y una planta"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')">
+              </picture>
+            </div>
+            <p class="media-caption">Mostrador con atención directa y despacho ordenado para recojo rápido.</p>
+          </div>
+        </div>
+
+        <!-- Barra de categorías y filtro -->
+        <div class="catalog-controls">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="Categorías de productos">
+            <!-- Generado por app.js -->
+          </div>
+
+          <div class="catalog-search">
+            <label for="catalog-search-input" class="sr-only">Buscar producto en esta lista</label>
+            <input
+              type="search"
+              id="catalog-search-input"
+              class="input"
+              placeholder="Buscar producto o presentación (ej. gasas, pañales, jabón)..."
+              autocomplete="off">
+            <button type="button" class="btn btn--ghost catalog-search__clear" id="catalog-search-clear" hidden>Limpiar</button>
+          </div>
+        </div>
+
+        <p class="catalog-status" id="catalog-status" aria-live="polite"></p>
+
+        <!-- Lista de productos -->
+        <div class="product-grid" id="product-grid" role="region" aria-label="Productos de la categoría seleccionada">
+          <!-- Generado por app.js -->
+        </div>
+
+        <!-- Estado vacío de búsqueda -->
+        <div class="empty-state" id="catalog-empty" hidden>
+          <h3>No encontramos ese producto en la vista actual</h3>
+          <p>Puedes consultar cualquier artículo de mostrador escribiéndolo directamente en el formulario de disponibilidad.</p>
+          <div class="empty-state__actions">
+            <button type="button" class="btn btn--primary" id="empty-add-custom">Consultar este producto en mostrador</button>
+            <button type="button" class="btn btn--secondary" id="empty-reset-filter">Ver todos los productos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HORARIO Y REPARTO LOCAL -->
+    <section class="section" id="horario-reparto" aria-labelledby="reparto-titulo">
+      <div class="container">
+        <div class="delivery-layout">
+          <div class="delivery-info">
+            <p class="section-kicker">Horario y cobertura en el barrio</p>
+            <h2 id="reparto-titulo">Atención en tienda y reparto local en 30–45 minutos</h2>
+            <p>
+              Preparamos tu pedido apenas confirmamos el stock en mostrador. Entregamos en puerta o portería dentro de Pueblo Libre y zonas colindantes.
+            </p>
+
+            <div class="schedule-card">
+              <h3>Horarios de atención</h3>
+              <dl class="schedule-list">
+                <div class="schedule-list__row">
+                  <dt>Lunes a sábado</dt>
+                  <dd>8:00 a. m. – 10:00 p. m.</dd>
+                </div>
+                <div class="schedule-list__row">
+                  <dt>Domingos y feriados</dt>
+                  <dd>9:00 a. m. – 8:00 p. m.</dd>
+                </div>
+                <div class="schedule-list__row">
+                  <dt>Último despacho a domicilio</dt>
+                  <dd>30 minutos antes del cierre</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="zones-card">
+              <h3>Zonas de reparto y tarifa referencial</h3>
+              <div class="table-wrap">
+                <table class="zones-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Zona de entrega</th>
+                      <th scope="col">Tiempo estimado</th>
+                      <th scope="col">Envío ref.</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Pueblo Libre Centro (Dulanto, Parque El Carmen, Sucre)</td>
+                      <td>30–35 min</td>
+                      <td>S/ 4.00</td>
+                    </tr>
+                    <tr>
+                      <td>Av. Simón Bolívar, Vivanco y alrededores</td>
+                      <td>30–40 min</td>
+                      <td>S/ 4.50</td>
+                    </tr>
+                    <tr>
+                      <td>Av. La Mar, Universitaria y Cipriano Dulanto oeste</td>
+                      <td>35–45 min</td>
+                      <td>S/ 5.50</td>
+                    </tr>
+                    <tr>
+                      <td>Límite Magdalena del Mar / Jesús María</td>
+                      <td>35–45 min</td>
+                      <td>S/ 6.00</td>
+                    </tr>
+                    <tr>
+                      <td>Límite San Miguel (hasta Av. La Marina)</td>
+                      <td>40–45 min</td>
+                      <td>S/ 7.00</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="zones-card__note">Recojo en mostrador siempre sin costo adicional.</p>
+            </div>
+          </div>
+
+          <div class="delivery-media">
+            <div class="photo-frame photo-frame--reparto">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/reparto-480.avif 480w, assets/img/reparto-1280.avif 1280w, assets/img/reparto-2400.avif 2400w"
+                  sizes="(max-width: 960px) 100vw, 44vw">
+                <img
+                  class="slot-photo"
+                  src="assets/img/reparto-1280.jpg"
+                  srcset="assets/img/reparto-480.jpg 480w, assets/img/reparto-1280.jpg 1280w, assets/img/reparto-2400.jpg 2400w"
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                  width="1280"
+                  height="960"
+                  alt="Bolsa de papel con lazo verde y maletín térmico azul listos para el reparto de Botica San Lucas"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')">
+              </picture>
+            </div>
+            <p class="media-caption">Pedidos sellados con boleta y opciones de pago en efectivo, tarjeta o billetera digital al recibir.</p>
+
+            <div class="address-box">
+              <h3>¿Prefieres pasar por tienda?</h3>
+              <p><strong>Dirección:</strong> Av. Manuel Cipriano Dulanto 1482, Pueblo Libre (a media cuadra del Parque El Carmen).</p>
+              <p><strong>Referencia:</strong> Ingreso a nivel de vereda y banca de espera junto al mostrador.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONSULTA DE DISPONIBILIDAD (Herramienta interactiva principal) -->
+    <section class="section section--mint" id="consultar-stock" aria-labelledby="consulta-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Consulta rápida</p>
+          <h2 id="consulta-titulo">Verifica disponibilidad en mostrador o coordina reparto</h2>
+          <p class="section-lead">
+            Agrega uno o varios productos del catálogo o escríbelos abajo. Te mostraremos el resumen listo para confirmar stock.
+          </p>
+        </div>
+
+        <div class="consult-shell" id="consult-shell">
+          <!-- Columna izquierda: Productos a consultar -->
+          <div class="consult-panel">
+            <div class="consult-panel__head">
+              <h3>1. Productos a consultar</h3>
+              <span class="badge-count" id="consult-item-count">0 productos</span>
+            </div>
+
+            <div class="custom-add">
+              <label for="custom-product-input" class="field-label">¿Buscas otro producto? Escríbelo aquí</label>
+              <div class="custom-add__row">
+                <input
+                  type="text"
+                  id="custom-product-input"
+                  class="input"
+                  placeholder="Ej. Gasas estériles 10x10 o Shampoo neutro 400 ml"
+                  maxlength="90">
+                <button type="button" class="btn btn--secondary" id="custom-product-btn">Agregar</button>
+              </div>
+              <p class="field-error" id="custom-product-error" role="alert" hidden></p>
+            </div>
+
+            <!-- Estado vacío de la lista -->
+            <div class="consult-empty" id="consult-empty">
+              <p class="consult-empty__title">Tu lista de consulta está vacía</p>
+              <p>Elige productos en la sección de categorías o prueba agregando alguno de estos frecuentes:</p>
+              <div class="quick-picks" id="quick-picks">
+                <button type="button" class="quick-pick" data-quick-id="bot-termo">Termómetro digital</button>
+                <button type="button" class="quick-pick" data-quick-id="hig-jabon">Jabón líquido neutro</button>
+                <button type="button" class="quick-pick" data-quick-id="bebe-toallas">Toallitas húmedas sin perfume</button>
+              </div>
+            </div>
+
+            <!-- Lista de productos seleccionados -->
+            <ul class="consult-list" id="consult-list" aria-label="Productos en tu consulta" hidden>
+              <!-- Generado por app.js -->
+            </ul>
+
+            <div class="consult-list__footer" id="consult-list-footer" hidden>
+              <button type="button" class="btn btn--ghost" id="clear-consult-list">Vaciar lista</button>
+              <p class="consult-subtotal">Subtotal referencial: <strong id="consult-subtotal-amount">S/ 0.00</strong></p>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Modalidad y datos -->
+          <form class="consult-form" id="consult-form" novalidate>
+            <h3>2. Modalidad y datos para confirmar</h3>
+
+            <fieldset class="mode-fieldset">
+              <legend class="field-label">¿Cómo prefieres recibir tu pedido?</legend>
+              <div class="mode-options">
+                <label class="mode-card">
+                  <input type="radio" name="modalidad" value="recojo" checked>
+                  <span class="mode-card__body">
+                    <strong>Recojo en mostrador</strong>
+                    <span>Sin costo de envío · Av. Dulanto 1482</span>
+                  </span>
+                </label>
+
+                <label class="mode-card">
+                  <input type="radio" name="modalidad" value="reparto">
+                  <span class="mode-card__body">
+                    <strong>Reparto a domicilio</strong>
+                    <span>Entrega en 30–45 min · desde S/ 4.00</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Campos adicionales solo para reparto -->
+            <div class="delivery-fields" id="delivery-fields" hidden>
+              <div class="field-group">
+                <label for="zona-select" class="field-label">Zona de reparto <span aria-hidden="true">*</span></label>
+                <select id="zona-select" name="zona" class="input">
+                  <option value="">Selecciona tu zona en Pueblo Libre o alrededores</option>
+                  <option value="Pueblo Libre Centro" data-fee="4.00" data-eta="30–35 min">Pueblo Libre Centro (S/ 4.00 · 30–35 min)</option>
+                  <option value="Av. Bolívar / Vivanco" data-fee="4.50" data-eta="30–40 min">Av. Simón Bolívar / Vivanco (S/ 4.50 · 30–40 min)</option>
+                  <option value="Av. La Mar / Universitaria" data-fee="5.50" data-eta="35–45 min">Av. La Mar / Universitaria (S/ 5.50 · 35–45 min)</option>
+                  <option value="Límite Magdalena / Jesús María" data-fee="6.00" data-eta="35–45 min">Límite Magdalena / Jesús María (S/ 6.00 · 35–45 min)</option>
+                  <option value="Límite San Miguel" data-fee="7.00" data-eta="40–45 min">Límite San Miguel (S/ 7.00 · 40–45 min)</option>
+                </select>
+                <p class="field-error" id="error-zona" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label for="direccion-input" class="field-label">Dirección y referencia <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="direccion-input"
+                  name="direccion"
+                  class="input"
+                  placeholder="Ej. Calle Andalucía 340, dpto. 202 (frente a la bodega)"
+                  maxlength="120">
+                <p class="field-error" id="error-direccion" role="alert" hidden></p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="vecino-nombre" class="field-label">Tu nombre <span aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="vecino-nombre"
+                  name="nombre"
+                  class="input"
+                  placeholder="Ej. Rosa Huamán"
+                  autocomplete="name"
+                  maxlength="70">
+                <p class="field-error" id="error-nombre" role="alert" hidden></p>
+              </div>
+
+              <div class="field-group">
+                <label for="horario-preferido" class="field-label">Horario estimado</label>
+                <select id="horario-preferido" name="horario" class="input">
+                  <option value="Lo antes posible">Lo antes posible</option>
+                  <option value="Mañana (8:00 a. m. – 12:00 m.)">Mañana (8:00 a. m. – 12:00 m.)</option>
+                  <option value="Tarde (12:00 m. – 6:00 p. m.)">Tarde (12:00 m. – 6:00 p. m.)</option>
+                  <option value="Noche (6:00 p. m. – 9:30 p. m.)">Noche (6:00 p. m. – 9:30 p. m.)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="nota-consulta" class="field-label">Nota opcional (marca preferida o vuelto)</label>
+              <input
+                type="text"
+                id="nota-consulta"
+                name="nota"
+                class="input"
+                placeholder="Ej. Si hay presentación familiar, o pago con billete de S/ 50"
+                maxlength="140">
+            </div>
+
+            <div class="summary-bar" aria-live="polite">
+              <div class="summary-bar__line">
+                <span>Envío referencial:</span>
+                <strong id="summary-shipping">S/ 0.00 (Recojo en tienda)</strong>
+              </div>
+              <div class="summary-bar__line summary-bar__total">
+                <span>Total estimado:</span>
+                <strong id="summary-total">S/ 0.00</strong>
+              </div>
+            </div>
+
+            <p class="field-error" id="error-lista" role="alert" hidden></p>
+
+            <button type="submit" class="btn btn--primary btn--lg btn--full">Enviar consulta de disponibilidad</button>
+
+            <p class="form-disclaimer">
+              Página de ejemplo: al enviar verás el resumen completo en pantalla sin abrir aplicaciones externas ni realizar envíos reales.
+            </p>
+          </form>
+        </div>
+
+        <!-- Confirmación inline tras enviar -->
+        <div class="inline-confirmation" id="inline-confirmation" hidden aria-live="polite">
+          <!-- Generado por app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CÓMO FUNCIONA -->
+    <section class="section section--surface" id="como-funciona" aria-labelledby="pasos-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Proceso simple</p>
+          <h2 id="pasos-titulo">Cómo funciona la consulta de stock</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">1</span>
+            <h3>Armas tu lista en segundos</h3>
+            <p>Eliges los productos desde nuestras categorías o escribes lo que buscas junto con la presentación que prefieres.</p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">2</span>
+            <h3>Confirmamos en mostrador</h3>
+            <p>Revisamos el stock real en estantería y te indicamos el monto exacto en soles antes de preparar tu bolsa.</p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-card__num" aria-hidden="true">3</span>
+            <h3>Recoges sin cola o te lo llevamos</h3>
+            <p>Pasas por Av. Dulanto 1482 con tu pedido separado o recibes el reparto en Pueblo Libre en 30–45 minutos.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. PREGUNTAS FRECUENTES -->
+    <section class="section" id="preguntas" aria-labelledby="faq-titulo">
+      <div class="container faq-container">
+        <div class="section-head">
+          <p class="section-kicker">Dudas frecuentes</p>
+          <h2 id="faq-titulo">Preguntas sobre horarios, reparto y atención</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>¿Cuál es el horario de atención en tienda y para reparto?</summary>
+            <div class="faq-item__body">
+              <p>Atendemos en mostrador de lunes a sábado de 8:00 a. m. a 10:00 p. m., y domingos y feriados de 9:00 a. m. a 8:00 p. m. El último despacho a domicilio sale 30 minutos antes del cierre.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cuánto cuesta el reparto en Pueblo Libre y cuánto demora?</summary>
+            <div class="faq-item__body">
+              <p>El envío referencial va desde S/ 4.00 en la zona centro de Pueblo Libre hasta S/ 7.00 en zonas limítrofes de San Miguel, Magdalena o Jesús María. El tiempo estimado es de 30 a 45 minutos tras confirmar el stock.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué medios de pago aceptan en mostrador y contra entrega?</summary>
+            <div class="faq-item__body">
+              <p>En mostrador y en reparto local aceptamos efectivo (puedes indicar si necesitas vuelto), tarjeta de débito o crédito con POS inalámbrico y transferencias por billeteras digitales.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Pueden separar un producto para recogerlo más tarde?</summary>
+            <div class="faq-item__body">
+              <p>Sí. Una vez confirmada la disponibilidad en mostrador, podemos dejar tu pedido separado durante el mismo día para que pases a recogerlo sin esperar en fila.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Brindan consejos médicos o indicaciones por esta página?</summary>
+            <div class="faq-item__body">
+              <p>No. Esta página es únicamente informativa para consultar horarios, categorías de cuidado personal y disponibilidad de productos en mostrador. Ante cualquier duda de salud, síntomas o indicaciones de uso, consulta siempre con un médico o acude presencialmente al químico farmacéutico.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA FINAL -->
+    <section class="cta-banner" aria-labelledby="cta-titulo">
+      <div class="container cta-banner__inner">
+        <div class="cta-banner__text">
+          <h2 id="cta-titulo">¿Necesitas confirmar si tenemos algo en mostrador hoy?</h2>
+          <p>Arma tu consulta rápida en menos de un minuto y revisa el costo referencial antes de salir de casa.</p>
+        </div>
+        <div class="cta-banner__actions">
+          <a class="btn btn--light btn--lg" href="#consultar-stock">Ir al consultor de stock</a>
+          <a class="btn btn--outline-light btn--lg" href="#categorias">Explorar categorías</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 10. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand__name">Botica San Lucas</p>
+        <p>Av. Manuel Cipriano Dulanto 1482, Pueblo Libre, Lima (a media cuadra del Parque El Carmen).</p>
+        <p class="footer-hours">Lun–Sáb: 8:00 a. m. – 10:00 p. m. · Dom: 9:00 a. m. – 8:00 p. m.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Secciones</h3>
+        <ul>
+          <li><a href="#categorias">Categorías de productos</a></li>
+          <li><a href="#horario-reparto">Horario y reparto local</a></li>
+          <li><a href="#consultar-stock">Consultar disponibilidad</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-notice">
+        <h3>Aviso al vecino</h3>
+        <p>
+          La información mostrada corresponde a categorías de cuidado personal, higiene, botiquín básico y disponibilidad de mostrador. Ante cualquier consulta de salud, acude siempre a un médico o químico farmacéutico.
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>Botica San Lucas · Sitio de muestra para portafolio. Todos los nombres, precios y reseñas son ficticios.</p>
+    </div>
+  </footer>
+
+  <!-- Toast discreto al precargar producto -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Modal accesible de confirmación de muestra -->
+  <div class="modal-backdrop" id="consult-modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <div>
+          <p class="modal-kicker">Resumen de consulta · Muestra de ejemplo</p>
+          <h2 id="modal-titulo">Tu consulta quedó lista</h2>
+        </div>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar ventana">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-card__body" id="modal-body">
+        <!-- Generado por app.js -->
+      </div>
+
+      <div class="modal-card__notice">
+        <p>
+          <strong>Aviso de ejemplo:</strong> Esta es una página demostrativa de portafolio. No se ha enviado ningún pedido real ni se abrirá WhatsApp ni llamadas telefónicas.
+        </p>
+      </div>
+
+      <div class="modal-card__actions">
+        <button type="button" class="btn btn--primary" id="modal-accept-btn">Entendido, cerrar resumen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Miga Pastelería · Tortas por encargo en Jesús María, Lima</title>
+  <meta name="description" content="Pastelería artesanal por encargo en Jesús María, Lima. Tortas horneadas sobre pedido para cumpleaños, aniversarios, bautizos y bodas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <div class="sample-bar" role="note">
+    <div class="container sample-bar__inner">
+      <span>Muestra de portafolio · Negocio, precios y encargos de ejemplo</span>
+      <span class="sample-bar__sep" aria-hidden="true">·</span>
+      <span>Jesús María, Lima</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="Dulce Miga Pastelería, ir al inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 14.5C5 10.2 8.5 7 13 7C17.5 7 21 10.2 21 14.5V19.5H5V14.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M3.5 19.5H22.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M5 14.2C6.8 15.6 8.6 15.6 10.4 14.2C12.1 15.6 13.9 15.6 15.6 14.2C17.4 15.6 19.2 15.6 21 14.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="4.4" r="1.7" fill="#A63452"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Dulce Miga</span>
+          <span class="brand__sub">Pastelería por encargo</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+        <span class="nav-toggle__line"></span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a href="#catalogo">Tortas</a></li>
+          <li><a href="#encargo">Armar encargo</a></li>
+          <li><a href="#anticipacion">Anticipación</a></li>
+          <li><a href="#preguntas">Preguntas</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm" href="#encargo">Armar mi torta</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- 1. HERO CON TARJETA DE ANTICIPACIÓN -->
+    <section class="hero section-pad">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">Obrador artesanal · Jesús María, Lima</p>
+          <h1 class="hero__title">Tortas horneadas para tu fecha, nunca guardadas en vitrina.</h1>
+          <p class="hero__lead">
+            Trabajamos solo por encargo con mantequilla de verdad, frutos de estación y rellenos de olla.
+            Elige porciones, bizcocho, relleno y revisa al instante si llegamos a tu fecha.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#encargo">Armar un encargo</a>
+            <a class="btn btn--secondary" href="#catalogo">Ver tortas por ocasión</a>
+          </div>
+
+          <dl class="hero__facts">
+            <div>
+              <dt>Porciones reales</dt>
+              <dd>12, 20, 35 y 50</dd>
+            </div>
+            <div>
+              <dt>Recojo en taller</dt>
+              <dd>Jr. Arnaldo Márquez, Jesús María</dd>
+            </div>
+            <div>
+              <dt>Horneado</dt>
+              <dd>24 h antes de tu entrega</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero__showcase">
+          <div class="pastry-box">
+            <div class="photo-frame photo-frame--hero">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                  sizes="(max-width: 900px) 100vw, 48vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/hero-1280.jpg"
+                  srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                  sizes="(max-width: 900px) 100vw, 48vw"
+                  width="1280"
+                  height="960"
+                  alt="Torta artesanal de dos pisos con crema marfil, frambuesas, higos y romero de Dulce Miga Pastelería"
+                  decoding="async"
+                  fetchpriority="high"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+
+            <aside class="leadtime-card" aria-label="Anticipación mínima por tipo de torta">
+              <div class="leadtime-card__head">
+                <span class="leadtime-card__tag">Agenda del obrador</span>
+                <h2 class="leadtime-card__title">Anticipación mínima</h2>
+              </div>
+              <ul class="leadtime-list">
+                <li>
+                  <span class="leadtime-list__type">Tortas clásicas</span>
+                  <strong class="leadtime-list__time">48 horas</strong>
+                </li>
+                <li>
+                  <span class="leadtime-list__type">Temáticas y flores</span>
+                  <strong class="leadtime-list__time">5 días</strong>
+                </li>
+                <li>
+                  <span class="leadtime-list__type">Dos pisos y bodas</span>
+                  <strong class="leadtime-list__time">10 días</strong>
+                </li>
+              </ul>
+              <p class="leadtime-card__note">
+                Cada torta descansa una noche en frío para que el relleno asiente antes de decorarla.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PRUEBA SOCIAL -->
+    <section class="proof section-pad--sm" aria-labelledby="titulo-resenas">
+      <div class="container">
+        <div class="section-head section-head--compact reveal">
+          <p class="eyebrow">Quienes ya partieron torta con nosotros</p>
+          <h2 id="titulo-resenas">Sabor de casa, entrega puntual y porciones que alcanzan</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card reveal" style="--delay: 0ms">
+            <p class="review-card__quote">
+              “Pedí la de zanahoria para el cumpleaños 60 de mi mamá. Llegó húmeda, con el dulzor justo y nos alcanzó exacto para las 22 personas que vinieron.”
+            </p>
+            <footer class="review-card__meta">
+              <strong>Claudia Benites</strong>
+              <span>Cumpleaños · 20 porciones · Jesús María</span>
+            </footer>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 90ms">
+            <p class="review-card__quote">
+              “Nos avisaron desde el primer día que para dos pisos necesitaban diez días. Cumplieron la hora del sábado y la crema de maracuyá fue el comentario de toda la mesa.”
+            </p>
+            <footer class="review-card__meta">
+              <strong>Renato y Andrea Paredes</strong>
+              <span>Boda civil · 50 porciones · Pueblo Libre</span>
+            </footer>
+          </article>
+
+          <article class="review-card reveal" style="--delay: 180ms">
+            <p class="review-card__quote">
+              “Para el baby shower quería tonos suaves sin tanto fondant grueso. Usaron buttercream y quedó tal cual la paleta que enviamos.”
+            </p>
+            <footer class="review-card__meta">
+              <strong>Fiorella Quispe</strong>
+              <span>Baby shower · 35 porciones · Magdalena</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PROBLEMA / FRICCIÓN -->
+    <section class="problem section-pad" aria-labelledby="titulo-problema">
+      <div class="container problem__layout">
+        <div class="problem__intro reveal">
+          <p class="eyebrow">Por qué horneamos solo sobre pedido</p>
+          <h2 id="titulo-problema">Tres tropiezos comunes al comprar una torta para una celebración</h2>
+          <p>
+            Quien organiza un cumpleaños o un aniversario no quiere sorpresas al momento de cortar la primera tajada.
+            Nuestro sistema de agenda existe justamente para evitar apuros en cocina.
+          </p>
+        </div>
+
+        <div class="problem__cards">
+          <article class="notebook-card reveal" style="--delay: 0ms">
+            <span class="notebook-card__num">01</span>
+            <h3>Bizcochos secos de vitrina</h3>
+            <p>
+              Una torta que pasa tres días exhibida pierde humedad y aroma. Aquí el bizcocho sale del horno el día anterior a tu evento.
+            </p>
+          </article>
+
+          <article class="notebook-card reveal" style="--delay: 90ms">
+            <span class="notebook-card__num">02</span>
+            <h3>Encargos de último minuto que se desarman</h3>
+            <p>
+              Rellenar y cubrir en caliente hace que la torta se incline en el traslado. Respetar las 48 horas o los 5 días asegura firmeza y corte limpio.
+            </p>
+          </article>
+
+          <article class="notebook-card reveal" style="--delay: 180ms">
+            <span class="notebook-card__num">03</span>
+            <h3>Porciones calculadas al ojo</h3>
+            <p>
+              Muchas veces un molde parece grande por fuera y rinde menos de lo esperado. Te mostramos el rendimiento real (12, 20, 35 o 50) antes de pedir.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATÁLOGO POR OCASIÓN Y TAMAÑO -->
+    <section class="catalog section-pad" id="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Carta del obrador</p>
+          <h2 id="titulo-catalogo">Tortas por ocasión y tamaño</h2>
+          <p class="section-head__sub">
+            Filtra por tipo de celebración o por cantidad de invitados. Puedes tomar cualquier torta como base para personalizarla en el armador.
+          </p>
+        </div>
+
+        <div class="catalog-controls reveal" role="region" aria-label="Filtros del catálogo de tortas">
+          <div class="filter-group" role="group" aria-label="Filtrar por ocasión">
+            <button type="button" class="filter-chip is-active" data-occasion="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="filter-chip" data-occasion="cumpleanos" aria-pressed="false">Cumpleaños</button>
+            <button type="button" class="filter-chip" data-occasion="aniversario" aria-pressed="false">Aniversario</button>
+            <button type="button" class="filter-chip" data-occasion="bautizo" aria-pressed="false">Bautizo / Baby shower</button>
+            <button type="button" class="filter-chip" data-occasion="boda" aria-pressed="false">Boda / Evento</button>
+          </div>
+
+          <div class="size-filter">
+            <label for="catalog-size-select">Porciones:</label>
+            <select id="catalog-size-select" class="select-input select-input--compact">
+              <option value="todas">Todos los tamaños</option>
+              <option value="12">12 porciones</option>
+              <option value="20">20 porciones</option>
+              <option value="35">35 porciones</option>
+              <option value="50">50 porciones</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="catalog-status" id="catalog-status" aria-live="polite"></p>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Renderizado dinámicamente desde app.js -->
+        </div>
+
+        <div class="catalog-empty" id="catalog-empty" hidden>
+          <h3>No hay tortas con esa combinación exacta</h3>
+          <p>Prueba cambiando el tamaño de porciones o vuelve a ver todas las ocasiones disponibles.</p>
+          <button type="button" class="btn btn--secondary" id="catalog-reset-btn">Mostrar todas las tortas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. HERRAMIENTA INTERACTIVA PRINCIPAL: ARMAR UN ENCARGO -->
+    <section class="builder section-pad" id="encargo" aria-labelledby="titulo-encargo">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Configurador de pedido</p>
+          <h2 id="titulo-encargo">Arma tu encargo y verifica tu fecha</h2>
+          <p class="section-head__sub">
+            El precio referencial en soles y la anticipación mínima se actualizan al instante según el tamaño y acabado que elijas.
+          </p>
+        </div>
+
+        <div class="builder__layout">
+          <form class="builder-form reveal" id="order-form" novalidate>
+            <!-- Paso 1: Ocasión -->
+            <fieldset class="form-block">
+              <legend class="form-block__legend">
+                <span class="step-badge">1</span> Ocasión del evento
+              </legend>
+              <div class="option-grid option-grid--2" role="radiogroup">
+                <label class="choice-card">
+                  <input type="radio" name="ocasion" value="Cumpleaños" checked>
+                  <span class="choice-card__body">
+                    <strong>Cumpleaños</strong>
+                    <small>Familiar o infantil</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ocasion" value="Aniversario">
+                  <span class="choice-card__body">
+                    <strong>Aniversario</strong>
+                    <small>Cena íntima o celebración</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ocasion" value="Bautizo / Baby shower">
+                  <span class="choice-card__body">
+                    <strong>Bautizo / Baby shower</strong>
+                    <small>Tonos suaves y mesa dulce</small>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="ocasion" value="Boda / Evento">
+                  <span class="choice-card__body">
+                    <strong>Boda / Evento</strong>
+                    <small>Requiere 10 días de agenda</small>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 2: Tamaño / porciones -->
+            <fieldset class="form-block">
+              <legend class="form-block__legend">
+                <span class="step-badge">2</span> Tamaño y porciones reales
+              </legend>
+              <div class="option-grid option-grid--4" role="radiogroup">
+                <label class="choice-card choice-card--size">
+                  <input type="radio" name="porciones" value="12">
+                  <span class="choice-card__body">
+                    <strong>12 porciones</strong>
+                    <small>Molde 16 cm · 1 piso</small>
+                    <span class="choice-card__price">Desde S/ 105</span>
+                  </span>
+                </label>
+                <label class="choice-card choice-card--size">
+                  <input type="radio" name="porciones" value="20" checked>
+                  <span class="choice-card__body">
+                    <strong>20 porciones</strong>
+                    <small>Molde 20 cm · 1 piso</small>
+                    <span class="choice-card__price">Desde S/ 155</span>
+                  </span>
+                </label>
+                <label class="choice-card choice-card--size">
+                  <input type="radio" name="porciones" value="35">
+                  <span class="choice-card__body">
+                    <strong>35 porciones</strong>
+                    <small>Molde 24 cm alto</small>
+                    <span class="choice-card__price">Desde S/ 240</span>
+                  </span>
+                </label>
+                <label class="choice-card choice-card--size">
+                  <input type="radio" name="porciones" value="50">
+                  <span class="choice-card__body">
+                    <strong>50 porciones</strong>
+                    <small>2 pisos · 10 días</small>
+                    <span class="choice-card__price">Desde S/ 360</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 3: Bizcocho y Relleno -->
+            <div class="form-row-2">
+              <div class="form-block">
+                <label class="form-block__legend" for="select-bizcocho">
+                  <span class="step-badge">3</span> Bizcocho
+                </label>
+                <select id="select-bizcocho" name="bizcocho" class="select-input">
+                  <option value="Vainilla" data-extra="0">Vainilla de Madagascar (incluido)</option>
+                  <option value="Cacao" data-extra="12">Cacao amazónico 60% (+S/ 12)</option>
+                  <option value="Red Velvet" data-extra="18">Red Velvet artesanal (+S/ 18)</option>
+                  <option value="Zanahoria" data-extra="20">Zanahoria con nueces tostadas (+S/ 20)</option>
+                </select>
+              </div>
+
+              <div class="form-block">
+                <label class="form-block__legend" for="select-relleno">
+                  <span class="step-badge">4</span> Relleno
+                </label>
+                <select id="select-relleno" name="relleno" class="select-input">
+                  <option value="Manjar" data-extra="0">Manjar de olla tradicional (incluido)</option>
+                  <option value="Frutos rojos" data-extra="18">Compota de frutos rojos (+S/ 18)</option>
+                  <option value="Ganache" data-extra="16">Ganache de chocolate bitter (+S/ 16)</option>
+                  <option value="Crema de maracuyá" data-extra="15">Crema de maracuyá natural (+S/ 15)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Paso 5: Decoración -->
+            <fieldset class="form-block">
+              <legend class="form-block__legend">
+                <span class="step-badge">5</span> Acabado y decoración
+              </legend>
+              <div class="option-grid option-grid--3" role="radiogroup">
+                <label class="choice-card">
+                  <input type="radio" name="decoracion" value="Clásica" checked>
+                  <span class="choice-card__body">
+                    <strong>Clásica</strong>
+                    <small>Buttercream liso o texturado · 48 h</small>
+                    <span class="choice-card__price">Incluida</span>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="decoracion" value="Temática">
+                  <span class="choice-card__body">
+                    <strong>Temática</strong>
+                    <small>Paleta y detalles modelados · 5 días</small>
+                    <span class="choice-card__price">+S/ 45</span>
+                  </span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="decoracion" value="Flores naturales">
+                  <span class="choice-card__body">
+                    <strong>Flores naturales</strong>
+                    <small>Arreglo fresco protegido · 5 días</small>
+                    <span class="choice-card__price">+S/ 38</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Paso 6: Fecha del evento y validación en vivo -->
+            <div class="form-block">
+              <label class="form-block__legend" for="event-date">
+                <span class="step-badge">6</span> Fecha del evento
+              </label>
+              <div class="date-row">
+                <input
+                  type="date"
+                  id="event-date"
+                  name="fecha"
+                  class="date-input"
+                  required
+                  aria-describedby="date-feedback"
+                >
+                <button type="button" class="btn btn--ghost btn--sm" id="btn-suggest-date">
+                  Usar primera fecha disponible
+                </button>
+              </div>
+              <div class="date-feedback" id="date-feedback" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- Nota opcional -->
+            <div class="form-row-2">
+              <div class="form-block">
+                <label class="field-label" for="dedicatoria">Dedicatoria en plaquita (opcional)</label>
+                <input
+                  type="text"
+                  id="dedicatoria"
+                  name="dedicatoria"
+                  class="text-input"
+                  maxlength="45"
+                  placeholder="Ej. Feliz cumpleaños, mamá"
+                >
+              </div>
+              <div class="form-block">
+                <label class="field-label" for="entrega">Entrega</label>
+                <select id="entrega" name="entrega" class="select-input">
+                  <option value="Recojo en taller (Jesús María)">Recojo en taller · Jesús María (sin costo)</option>
+                  <option value="Reparto coordinado en Lima">Reparto en auto climatizado (se cotiza por distrito)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary btn--lg">Confirmar resumen del encargo</button>
+              <button type="button" class="btn btn--secondary" id="btn-reset-order">Limpiar selección</button>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+
+          <!-- Resumen lateral tipo hoja de recetario -->
+          <aside class="order-summary reveal" aria-labelledby="titulo-resumen">
+            <div class="order-summary__pin" aria-hidden="true"></div>
+            <p class="eyebrow">Tu ficha de encargo</p>
+            <h3 id="titulo-resumen">Resumen referencial</h3>
+
+            <dl class="summary-list">
+              <div>
+                <dt>Ocasión</dt>
+                <dd id="sum-ocasion">Cumpleaños</dd>
+              </div>
+              <div>
+                <dt>Tamaño</dt>
+                <dd id="sum-porciones">20 porciones</dd>
+              </div>
+              <div>
+                <dt>Bizcocho</dt>
+                <dd id="sum-bizcocho">Vainilla</dd>
+              </div>
+              <div>
+                <dt>Relleno</dt>
+                <dd id="sum-relleno">Manjar</dd>
+              </div>
+              <div>
+                <dt>Decoración</dt>
+                <dd id="sum-decoracion">Clásica</dd>
+              </div>
+              <div>
+                <dt>Fecha elegida</dt>
+                <dd id="sum-fecha">Por elegir</dd>
+              </div>
+              <div>
+                <dt>Anticipación mínima</dt>
+                <dd id="sum-leadtime">48 horas (2 días)</dd>
+              </div>
+            </dl>
+
+            <div class="summary-total">
+              <span class="summary-total__label">Precio referencial</span>
+              <strong class="summary-total__price" id="sum-price">S/ 155</strong>
+              <span class="summary-total__note">Adelanto del 50% al confirmar agenda</span>
+            </div>
+
+            <div class="summary-availability" id="sum-availability" data-state="idle">
+              Elige la fecha de tu celebración para verificar si llegamos con el tiempo de reposo.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DOS BLOQUES VISUALES CON FOTOS 4:3 (tematicas y porciones) -->
+    <section class="editorial-blocks section-pad" aria-label="Detalles de acabado y porciones">
+      <div class="container">
+        <article class="editorial-row reveal">
+          <div class="editorial-row__media">
+            <div class="photo-frame photo-frame--tematicas">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/tematicas-480.avif 480w, assets/img/tematicas-1280.avif 1280w, assets/img/tematicas-2400.avif 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/tematicas-1280.jpg"
+                  srcset="assets/img/tematicas-480.jpg 480w, assets/img/tematicas-1280.jpg 1280w, assets/img/tematicas-2400.jpg 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                  width="1280"
+                  height="960"
+                  alt="Tres tortas artesanales sobre pedestales: chocolate, frutos rojos y crema con pistachos"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+          </div>
+          <div class="editorial-row__content">
+            <p class="eyebrow">Acabados hechos a mano</p>
+            <h2>Decoración temática que se disfruta comer, no solo fotografiar</h2>
+            <p>
+              Evitamos las capas gruesas de masa elástica que todos dejan en el plato. Preferimos buttercream suizo ligero,
+              colores suaves bien equilibrados y detalles puntuales que respetan el sabor del bizcocho.
+            </p>
+            <ul class="check-list">
+              <li>Paleta de colores adaptada a tu invitación o mesa</li>
+              <li>Flores naturales lavadas y aisladas con cinta floral</li>
+              <li>Figuras y letreros preparados con 5 días de anticipación</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="editorial-row editorial-row--reverse reveal">
+          <div class="editorial-row__media">
+            <div class="photo-frame photo-frame--porciones">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/porciones-480.avif 480w, assets/img/porciones-1280.avif 1280w, assets/img/porciones-2400.avif 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/porciones-1280.jpg"
+                  srcset="assets/img/porciones-480.jpg 480w, assets/img/porciones-1280.jpg 1280w, assets/img/porciones-2400.jpg 2400w"
+                  sizes="(max-width: 860px) 100vw, 48vw"
+                  width="1280"
+                  height="960"
+                  alt="Porción de torta de cacao en tres capas con relleno de frutos rojos, servida en plato de cerámica"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+          </div>
+          <div class="editorial-row__content">
+            <p class="eyebrow">Rendimiento transparente</p>
+            <h2>Tres capas de bizcocho y doble relleno en cada tajada</h2>
+            <p>
+              Nuestros moldes son altos (11 a 13 cm de altura real), por eso una torta de 20 porciones rinde tajadas generosas.
+              Cada caja incluye una tarjeta con la guía de corte para aprovecharla mejor.
+            </p>
+            <ul class="check-list">
+              <li><strong>12 porciones:</strong> reuniones en casa y cumpleaños íntimos</li>
+              <li><strong>20 porciones:</strong> el tamaño favorito para celebraciones familiares</li>
+              <li><strong>35 y 50 porciones:</strong> bautizos, matrimonios civiles y eventos</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. TABLA CLARA DE ANTICIPACIÓN Y CONSERVACIÓN -->
+    <section class="schedule section-pad" id="anticipacion" aria-labelledby="titulo-anticipacion">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Reglas claras para llegar a tiempo</p>
+          <h2 id="titulo-anticipacion">Tabla de anticipación, recojo y conservación</h2>
+          <p class="section-head__sub">
+            Así organizamos el horneado semanal en nuestro taller de Jesús María para que cada torta salga fresca y firme.
+          </p>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="leadtime-table">
+            <thead>
+              <tr>
+                <th scope="col">Tipo de torta</th>
+                <th scope="col">Anticipación mínima</th>
+                <th scope="col">Tamaños disponibles</th>
+                <th scope="col">Conservación y recojo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Tipo de torta"><strong>Clásicas</strong><br><span class="table-sub">Buttercream liso, texturado o drip</span></td>
+                <td data-label="Anticipación mínima"><span class="pill pill--pistachio">48 horas</span></td>
+                <td data-label="Tamaños disponibles">12, 20 y 35 porciones</td>
+                <td data-label="Conservación y recojo">Mantener refrigerada. Retirar 30 min antes de servir para suavizar la crema.</td>
+              </tr>
+              <tr>
+                <td data-label="Tipo de torta"><strong>Temáticas y flores</strong><br><span class="table-sub">Paleta personalizada, detalles o flores frescas</span></td>
+                <td data-label="Anticipación mínima"><span class="pill pill--peach">5 días</span></td>
+                <td data-label="Tamaños disponibles">12, 20 y 35 porciones</td>
+                <td data-label="Conservación y recojo">Trasladar siempre en piso plano del auto (no en asiento inclinado) y con aire fresco.</td>
+              </tr>
+              <tr>
+                <td data-label="Tipo de torta"><strong>Dos pisos y bodas</strong><br><span class="table-sub">Estructura interna reforzada</span></td>
+                <td data-label="Anticipación mínima"><span class="pill pill--berry">10 días</span></td>
+                <td data-label="Tamaños disponibles">50 porciones (o combinaciones)</td>
+                <td data-label="Conservación y recojo">Entregamos en caja alta reforzada con base rígida e indicaciones de armado/corte.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CÓMO FUNCIONA -->
+    <section class="steps section-pad" aria-labelledby="titulo-pasos">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Paso a paso</p>
+          <h2 id="titulo-pasos">Cómo reservamos tu torta</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal" style="--delay: 0ms">
+            <span class="step-card__num">1</span>
+            <h3>Armas tu combinación</h3>
+            <p>Seleccionas ocasión, porciones, bizcocho, relleno, acabado y verificas si tu fecha cumple la anticipación.</p>
+          </li>
+          <li class="step-card reveal" style="--delay: 80ms">
+            <span class="step-card__num">2</span>
+            <h3>Confirmamos agenda</h3>
+            <p>Validamos disponibilidad del día, horario de entrega y detalles de dedicatoria con el 50% de adelanto.</p>
+          </li>
+          <li class="step-card reveal" style="--delay: 160ms">
+            <span class="step-card__num">3</span>
+            <h3>Horneado el día previo</h3>
+            <p>Preparamos tus bizcochos y rellenos frescos, dejamos reposar en frío y decoramos la mañana de tu evento.</p>
+          </li>
+          <li class="step-card reveal" style="--delay: 240ms">
+            <span class="step-card__num">4</span>
+            <h3>Recojo o reparto</h3>
+            <p>Recoges en nuestro taller de Jesús María en caja reforzada o coordinas envío en auto climatizado.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 9. PREGUNTAS FRECUENTES -->
+    <section class="faq section-pad" id="preguntas" aria-labelledby="titulo-faq">
+      <div class="container faq__layout">
+        <div class="faq__intro reveal">
+          <p class="eyebrow">Dudas habituales</p>
+          <h2 id="titulo-faq">Preguntas frecuentes antes de encargar</h2>
+          <p>
+            Si es la primera vez que encargas una torta de altura o con crema natural, estas respuestas te ayudan a planificar mejor.
+          </p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>¿Cómo conservo la torta en verano limeño?</summary>
+            <p>
+              Guárdala dentro de su caja en la refrigeradora hasta 25 o 30 minutos antes de cantarle cumpleaños. Así el buttercream y el bizcocho recuperan su textura suave sin derretirse.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Puedo pedir una torta temática para mañana?</summary>
+            <p>
+              No tomamos temáticas de un día para otro porque los detalles y el enfriado necesitan tiempo real. Para urgencias de 48 horas sí tenemos nuestra línea clásica en sabores de temporada.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Trabajan opciones con menos azúcar o sin frutos secos?</summary>
+            <p>
+              Nuestras recetas ya tienen un dulzor equilibrado (no empalagan). Podemos preparar cualquier sabor sin nueces ni almendras bajo aviso, aunque el taller maneja trazas de frutos secos y gluten.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo debo llevar la torta en auto al recogerla?</summary>
+            <p>
+              Coloca la caja sobre una superficie totalmente plana, como el piso del copiloto o la maletera despejada, nunca sobre el asiento inclinado ni sobre las piernas.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué pasa si cambia la fecha de mi celebración?</summary>
+            <p>
+              Si nos avisas con al menos 72 horas de anticipación, reprogramamos tu adelanto a una nueva fecha disponible sin penalidad.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA FINAL -->
+    <section class="cta-final section-pad" aria-labelledby="titulo-cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <p class="eyebrow">Agenda abierta</p>
+          <h2 id="titulo-cta">¿Tienes fecha para tu próxima celebración?</h2>
+          <p>
+            Prueba el armador de encargo para calcular tu presupuesto referencial en soles y comprobar la anticipación mínima al instante.
+          </p>
+          <div class="cta-box__actions">
+            <a class="btn btn--primary btn--lg" href="#encargo">Armar mi torta ahora</a>
+            <button type="button" class="btn btn--secondary btn--lg" id="btn-sample-inquiry">
+              Consultar fecha de ejemplo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div>
+        <p class="footer__brand">Dulce Miga Pastelería</p>
+        <p class="footer__desc">
+          Obrador artesanal por encargo en Jesús María, Lima. Tortas horneadas sobre pedido con ingredientes frescos.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer__heading">Recojo en taller</h3>
+        <p class="footer__info">Jr. Arnaldo Márquez 1248, Jesús María, Lima</p>
+        <p class="footer__info">Mar a Sáb: 10:00 – 19:00 · Dom: 10:00 – 14:00</p>
+      </div>
+
+      <div>
+        <h3 class="footer__heading">Secciones</h3>
+        <ul class="footer__links">
+          <li><a href="#catalogo">Tortas por ocasión</a></li>
+          <li><a href="#encargo">Armar encargo</a></li>
+          <li><a href="#anticipacion">Tabla de anticipación</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>Página demostrativa de portafolio · Todos los nombres, precios en soles y direcciones son de ejemplo.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL ACCESIBLE DE CONFIRMACIÓN DE EJEMPLO (CERO WHATSAPP / TELÉFONO REAL) -->
+  <div class="modal-backdrop" id="order-modal" hidden>
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      aria-describedby="modal-notice"
+    >
+      <div class="modal__header">
+        <div>
+          <p class="eyebrow">Página de ejemplo</p>
+          <h2 id="modal-title">Resumen de tu encargo simulado</h2>
+        </div>
+        <button type="button" class="modal__close" id="modal-close-x" aria-label="Cerrar ventana">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <p class="modal__notice" id="modal-notice">
+        Esta es una página demostrativa de portafolio: no se ha enviado ningún mensaje ni se ha registrado un pedido real.
+        Así vería el cliente su resumen antes de confirmar con la pastelería.
+      </p>
+
+      <div class="modal__summary" id="modal-summary-body"></div>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--primary" id="modal-close-btn">Entendido, volver a la página</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roble Vivo Muebles — Carpintería a medida en Surco, Lima</title>
+  <meta name="description" content="Muebles de madera maciza y tapicería fabricados al centímetro en Santiago de Surco, Lima. Mesas, sofás, racks, escritorios y credenzas a medida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@500;600;700&family=Overpass:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <div class="sample-bar" role="note" aria-label="Aviso de página de muestra">
+    <div class="container sample-bar__inner">
+      <p class="sample-bar__text">Muestra de portafolio — Roble Vivo Muebles es un negocio ficticio con precios y datos referenciales.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-grid">
+      <a href="#inicio" class="brand" aria-label="Roble Vivo Muebles, ir al inicio">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" stroke="currentColor" stroke-width="1.75"/>
+            <line x1="9" y1="2" x2="9" y2="22" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="9" y1="13" x2="22" y2="13" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </span>
+        <span class="brand__copy">
+          <span class="brand__name">Roble Vivo</span>
+          <span class="brand__loc">Taller · Surco, Lima</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="navegacion-principal"
+        aria-label="Abrir menú de navegación"
+      >
+        <span class="nav-toggle__label">Menú</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+
+      <nav id="navegacion-principal" class="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#ambientes">Ambientes</a></li>
+          <li><a class="nav-link" href="#materiales">Materiales</a></li>
+          <li><a class="nav-link" href="#a-medida">A medida</a></li>
+          <li><a class="nav-link" href="#proceso">Proceso</a></li>
+          <li><a class="nav-link" href="#preguntas">Preguntas</a></li>
+        </ul>
+        <a class="btn btn--primary btn--sm nav-cta" href="#a-medida">Cotizar mueble</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal">
+    <!-- HERO ARQUITECTÓNICO -->
+    <section id="inicio" class="hero" aria-labelledby="hero-titulo">
+      <div class="container">
+        <div class="hero-frame">
+          <div class="hero-media">
+            <div class="photo-frame photo-frame--hero" data-parallax-hero>
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/hero-480.avif 480w, assets/img/hero-1280.avif 1280w, assets/img/hero-2400.avif 2400w"
+                  sizes="(max-width: 960px) 100vw, 56vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/hero-1280.jpg"
+                  srcset="assets/img/hero-480.jpg 480w, assets/img/hero-1280.jpg 1280w, assets/img/hero-2400.jpg 2400w"
+                  sizes="(max-width: 960px) 100vw, 56vw"
+                  width="1280"
+                  height="960"
+                  alt="Sala con sofá de lino claro y mesa de centro de madera maciza junto a un ventanal"
+                  fetchpriority="high"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <div class="media-caption">
+              <span class="media-caption__code">LÁMINA 01</span>
+              <span class="media-caption__text">Carpintería estructural · Madera seca al horno 10%</span>
+            </div>
+          </div>
+
+          <div class="hero-spec">
+            <div class="hero-spec__top">
+              <p class="eyebrow">TALLER DE MUEBLES · SANTIAGO DE SURCO</p>
+              <h1 id="hero-titulo" class="hero-title">Muebles hechos al centímetro para departamentos reales</h1>
+              <p class="hero-lead">
+                Fabricamos mesas, sofás, racks y escritorios en madera maciza y tapices de alto tránsito. Vamos a tu casa, medimos muros y accesos, y te entregamos una pieza que calza limpio desde el primer día.
+              </p>
+            </div>
+
+            <dl class="spec-sheet" aria-label="Especificaciones del taller">
+              <div class="spec-sheet__item">
+                <dt>Plazo real</dt>
+                <dd>3 a 5 semanas</dd>
+              </div>
+              <div class="spec-sheet__item">
+                <dt>Estructura</dt>
+                <dd>Garantía 5 años</dd>
+              </div>
+              <div class="spec-sheet__item">
+                <dt>Cobertura</dt>
+                <dd>Lima Metropolitana</dd>
+              </div>
+            </dl>
+
+            <div class="hero-actions">
+              <a class="btn btn--primary" href="#a-medida">Cotizar a medida</a>
+              <a class="btn btn--secondary" href="#ambientes">Ver ambientes y precios</a>
+            </div>
+
+            <div class="hero-index" aria-label="Acceso rápido por ambiente">
+              <span class="hero-index__label">Ambientes:</span>
+              <a href="#ambientes" class="hero-index__link" data-jump-room="sala">01 Sala</a>
+              <a href="#ambientes" class="hero-index__link" data-jump-room="comedor">02 Comedor</a>
+              <a href="#ambientes" class="hero-index__link" data-jump-room="dormitorio">03 Dormitorio</a>
+              <a href="#ambientes" class="hero-index__link" data-jump-room="estudio">04 Estudio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRUEBA SOCIAL -->
+    <section id="resenas" class="section section--bordered" aria-labelledby="resenas-titulo">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-num">01 / REFERENCIAS DE TALLER</p>
+            <h2 id="resenas-titulo" class="section-title">Entregas recientes en departamentos de Lima</h2>
+          </div>
+          <div class="metrics-strip" aria-label="Indicadores del taller">
+            <div class="metric-cell">
+              <span class="metric-cell__val">+340</span>
+              <span class="metric-cell__lbl">piezas entregadas</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell__val">10%</span>
+              <span class="metric-cell__lbl">humedad controlada</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-cell__val">5 años</span>
+              <span class="metric-cell__lbl">respaldo estructural</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <header class="review-card__head">
+              <span class="review-card__piece">Mesa de comedor · 210 × 95 cm</span>
+              <span class="review-card__place">Chacarilla, Surco</span>
+            </header>
+            <blockquote class="review-card__quote">
+              “Nuestro comedor es largo pero angosto. Nos sugirieron bajar el fondo a 95 cm y redondear las esquinas del tablero en roble. Ahora pasan seis personas cómodas sin chocar con la credenza.”
+            </blockquote>
+            <footer class="review-card__author">Valeria Paredes · Entrega en 4 semanas</footer>
+          </article>
+
+          <article class="review-card">
+            <header class="review-card__head">
+              <span class="review-card__piece">Rack mural · 240 × 38 cm</span>
+              <span class="review-card__place">San Borja</span>
+            </header>
+            <blockquote class="review-card__quote">
+              “Vinieron con el muestrario de cedro tostado, ubicaron las salidas de cables detrás de las puertas corredizas y dejaron el mueble nivelado al milímetro. Cero cables a la vista.”
+            </blockquote>
+            <footer class="review-card__author">Rodrigo Quiñones · Entrega en 3 semanas</footer>
+          </article>
+
+          <article class="review-card">
+            <header class="review-card__head">
+              <span class="review-card__piece">Sofá 3 cuerpos · 215 × 88 cm</span>
+              <span class="review-card__place">Miraflores</span>
+            </header>
+            <blockquote class="review-card__quote">
+              “El ascensor del edificio es pequeño y teníamos miedo de que no suba. Armaron la base desmontable con uniones metálicas internas. Quedó firme y el bouclé arena se limpia facilísimo.”
+            </blockquote>
+            <footer class="review-card__author">Camila y Martín Soto · Entrega en 4 semanas</footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA / FRICCIÓN -->
+    <section id="problema" class="section section--surface" aria-labelledby="problema-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-num">02 / EL PROBLEMA HABITUAL</p>
+          <h2 id="problema-titulo" class="section-title">Por qué el mueble estándar casi nunca calza en casa</h2>
+        </div>
+
+        <div class="friction-grid">
+          <article class="friction-item">
+            <span class="friction-item__tag">A / PROPORCIÓN</span>
+            <h3 class="friction-item__title">Sobran 15 cm y pierdes el pasadizo</h3>
+            <p class="friction-item__text">
+              Los muebles de tienda asumen salas cuadradas. En un departamento limeño, una mesa o un sofá apenas más profundo te obliga a caminar de costado o tapa los tomacorrientes.
+            </p>
+          </article>
+
+          <article class="friction-item">
+            <span class="friction-item__tag">B / DURABILIDAD</span>
+            <h3 class="friction-item__title">Se aflojan al primer invierno húmedo</h3>
+            <p class="friction-item__text">
+              El aglomerado delgado con tornillos directos cede rápido con la humedad de Lima. En dos años las bisagras se caen, las patas bailan y el borde se hincha con cualquier derrame.
+            </p>
+          </article>
+
+          <article class="friction-item">
+            <span class="friction-item__tag">C / ACABADOS</span>
+            <h3 class="friction-item__title">El color del catálogo no conversa con tu piso</h3>
+            <p class="friction-item__text">
+              Elegir madera o tela solo por pantalla suele traer sorpresas. Ver la veta y tocar el tejido con la luz real de tu sala evita arrepentirse cuando el mueble ya está instalado.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO POR AMBIENTES -->
+    <section id="ambientes" class="section section--bordered" aria-labelledby="ambientes-titulo">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-num">03 / CATÁLOGO POR AMBIENTES</p>
+            <h2 id="ambientes-titulo" class="section-title">Medidas exactas, maderas y precios referenciales</h2>
+          </div>
+          <p class="section-intro">
+            Cada modelo puede ajustarse al centímetro. Usa cualquier pieza como punto de partida para tu pedido a medida.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="room-tabs" role="tablist" aria-label="Seleccionar ambiente">
+            <button
+              type="button"
+              class="room-tab is-active"
+              role="tab"
+              id="tab-sala"
+              aria-selected="true"
+              aria-controls="panel-catalogo"
+              data-room="sala"
+            >
+              <span class="room-tab__num">01</span>
+              <span class="room-tab__name">Sala</span>
+            </button>
+            <button
+              type="button"
+              class="room-tab"
+              role="tab"
+              id="tab-comedor"
+              aria-selected="false"
+              aria-controls="panel-catalogo"
+              data-room="comedor"
+            >
+              <span class="room-tab__num">02</span>
+              <span class="room-tab__name">Comedor</span>
+            </button>
+            <button
+              type="button"
+              class="room-tab"
+              role="tab"
+              id="tab-dormitorio"
+              aria-selected="false"
+              aria-controls="panel-catalogo"
+              data-room="dormitorio"
+            >
+              <span class="room-tab__num">03</span>
+              <span class="room-tab__name">Dormitorio</span>
+            </button>
+            <button
+              type="button"
+              class="room-tab"
+              role="tab"
+              id="tab-estudio"
+              aria-selected="false"
+              aria-controls="panel-catalogo"
+              data-room="estudio"
+            >
+              <span class="room-tab__num">04</span>
+              <span class="room-tab__name">Estudio</span>
+            </button>
+          </div>
+
+          <div class="catalog-search">
+            <label for="buscador-catalogo" class="sr-only">Filtrar piezas de este ambiente</label>
+            <input
+              id="buscador-catalogo"
+              type="search"
+              class="input-control input-control--search"
+              placeholder="Buscar por mueble o material (ej. roble, sofá, rack)..."
+              autocomplete="off"
+            >
+          </div>
+        </div>
+
+        <div class="room-summary" id="resumen-ambiente" aria-live="polite"></div>
+
+        <div
+          id="panel-catalogo"
+          class="catalog-panel"
+          role="tabpanel"
+          aria-labelledby="tab-sala"
+        >
+          <div id="grid-muebles" class="furniture-grid"></div>
+          <div id="estado-vacio-catalogo" class="empty-state" hidden>
+            <p class="empty-state__title">No encontramos una pieza con ese filtro en este ambiente.</p>
+            <p class="empty-state__text">Prueba con otra palabra o limpia la búsqueda para ver todas las piezas disponibles.</p>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-limpiar-busqueda">Ver todo el ambiente</button>
+          </div>
+        </div>
+
+        <!-- BLOQUE EDITORIAL CON FOTO COMEDOR (4:3) -->
+        <div class="feature-spread" aria-labelledby="spread-comedor-titulo">
+          <div class="feature-spread__media">
+            <div class="photo-frame photo-frame--comedor">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/comedor-480.avif 480w, assets/img/comedor-1280.avif 1280w, assets/img/comedor-2400.avif 2400w"
+                  sizes="(max-width: 900px) 100vw, 52vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/comedor-1280.jpg"
+                  srcset="assets/img/comedor-480.jpg 480w, assets/img/comedor-1280.jpg 1280w, assets/img/comedor-2400.jpg 2400w"
+                  sizes="(max-width: 900px) 100vw, 52vw"
+                  width="1280"
+                  height="960"
+                  alt="Comedor familiar con mesa rectangular de madera oscura y sillas de madera curvada"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <div class="media-caption">
+              <span class="media-caption__code">LÁMINA 02</span>
+              <span class="media-caption__text">Proyecto Comedor · Despeje mínimo 90 cm por lado</span>
+            </div>
+          </div>
+
+          <div class="feature-spread__body">
+            <p class="eyebrow">PROYECTO A ESCALA · 02 COMEDOR</p>
+            <h3 id="spread-comedor-titulo" class="spread-title">Proporción real para comer cómodo y circular sin tropiezos</h3>
+            <p class="spread-text">
+              Antes de cortar un solo tablón revisamos el ancho libre de tu comedor. Calculamos 60 cm por comensal y al menos 85 a 90 cm detrás de cada silla para que nadie quede atrapado contra la pared.
+            </p>
+            <dl class="spread-specs">
+              <div>
+                <dt>Tablero</dt>
+                <dd>Roble macizo de 4 cm con canto biselado</dd>
+              </div>
+              <div>
+                <dt>Protección</dt>
+                <dd>Sellado mate resistente a café, vino y calor moderado</dd>
+              </div>
+              <div>
+                <dt>Medidas frecuentes</dt>
+                <dd>160×90 cm (6 p.) · 220×100 cm (8 p.)</dd>
+              </div>
+            </dl>
+            <button type="button" class="btn btn--secondary btn--sm" data-preset-quote="mesa">
+              Cotizar una mesa similar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MUESTRARIO INTERACTIVO DE MATERIALES -->
+    <section id="materiales" class="section section--surface" aria-labelledby="materiales-titulo">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-num">04 / MUESTRARIO DE TALLER</p>
+            <h2 id="materiales-titulo" class="section-title">Combina maderas y telas antes de mandar a fabricar</h2>
+          </div>
+          <p class="section-intro">
+            Selecciona una madera y un tapiz para revisar cuidados diarios, resistencia al uso y en qué ambientes funcionan mejor juntos.
+          </p>
+        </div>
+
+        <div class="materials-layout">
+          <div class="materials-visual">
+            <div class="photo-frame photo-frame--materiales">
+              <picture class="slot-picture">
+                <source
+                  type="image/avif"
+                  srcset="assets/img/materiales-480.avif 480w, assets/img/materiales-1280.avif 1280w, assets/img/materiales-2400.avif 2400w"
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                >
+                <img
+                  class="slot-photo"
+                  src="assets/img/materiales-1280.jpg"
+                  srcset="assets/img/materiales-480.jpg 480w, assets/img/materiales-1280.jpg 1280w, assets/img/materiales-2400.jpg 2400w"
+                  sizes="(max-width: 960px) 100vw, 44vw"
+                  width="1280"
+                  height="960"
+                  alt="Muestras de madera clara, rojiza y oscura junto a retazos de tela sobre un banco de taller"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.classList.add('is-missing')"
+                >
+              </picture>
+            </div>
+            <div class="media-caption">
+              <span class="media-caption__code">LÁMINA 03</span>
+              <span class="media-caption__text">Llevamos esta caja de muestras a tu casa en la visita de medidas</span>
+            </div>
+          </div>
+
+          <div class="materials-studio">
+            <div class="swatch-group">
+              <p class="swatch-group__label" id="grupo-maderas">1. Elige la madera o estructura</p>
+              <div class="swatch-grid" role="radiogroup" aria-labelledby="grupo-maderas" id="selector-maderas"></div>
+            </div>
+
+            <div class="swatch-group">
+              <p class="swatch-group__label" id="grupo-telas">2. Elige la tela o tapiz</p>
+              <div class="swatch-grid swatch-grid--fabrics" role="radiogroup" aria-labelledby="grupo-telas" id="selector-telas"></div>
+            </div>
+
+            <div class="material-dossier" id="ficha-materiales" aria-live="polite">
+              <div class="material-dossier__pair">
+                <div class="pair-preview" aria-hidden="true">
+                  <span class="pair-preview__wood" id="preview-madera"></span>
+                  <span class="pair-preview__fabric" id="preview-tela"></span>
+                </div>
+                <div>
+                  <p class="material-dossier__kicker">COMBINACIÓN ACTIVA</p>
+                  <h3 class="material-dossier__title" id="dossier-titulo">Roble natural + Lino crudo</h3>
+                </div>
+              </div>
+
+              <dl class="dossier-grid">
+                <div class="dossier-cell">
+                  <dt>Durabilidad</dt>
+                  <dd id="dossier-durabilidad"></dd>
+                </div>
+                <div class="dossier-cell">
+                  <dt>Cuidado diario</dt>
+                  <dd id="dossier-cuidado"></dd>
+                </div>
+                <div class="dossier-cell dossier-cell--wide">
+                  <dt>Combinación recomendada</dt>
+                  <dd id="dossier-recomendacion"></dd>
+                </div>
+              </dl>
+
+              <div class="dossier-actions">
+                <button type="button" class="btn btn--secondary btn--sm" id="btn-aplicar-material">
+                  Usar esta madera en mi pedido a medida
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PEDIDO A MEDIDA / COTIZADOR -->
+    <section id="a-medida" class="section section--bordered" aria-labelledby="cotizador-titulo">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="section-num">05 / PEDIDO A MEDIDA</p>
+            <h2 id="cotizador-titulo" class="section-title">Calcula un estimado referencial con tus medidas</h2>
+          </div>
+          <p class="section-intro">
+            Ingresa el largo, fondo y alto que necesitas en centímetros. El cálculo se actualiza al instante según el volumen de madera y el acabado elegido.
+          </p>
+        </div>
+
+        <div class="quote-layout">
+          <form id="form-cotizador" class="quote-form" novalidate>
+            <div class="form-row">
+              <label for="tipo-mueble" class="field-label">Tipo de mueble</label>
+              <select id="tipo-mueble" name="tipoMueble" class="input-control">
+                <option value="mesa">Mesa de comedor</option>
+                <option value="sofa">Sofá</option>
+                <option value="rack">Rack de TV</option>
+                <option value="escritorio">Escritorio</option>
+                <option value="credenza">Credenza</option>
+              </select>
+              <p class="field-hint" id="hint-tipo">Ideal para 6 a 8 personas según el largo.</p>
+            </div>
+
+            <fieldset class="dimensions-fieldset">
+              <legend class="field-label">Medidas deseadas (en centímetros)</legend>
+              <div class="dimensions-grid">
+                <div class="dim-field">
+                  <label for="medida-largo" class="dim-field__label">Largo (cm)</label>
+                  <input id="medida-largo" name="largo" type="number" inputmode="numeric" class="input-control" value="180" required>
+                  <span class="dim-field__range" id="rango-largo">120 – 280 cm</span>
+                  <span class="field-error" id="error-largo" role="alert"></span>
+                </div>
+
+                <div class="dim-field">
+                  <label for="medida-fondo" class="dim-field__label">Fondo (cm)</label>
+                  <input id="medida-fondo" name="fondo" type="number" inputmode="numeric" class="input-control" value="95" required>
+                  <span class="dim-field__range" id="rango-fondo">80 – 120 cm</span>
+                  <span class="field-error" id="error-fondo" role="alert"></span>
+                </div>
+
+                <div class="dim-field">
+                  <label for="medida-alto" class="dim-field__label">Alto (cm)</label>
+                  <input id="medida-alto" name="alto" type="number" inputmode="numeric" class="input-control" value="76" required>
+                  <span class="dim-field__range" id="rango-alto">72 – 80 cm</span>
+                  <span class="field-error" id="error-alto" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="madera-pedido" class="field-label">Madera / Estructura</label>
+                <select id="madera-pedido" name="madera" class="input-control">
+                  <option value="roble">Roble natural (macizo)</option>
+                  <option value="cedro">Cedro tostado (macizo)</option>
+                  <option value="nogal">Nogal oscuro (enchapado + macizo)</option>
+                  <option value="melamina">Melamina texturizada RH 18 mm</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <label for="acabado-pedido" class="field-label">Acabado o tapiz</label>
+                <select id="acabado-pedido" name="acabado" class="input-control">
+                  <option value="aceite">Aceite natural mate (poro abierto)</option>
+                  <option value="laca">Laca poliuretano satinada</option>
+                  <option value="lino">Tapiz Lino crudo</option>
+                  <option value="boucle">Tapiz Bouclé arena antimanchas</option>
+                  <option value="terciopelo">Tapiz Terciopelo salvia</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-row">
+                <label for="cliente-nombre" class="field-label">Tu nombre</label>
+                <input id="cliente-nombre" name="nombre" type="text" class="input-control" placeholder="Ej. Andrea Salazar" autocomplete="name" required>
+                <span class="field-error" id="error-nombre" role="alert"></span>
+              </div>
+
+              <div class="form-row">
+                <label for="cliente-distrito" class="field-label">Distrito en Lima</label>
+                <input id="cliente-distrito" name="distrito" type="text" class="input-control" placeholder="Ej. Santiago de Surco" required>
+                <span class="field-error" id="error-distrito" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="cliente-notas" class="field-label">Detalle del espacio (opcional)</label>
+              <textarea id="cliente-notas" name="notas" rows="3" class="input-control" placeholder="Ej. Departamento en piso 6, ascensor de 1.90 m, pared con dos tomacorrientes."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Revisar resumen de pedido</button>
+              <button type="button" class="btn btn--ghost" id="btn-reiniciar-cotizador">Restablecer medidas</button>
+            </div>
+          </form>
+
+          <aside class="quote-summary" aria-label="Resumen del estimado referencial">
+            <div class="quote-summary__head">
+              <p class="eyebrow">ESTIMADO REFERENCIAL</p>
+              <p class="quote-summary__price" id="estimado-precio">S/ 2,950 – S/ 3,320</p>
+              <p class="quote-summary__leadtime">Plazo aproximado: <strong id="estimado-plazo">4 semanas</strong></p>
+            </div>
+
+            <dl class="quote-breakdown">
+              <div>
+                <dt>Pieza</dt>
+                <dd id="resumen-pieza">Mesa de comedor</dd>
+              </div>
+              <div>
+                <dt>Cotas (L × F × A)</dt>
+                <dd id="resumen-cotas">180 × 95 × 76 cm</dd>
+              </div>
+              <div>
+                <dt>Madera</dt>
+                <dd id="resumen-madera">Roble natural (macizo)</dd>
+              </div>
+              <div>
+                <dt>Acabado / Tapiz</dt>
+                <dd id="resumen-acabado">Aceite natural mate</dd>
+              </div>
+            </dl>
+
+            <div class="quote-note">
+              <p>El monto definitivo se confirma al verificar las medidas reales en tu domicilio y el acceso por escalera o ascensor. Incluye entrega e instalación en Lima Moderna.</p>
+            </div>
+
+            <div id="confirmacion-inline" class="inline-confirmation" hidden aria-live="polite"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section id="proceso" class="section section--surface" aria-labelledby="proceso-titulo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-num">06 / CÓMO TRABAJAMOS</p>
+          <h2 id="proceso-titulo" class="section-title">De la medición en casa a la pieza instalada</h2>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-card__num">01</span>
+            <h3 class="step-card__title">Medición y muestrario</h3>
+            <p class="step-card__text">
+              Coordinamos una visita en tu casa para tomar medidas exactas con láser, revisar enchufes y ascensor, y elegir la madera y tela con la luz natural de tu ambiente.
+            </p>
+            <span class="step-card__meta">Día 1 · Plano simple aprobado</span>
+          </li>
+
+          <li class="step-card">
+            <span class="step-card__num">02</span>
+            <h3 class="step-card__title">Fabricación en taller</h3>
+            <p class="step-card__text">
+              Seleccionamos madera seca al horno, armamos con ensambles espigados y te enviamos avances fotográficos cuando la estructura entra a lijado y sellado.
+            </p>
+            <span class="step-card__meta">Semanas 2 a 4 · Taller en Surco</span>
+          </li>
+
+          <li class="step-card">
+            <span class="step-card__num">03</span>
+            <h3 class="step-card__title">Entrega e instalación</h3>
+            <p class="step-card__text">
+              Subimos el mueble protegido, lo nivelamos en su lugar definitivo, instalamos herrajes de cierre suave y te dejamos la guía de cuidado según el acabado.
+            </p>
+            <span class="step-card__meta">Entrega acordada · Garantía 5 años</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section section--bordered" aria-labelledby="faq-titulo">
+      <div class="container faq-layout">
+        <div class="faq-intro">
+          <p class="section-num">07 / PREGUNTAS FRECUENTES</p>
+          <h2 id="faq-titulo" class="section-title">Dudas comunes antes de mandar a hacer un mueble</h2>
+          <p class="section-intro">
+            Respuestas claras sobre accesos, humedad de Lima, tiempos y garantía.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__q">¿Cómo aseguran que un mueble grande entre por el ascensor o escalera?</summary>
+            <div class="faq-item__a">
+              <p>En la visita previa medimos el ancho de puerta, el fondo del ascensor y los giros de escalera. Si el mueble supera el acceso, diseñamos la base o los módulos desmontables con uniones metálicas ocultas para armarlo firme dentro de tu departamento.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">¿La madera maciza se tuerce con la humedad de Lima?</summary>
+            <div class="faq-item__a">
+              <p>Trabajamos con madera secada al horno entre 9% y 11% de humedad, estabilizada antes del corte, y sellamos ambas caras del tablero. Así evitamos arqueos o grietas por el cambio entre verano e invierno limeño.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">¿Cómo es la forma de pago para un pedido a medida?</summary>
+            <div class="faq-item__a">
+              <p>Se trabaja en dos partes: 50% al aprobar el plano y las muestras de color para iniciar la compra de madera, y el 50% restante contra entrega e instalación conforme en tu domicilio.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">¿Puedo ver las telas y tonos de madera antes de decidir?</summary>
+            <div class="faq-item__a">
+              <p>Sí. Puedes visitar el taller en Surco con cita previa o pedir que llevemos la caja de muestras el día de la medición para comparar directamente junto a tu piso y cortinas.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">¿Qué cubre la garantía de 5 años?</summary>
+            <div class="faq-item__a">
+              <p>Cubre fallas estructurales, ensambles, estabilidad de tableros y herrajes de cierre suave bajo uso residencial normal. También ofrecemos servicio posterior de mantenimiento de aceite o retapizado.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="section cta-band" aria-labelledby="cta-final-titulo">
+      <div class="container cta-band__inner">
+        <div>
+          <p class="eyebrow eyebrow--light">VISITA DE MEDIDAS · SURCO Y LIMA</p>
+          <h2 id="cta-final-titulo" class="cta-band__title">¿Tienes las medidas de tu pared o un plano a mano?</h2>
+          <p class="cta-band__text">
+            Arma tu estimado en el cotizador o revisa cómo funcionaría la agenda de visita en esta muestra.
+          </p>
+        </div>
+        <div class="cta-band__actions">
+          <a class="btn btn--light" href="#a-medida">Ir al cotizador</a>
+          <button type="button" class="btn btn--outline-light" id="btn-agendar-visita">
+            Solicitar visita de medidas
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand__name">Roble Vivo Muebles</p>
+        <p class="footer-brand__desc">
+          Carpintería a medida en madera maciza y tapicería residencial.
+        </p>
+        <p class="footer-brand__address">
+          Av. Caminos del Inca 1480, Taller 3 · Santiago de Surco, Lima<br>
+          Atención de taller: Lun a Sáb, 9:30 a 18:30
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col__title">Recorrido</p>
+        <ul class="footer-links">
+          <li><a href="#ambientes">Catálogo por ambientes</a></li>
+          <li><a href="#materiales">Muestrario de materiales</a></li>
+          <li><a href="#a-medida">Pedido a medida</a></li>
+          <li><a href="#proceso">Proceso de taller</a></li>
+          <li><a href="#preguntas">Preguntas frecuentes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col__title">Nota editorial</p>
+        <p class="footer-note">
+          Esta página es un proyecto demostrativo. La marca Roble Vivo Muebles, su dirección en Surco, reseñas y tarifas en soles son ilustrativos y no corresponden a un comercio real.
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 Roble Vivo Muebles (Muestra ilustrativa)</p>
+      <p>Moneda referencial: Soles peruanos (S/)</p>
+    </div>
+  </footer>
+
+  <!-- MODAL ACCESIBLE DE CONFIRMACIÓN / AVISO DE EJEMPLO -->
+  <div
+    id="modal-ejemplo"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-titulo"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <p class="eyebrow" id="modal-etiqueta">RESUMEN DE MUESTRA</p>
+        <button type="button" class="modal-close" id="btn-cerrar-modal" aria-label="Cerrar ventana">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <h3 id="modal-titulo" class="modal-title">Solicitud lista para revisión</h3>
+      <p class="modal-notice" id="modal-aviso">
+        Esta es una página de ejemplo: no se ha enviado ningún mensaje real ni se abrirá WhatsApp ni llamadas.
+      </p>
+      <div id="modal-cuerpo" class="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--primary btn--sm" id="btn-aceptar-modal">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE FEEDBACK -->
+  <div id="toast-aviso" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
